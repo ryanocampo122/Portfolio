@@ -245,19 +245,19 @@ section {
 }
 
 .typing-text span::before {
-    content: "Computer Science Student";
+    content: "Data & Machine Learning";
     animation: words 14s infinite;
 }
 
 @keyframes words {
     0%, 45% {
-        content: "Computer Science Student";
+        content: "Data & Machine Learning";
     }
     50%, 95% {
-        content: "Researcher";
+        content: "Computer Science Graduate";
     }
     100% {
-        content: "Computer Science Student";
+        content: "Data & Machine Learning";
     }
 }
 
@@ -396,3 +396,10 @@ section {
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
 }
 
+/* On small screens, let the picture sit in the page so it does not cover text */
+@media (max-width: 995px) {
+    .profile-picture {
+        position: static;
+        margin-top: 2rem;
+    }
+}

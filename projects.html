@@ -5,34 +5,47 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <title>My Projects</title>
+    <title>Projects | Ryan Ocampo</title>
 </head>
 <body>
     <header>
     </header>
     <section class="projects">
     <div class="project">
-            <h2>AI Analysis Tool (Python)</h2>
+            <h2><a href="https://github.com/ryanocampo122/CPTED-Correlational-Study">Street Design and Safety in Downtown Saskatoon (Python, Computer Vision)</a></h2>
+            <div class="project-content">
+                <div class="project-img">
+                    <img src="cpted-detection.png" alt="Street-level photos of downtown Saskatoon with detected street lights, benches, people and trash cans boxed">
+                </div>
+                <div class="project-description">
+                    <p>
+                        Ongoing research at the University of Saskatchewan on how street design relates to recorded crime and to how safe people feel. Image models measure features such as street lights and seating in 492 street-level views of downtown. I checked them against a labelled sample of 150 views: street-light counts passed (F1 0.92), and measures that failed the check were dropped. The next step is comparing these features with police records and Reddit discussion, street by street.
+                    </p>
+                </div>
+            </div>
+        </div>
+    <div class="project">
+            <h2>Solar and Wind Power Forecasting (Python, scikit-learn, XGBoost)</h2>
             <div class="project-content">
                 <div class="project-img">
                     <img src="python-ai-anaysis.png" alt="Project 3">
                 </div>
                 <div class="project-description">
                     <p>
-                        This project is a custom-built data analysis and visualization tool created using Python. Its core function is to take the complex outputs of machine learning models and present them in a clear, intuitive way. The tool helps in assessing model performance by plotting predicted versus actual values and displaying key performance metrics such as R-squared, Mean Absolute Error (MAE), and Root Mean Squared Error (RMSE). A key feature is the Feature Importance pie chart, which provides valuable insights into which input variables most influence the model's predictions. As the creator of this tool, I was responsible for the full-stack development, from back-end data processing with machine learning models to front-end visualization. The project demonstrates my skills in Python, data science, and my ability to develop solutions that bridge the gap between complex technology and user-friendly applications.
+                        Machine learning research at the University of Saskatchewan that predicts how much power solar panels and wind turbines will generate. I trained Random Forest and XGBoost models, tuned them with a custom Genetic Algorithm, and reached R-squared scores above 0.92. I also built the desktop tool shown here, so researchers with no machine learning background can run the full workflow. It plots predicted against actual values, reports R-squared, Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE), and charts which input variables matter most.
                     </p>
                 </div>
             </div>
         </div>
         <div class="project">
-             <h2>Sentiment Modeling Analysis and Text Classfication (Python, VADER, BERT)</h2>
+             <h2><a href="https://github.com/ryanocampo122/Urban-Informatics">Urban Informatics: Climate, Crime and Sentiment (Python, VADER)</a></h2>
              <div class="project-content">
                 <div class="project-img">
                     <img src="Sentiment_Model.png" alt="Project 5">
                 </div>
                 <div class="project-description">
                     <p>
-                        Developed an end-to-end machine learning and NLP pipeline to analyze public sentiment around crime in Canadian Prairie cities and examine how emotional responses vary across seasonal and extreme weather conditions. The project supports interdisciplinary research into the relationship between climate variability, crime patterns, and public perception in urban environments. Large-scale social media data from Reddit and X (Twitter) was collected using crime-related keywords and geolocation filters for Saskatoon, Regina, Winnipeg, and Edmonton. Text data was preprocessed using standard NLP techniques, including tokenization, stop-word removal, lemmatization, and normalization of informal online language. Sentiment classification models were implemented to quantify emotions such as fear, anger, concern, and neutrality, using lexicon-based methods (VADER) for baseline analysis and transformer-based models (e.g., BERT) for contextual sentiment classification. Model outputs were temporally aligned with climate variables (temperature extremes, seasonal shifts, severe weather events) and crime data, then aggregated at daily and monthly resolutions to analyze sentiment trends before, during, and after extreme weather events and their relationship to observed crime patterns.
+                        An open-source Python pipeline that combines climate records, police-reported crime and 8,900+ Reddit posts for Edmonton, Saskatoon, Regina and Winnipeg from 2009 to 2025. It collects and cleans the data, scores each post with VADER sentiment analysis, runs the statistical tests and draws the maps and charts. The most useful result was a caution: Edmonton's violent crime looked strongly linked to humidity (r = -0.74), but the link disappeared once shared time trends were removed. Checking for that is now built into the pipeline.
                     </p>
                 </div>
             </div>
@@ -51,14 +64,14 @@
             </div>
         </div>
         <div class="project">
-             <h2>IT Helper Tool (Powershell)</h2>
+             <h2>IT Helper Tool (PowerShell)</h2>
              <div class="project-content">
                 <div class="project-img">
                     <img src="it_helper.png" alt="Project 4">
                 </div>
                 <div class="project-description">
                     <p>
-                    Developed a PowerShell-based GUI application to streamline Tier 1–2 IT support workflows in an enterprise Active Directory environment. The tool consolidates user, device, and network diagnostics into a single Windows Forms interface, reducing reliance on manual command-line tasks and improving helpdesk efficiency. The application integrates with Active Directory to retrieve user and account details, identify logged-on users, check and resolve account lockouts, and perform password resets with enforced password changes at next login. It also supports remote device diagnostics via WMI/CIM, enabling technicians to view hardware specifications, OS and Windows build information, disk usage, and network configuration without direct machine access. Network-aware logic maps IP ranges to physical or organizational locations, providing context for distributed assets. Additional features include monitoring multiple computers with online/offline status indicators, inspecting installed software, viewing running processes, and listing historical user profiles on devices. Robust error handling, connectivity checks, and clear UI feedback were implemented to ensure reliability in real-world enterprise environments.
+                        A PowerShell desktop tool used for Tier 1-2 IT support at Cameco. During my internship I worked with my supervisor to improve and maintain it. It brings user, device and network checks into one window: looking up Active Directory accounts, unlocking accounts and resetting passwords, viewing hardware, disk and Windows details on remote computers, and checking which machines are online. This cut down on manual lookups for a team handling 50+ support tickets a week.
                     </p>
                 </div>
             </div>
