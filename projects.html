@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Projects by Ryan Ocampo in computer vision, forecasting, data analysis and automation.">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
@@ -13,109 +13,81 @@
 <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
-        <a class="name" href="index.html">Ryan Ocampo</a>
         <nav aria-label="Main">
             <a href="index.html">Home</a>
             <a href="projects.html" aria-current="page">Projects</a>
-            <a href="https://github.com/ryanocampo122">GitHub</a>
+            <a href="mailto:ocamporyan137@gmail.com">Contact</a>
         </nav>
     </header>
     <main id="main">
-        <h1>Projects</h1>
-        <p class="lead">Research first, then tools and games.</p>
-
-        <section>
-            <h2>Research</h2>
-            <article class="lead-project" id="street-design">
-                <h3>Street design and safety in downtown Saskatoon</h3>
-                <p class="tools">Python, computer vision, Mask2Former</p>
-                <p>Does the design of a street relate to recorded crime, and to how safe people feel there? Instead of walking every block with a checklist, I use computer vision to measure street photos. Street-light counts match the labelled photos well (F1&nbsp;0.92), and measures that fail the accuracy check are not used.</p>
-                <div class="photo-pair">
-                    <figure><img src="img/street-classification.webp" width="1000" height="640" alt="Street photo with boxes naming a street light, poles, benches and trash cans" fetchpriority="high"><figcaption><strong>Classification</strong> names objects so they can be counted.</figcaption></figure>
-                    <figure><img src="img/street-segmentation.webp" width="1000" height="640" alt="The same photo with trees, sky, sidewalk and poles each shaded a different color" fetchpriority="high"><figcaption><strong>Segmentation</strong> labels every pixel to measure how much is trees, buildings or sidewalk.</figcaption></figure>
-                </div>
-                <h4>How the pipeline works</h4>
-                <picture>
-                    <source media="(max-width: 700px)" srcset="img/pipeline-phone.webp" width="760" height="1440">
-                    <img class="pipeline" src="img/pipeline.webp" width="2400" height="676" loading="lazy" alt="Five steps. 1: pick 423 locations on 218 street segments. 2: collect 492 street-level views. 3: label each photo with an image model. 4: score each street, checked against 150 labelled views. 5, next: compare street design with recorded crime and Reddit posts.">
-                </picture>
-                <p><a href="https://github.com/ryanocampo122/CPTED-Correlational-Study">Code and methods on GitHub</a></p>
-                <p class="credit">Photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>, with model labels added. Streets: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+        <section class="page-title">
+            <h1><span class="line"><span>Projects</span></span></h1>
+            <p class="lead">Research, tools and a couple of games.</p>
+        </section>
+        <div class="grid">
+            <article class="tile linked" id="street-design">
+                <div class="frame"><div class="wipe"><img src="img/street-photo.webp" width="1200" height="750" alt="Downtown Saskatoon park with trees, benches and a street light" loading="lazy"><img src="img/street-segmentation.webp" width="1200" height="750" alt="The same view with trees, sky, sidewalk and poles shaded by the image model" class="labels"></div></div>
+                <h3><a href="street-design.html">Street design and safety in Saskatoon</a></h3>
+                <p class="tools">Python, computer vision</p>
+                <p>Measuring downtown streets from photos, to see how their design relates to recorded crime and to how safe people feel.</p>
+                <p class="more" aria-hidden="true">Read the case study</p>
             </article>
-            <article class="project" id="energy">
-                <figure><img src="img/energy.webp" width="1192" height="772" alt="Desktop tool with a chart of predicted against actual power, accuracy scores and a feature importance chart" loading="lazy"><figcaption>This run uses every turbine sensor, which is why the fit is close to perfect.</figcaption></figure>
-                <div>
+            <article class="tile" id="energy">
+                <div class="frame"><img src="img/energy.webp" width="1200" height="750" alt="Desktop tool with a chart of predicted against actual power" loading="lazy"></div>
                 <h3>Solar and wind power forecasting</h3>
                 <p class="tools">Python, scikit-learn, XGBoost</p>
-                <p>Random Forest and XGBoost models that predict how much power solar panels and wind turbines will generate in Saskatchewan. I tuned them with a custom genetic algorithm and reached R² scores above 0.92.</p>
-                <p>I also built the desktop tool shown here, so researchers with no machine learning background can load data, run a model and read the results.</p>
-                </div>
+                <p>Models that predict power output in Saskatchewan, with R² above 0.92, and a desktop tool for researchers who don’t code. The run shown uses every turbine sensor, so its fit is close to perfect.</p>
+                
             </article>
-            <article class="project" id="urban-informatics">
-                <figure><img src="img/urban-informatics.webp" width="1400" height="563" alt="Line chart of monthly Reddit sentiment for Edmonton, Saskatoon, Regina and Winnipeg from 2009 to 2025" loading="lazy"><figcaption>Monthly Reddit sentiment by city.</figcaption></figure>
-                <div>
-                <h3>Urban Informatics: climate, crime and sentiment</h3>
+            <article class="tile linked" id="urban-informatics">
+                <div class="frame"><img src="img/urban-informatics.webp" width="1200" height="750" alt="Line chart of monthly Reddit sentiment for four Prairie cities, 2009 to 2025" loading="lazy"></div>
+                <h3><a href="https://github.com/ryanocampo122/Urban-Informatics">Climate, crime and sentiment</a></h3>
                 <p class="tools">Python, VADER, statistics</p>
-                <p>An open-source pipeline that combines climate records, police-reported crime and 8,900+ Reddit posts for four Prairie cities. Twitter (X) posts were also collected for the wider project.</p>
-                <p>The most useful result was a caution. Edmonton’s violent crime looked strongly linked to humidity (r&nbsp;=&nbsp;−0.74), but the link disappeared once shared time trends were removed.</p>
-                <p><a href="https://github.com/ryanocampo122/Urban-Informatics">Code and paper on GitHub</a></p>
-                </div>
+                <p>A pipeline joining climate records, police-reported crime and 8,900+ Reddit posts. It showed that a strong-looking link between humidity and crime was only a shared time trend.</p>
+                <p class="more" aria-hidden="true">See it on GitHub</p>
             </article>
-        </section>
-
-        <section>
-            <h2>Tools and apps</h2>
-            <article class="project" id="it-helper">
-                <figure><img src="img/it-helper.webp" width="1200" height="689" alt="IT Helper window with user details, computer details and support actions" loading="lazy"></figure>
-                <div>
+            <article class="tile" id="it-helper">
+                <div class="frame"><img src="img/it-helper.webp" width="1200" height="750" alt="IT Helper window with user details, computer details and support actions" loading="lazy"></div>
                 <h3>IT Helper</h3>
                 <p class="tools">PowerShell, Active Directory</p>
-                <p>A desktop tool for IT support at Cameco. During my internship I worked with my supervisor to improve and maintain it. It puts account lookups, unlocks, password resets and remote computer checks in one window, for a team handling 50+ tickets a week.</p>
-                </div>
+                <p>A support tool I helped improve and maintain at Cameco. Account lookups, unlocks and computer checks in one window, for a team handling 50+ tickets a week.</p>
+                
             </article>
-            <article class="project" id="imdb">
-                <figure><img src="img/imdb.webp" width="1200" height="680" alt="Two scatter plots of movies by year, colored by IMDB rating, with filters beside them" loading="lazy"></figure>
-                <div>
+            <article class="tile" id="imdb">
+                <div class="frame"><img src="img/imdb.webp" width="1200" height="750" alt="Two scatter plots of movies by year, colored by rating" loading="lazy"></div>
                 <h3>IMDB explorer</h3>
                 <p class="tools">Python</p>
-                <p>An interactive view of movies released between 1950 and 2019, colored by IMDB rating. Filters for language, genre and content type let people compare two selections side by side.</p>
-                </div>
+                <p>Movies released from 1950 to 2019, colored by rating. Filters for language, genre and content type let you compare two selections side by side.</p>
+                
             </article>
-            <article class="project" id="fitlog">
-                <figure><img src="img/fitlog.webp" width="1200" height="634" alt="FitLog home screen with a body map shaded by muscles worked" loading="lazy"></figure>
-                <div>
+            <article class="tile" id="fitlog">
+                <div class="frame"><img src="img/fitlog.webp" width="1200" height="750" alt="FitLog home screen with a body map shaded by muscles worked" loading="lazy"></div>
                 <h3>FitLog</h3>
                 <p class="tools">Java</p>
-                <p>A fitness app that shades a body map by the muscles you’ve worked. I led the project and designed and built the body map.</p>
-                </div>
+                <p>A fitness app that shades a body map by the muscles you’ve worked. I led the project, and designed and built the body map.</p>
+                
             </article>
-        </section>
-
-        <section>
-            <h2>Games</h2>
-            <article class="project" id="its-about-time">
-                <figure><img src="img/its-about-time.webp" width="1026" height="563" alt="Split-screen desert race between two players" loading="lazy"></figure>
-                <div>
-                <h3>It’s About Time</h3>
+            <article class="tile linked" id="its-about-time">
+                <div class="frame"><img src="img/its-about-time.webp" width="1200" height="750" alt="Split-screen desert race between two players" loading="lazy"></div>
+                <h3><a href="https://raimbeknusi.itch.io/its-about-time">It’s About Time</a></h3>
                 <p class="tools">Godot</p>
-                <p>A two-player racing platformer broken up by quick mini-games. I was team lead, coordinating programmers, artists and testers from first prototype to release.</p>
-                <p><a href="https://raimbeknusi.itch.io/its-about-time">Play it on itch.io</a></p>
-                </div>
+                <p>A two-player racing platformer broken up by quick mini-games. I led the team of programmers, artists and testers through to release.</p>
+                <p class="more" aria-hidden="true">Play it on itch.io</p>
             </article>
-            <article class="project" id="feltknight">
-                <figure><img src="img/felt-knight.webp" width="1200" height="651" alt="Top-down view of a felt-style knight fighting mushroom enemies" loading="lazy"></figure>
-                <div>
-                <h3>FeltKnight</h3>
+            <article class="tile linked" id="feltknight">
+                <div class="frame"><img src="img/felt-knight.webp" width="1200" height="750" alt="Top-down view of a felt-style knight fighting mushroom enemies" loading="lazy"></div>
+                <h3><a href="https://jobster548.itch.io/felt-knight">FeltKnight</a></h3>
                 <p class="tools">Godot</p>
                 <p>A top-down action game with a felt-craft look. I programmed the enemy behavior, and designed and animated the heavy enemy.</p>
-                <p><a href="https://jobster548.itch.io/felt-knight">Play it on itch.io</a></p>
-                </div>
+                <p class="more" aria-hidden="true">Play it on itch.io</p>
             </article>
-        </section>
+        </div>
+        <p class="credit">Street photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>, with model labels added.</p>
     </main>
     <footer class="site-footer">
-        <p>Looking for data, AI and software work in Saskatoon or remote.</p>
-        <p><a href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a></p>
+        <h2>Let’s work together</h2>
+        <p>I’m looking for data, AI and software roles in Saskatoon or remote.</p>
+        <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
     </footer>
 </body>
 </html>

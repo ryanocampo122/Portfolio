@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Case study: measuring downtown Saskatoon streets from photos with computer vision.">
+    <meta name="theme-color" content="#dbe8ff">
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css">
+    <title>Street design and safety in Saskatoon | Ryan Ocampo</title>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="mailto:ocamporyan137@gmail.com">Contact</a>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="page-title">
+            <h1><span class="line"><span>Street design and safety</span></span> <span class="line"><span>in downtown Saskatoon</span></span></h1>
+            <p class="lead">Does the design of a street relate to recorded crime, and to how safe people feel there? Instead of walking every block with a checklist, I measure street photos with computer vision.</p>
+            <dl class="facts">
+                <div><dt>Role</dt><dd>Research Assistant, University of Saskatchewan</dd></div>
+                <div><dt>Tools</dt><dd>Python, Mask2Former, pandas</dd></div>
+                <div><dt>Status</dt><dd>Streets measured, comparison planned for early 2027</dd></div>
+            </dl>
+        </section>
+        <section>
+            <h2>What the model sees</h2>
+            <div class="grid">
+                <figure class="tile"><div class="frame"><img src="img/street-classification.webp" width="1200" height="750" alt="Street photo with boxes naming a street light, poles, benches and trash cans" fetchpriority="high"></div><h3>Classification</h3><figcaption>Names objects, such as street lights and benches, so they can be counted.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/street-segmentation.webp" width="1200" height="750" alt="The same photo with trees, sky, sidewalk and poles each shaded a different color" fetchpriority="high"></div><h3>Segmentation</h3><figcaption>Labels every pixel, to measure how much is trees, buildings or sidewalk.</figcaption></figure>
+            </div>
+        </section>
+        <section>
+            <h2>How the pipeline works</h2>
+            <ol class="steps">
+                <li><img src="img/step-1.webp" width="600" height="600" alt="Map of downtown Saskatoon with sample points along each street" loading="lazy"><h3>Pick locations</h3><p>423 points on 218 downtown street segments.</p></li>
+                <li><img src="img/step-2.webp" width="600" height="600" alt="Street photo of downtown storefronts" loading="lazy"><h3>Collect photos</h3><p>492 street-level views, one for each side of the street.</p></li>
+                <li><img src="img/step-3.webp" width="600" height="600" alt="The storefront photo with building, sky, tree and sidewalk shaded" loading="lazy"><h3>Label each photo</h3><p>An image model names objects and labels every pixel.</p></li>
+                <li><img src="img/step-4.webp" width="600" height="600" alt="Map of downtown streets shaded by number of street lights" loading="lazy"><h3>Score each street</h3><p>Darker streets have more street lights.</p></li>
+                <li><img src="img/step-5.webp" width="600" height="600" alt="Three stacked map layers" loading="lazy"><h3>Compare, up next</h3><p>Street design, recorded crime and Reddit posts, layered by location.</p></li>
+            </ol>
+        </section>
+        <section class="results">
+            <h2>What I’ve found so far</h2>
+            <p>I checked the model against 150 labelled views and kept only the measures that agreed well, with an F1 score of 0.7 or higher.</p>
+            <p>Street-light counts (F1&nbsp;0.92) and seating (F1&nbsp;0.72) passed. Automatic scores for graffiti and boarded windows from a second model, CLIP, did not, so I don’t use them.</p>
+            <p>Next, I’ll compare the street measures with police records and Reddit discussion, street by street where the data allows.</p>
+            <p class="links"><a class="button" href="https://github.com/ryanocampo122/CPTED-Correlational-Study">See the code</a> <a href="projects.html">All projects</a></p>
+        </section>
+        <p class="credit">Street photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>, with model labels added. Streets: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+    </main>
+    <footer class="site-footer">
+        <h2>Let’s work together</h2>
+        <p>I’m looking for data, AI and software roles in Saskatoon or remote.</p>
+        <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
+    </footer>
+</body>
+</html>
