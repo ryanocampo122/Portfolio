@@ -13,46 +13,27 @@
     <section class="projects">
     <div class="project">
             <h2><a href="https://github.com/ryanocampo122/CPTED-Correlational-Study">Street Design and Safety in Downtown Saskatoon (Python, Computer Vision)</a></h2>
-            <div class="project-content">
-                <div class="project-img compare-column">
-                    <div class="compare" id="compare">
-                        <img class="compare-photo" src="segmentation/P0146_right_photo.jpg" alt="Street photo of downtown Saskatoon">
-                        <img class="compare-labels" src="segmentation/P0146_right_labels.jpg" alt="The same photo with the model's labels in color">
-                        <span class="compare-line"></span>
-                        <span class="compare-tag left">Photo</span>
-                        <span class="compare-tag right">Model labels</span>
-                        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the photo with the model's labels">
-                    </div>
-                    <div class="compare-views">
-                        <button type="button" data-view="P0146_right" aria-label="Show storefronts" aria-pressed="true"><img src="segmentation/P0146_right_photo.jpg" alt=""></button>
-                        <button type="button" data-view="P0056_left" aria-label="Show tree-lined street" aria-pressed="false"><img src="segmentation/P0056_left_photo.jpg" alt=""></button>
-                        <button type="button" data-view="P0110_right" aria-label="Show office building" aria-pressed="false"><img src="segmentation/P0110_right_photo.jpg" alt=""></button>
-                        <button type="button" data-view="P0118_left" aria-label="Show plaza" aria-pressed="false"><img src="segmentation/P0118_left_photo.jpg" alt=""></button>
-                        <button type="button" data-view="P0284_right" aria-label="Show street corner" aria-pressed="false"><img src="segmentation/P0284_right_photo.jpg" alt=""></button>
-                        <button type="button" data-view="P0386_right" aria-label="Show parkade" aria-pressed="false"><img src="segmentation/P0386_right_photo.jpg" alt=""></button>
-                    </div>
-                </div>
-                <div class="project-description">
-                    <p>
-                        Ongoing research at the University of Saskatchewan on how street design relates to recorded crime and to how safe people feel. Image models measure features such as street lights and seating in 492 street-level views of downtown. I checked them against a labelled sample of 150 views: street-light counts passed (F1 0.92), and measures that failed the check were dropped. The next step is comparing these features with police records and Reddit discussion, street by street.
-                    </p>
-                    <p>
-                        Drag the image to see how a segmentation model labels every pixel of a street photo. That is how I measure how much of each view is building, greenery, sidewalk or sky.
-                    </p>
-                    <ul class="segmentation-key">
-                        <li><i style="background:#e69f00"></i>Building</li>
-                        <li><i style="background:#009e73"></i>Vegetation</li>
-                        <li><i style="background:#56b4e9"></i>Sky</li>
-                        <li><i style="background:#6e6e6e"></i>Road</li>
-                        <li><i style="background:#cc79a7"></i>Sidewalk</li>
-                        <li><i style="background:#0072b2"></i>Pole</li>
-                        <li><i style="background:#d55e00"></i>Car</li>
-                        <li><i style="background:#a9d15b"></i>Grass and ground</li>
-                    </ul>
-                    <p class="credit">Photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with segmentation labels added. Model: Mask2Former (Mapillary Vistas).</p>
-                </div>
+            <div class="project-description">
+                <p>
+                    This University of Saskatchewan research asks whether the design of a street relates to recorded crime and to how safe people feel there. Instead of walking every block with a checklist, I use computer vision to measure street photos of downtown Saskatoon. Street-light counts match the labelled photos well (F1 0.92), and measures that fail the accuracy check are not used. The next step is comparing the results with police records and Reddit discussion.
+                </p>
             </div>
-        </div>
+            <div class="photo-pair">
+                <figure>
+                    <img src="street-classification.jpg" alt="Downtown street photo with boxes naming a street light, poles, benches and trash cans">
+                    <figcaption><strong>Classification:</strong> finds and names objects, such as street lights and benches, so they can be counted.</figcaption>
+                </figure>
+                <figure>
+                    <img src="street-segmentation.jpg" alt="The same photo with trees, sky, sidewalk and poles each shaded a different color">
+                    <figcaption><strong>Segmentation:</strong> labels every pixel of the same view, to measure how much is trees, buildings or sidewalk.</figcaption>
+                </figure>
+            </div>
+            <h3 class="pipeline-title">How the pipeline works</h3>
+            <picture>
+                <source media="(max-width: 700px)" srcset="pipeline-phone.png">
+                <img class="pipeline" src="pipeline.png" alt="Pipeline: 1. pick 423 locations on 218 street segments. 2. collect 492 street views from Mapillary. 3. classify objects and segment pixels with Mask2Former. 4. average the scores by street. 5. check accuracy against 150 labelled views. 6. next, compare with police crime records and Reddit posts.">
+            </picture>
+            <p class="credit">Photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with model labels added.</p>
         </div>
     <div class="project">
             <h2>Solar and Wind Power Forecasting (Python, scikit-learn, XGBoost)</h2>
@@ -151,27 +132,5 @@
             </a>
         </div>
     </section>
-    <script>
-        const compare = document.getElementById("compare");
-        const slider = compare.querySelector("input");
-        const buttons = document.querySelectorAll(".compare-views button");
-
-        // Move the dividing line to the slider position
-        slider.addEventListener("input", function () {
-            compare.style.setProperty("--split", slider.value + "%");
-        });
-
-        // Show the street view that was clicked
-        buttons.forEach(function (button) {
-            button.addEventListener("click", function () {
-                const view = "segmentation/" + button.dataset.view;
-                compare.querySelector(".compare-photo").src = view + "_photo.jpg";
-                compare.querySelector(".compare-labels").src = view + "_labels.jpg";
-                buttons.forEach(function (other) {
-                    other.setAttribute("aria-pressed", other === button);
-                });
-            });
-        });
-    </script>
 </body>
 </html>
