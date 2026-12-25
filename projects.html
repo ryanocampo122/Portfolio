@@ -3,134 +3,119 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <meta name="description" content="Projects by Ryan Ocampo in computer vision, forecasting, data analysis and automation.">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
     <title>Projects | Ryan Ocampo</title>
 </head>
 <body>
-    <header>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <a class="name" href="index.html">Ryan Ocampo</a>
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="projects.html" aria-current="page">Projects</a>
+            <a href="https://github.com/ryanocampo122">GitHub</a>
+        </nav>
     </header>
-    <section class="projects">
-    <div class="project">
-            <h2><a href="https://github.com/ryanocampo122/CPTED-Correlational-Study">Street Design and Safety in Downtown Saskatoon (Python, Computer Vision)</a></h2>
-            <div class="project-description">
-                <p>
-                    This University of Saskatchewan research asks whether the design of a street relates to recorded crime and to how safe people feel there. Instead of walking every block with a checklist, I use computer vision to measure street photos of downtown Saskatoon. Street-light counts match the labelled photos well (F1 0.92), and measures that fail the accuracy check are not used. The next step is comparing the results with police records and Reddit discussion.
-                </p>
-            </div>
-            <div class="photo-pair">
-                <figure>
-                    <img src="street-classification.jpg" alt="Downtown street photo with boxes naming a street light, poles, benches and trash cans">
-                    <figcaption><strong>Classification:</strong> finds and names objects, such as street lights and benches, so they can be counted.</figcaption>
-                </figure>
-                <figure>
-                    <img src="street-segmentation.jpg" alt="The same photo with trees, sky, sidewalk and poles each shaded a different color">
-                    <figcaption><strong>Segmentation:</strong> labels every pixel of the same view, to measure how much is trees, buildings or sidewalk.</figcaption>
-                </figure>
-            </div>
-            <h3 class="pipeline-title">How the pipeline works</h3>
-            <picture>
-                <source media="(max-width: 700px)" srcset="pipeline-phone.png">
-                <img class="pipeline" src="pipeline.png" alt="Pipeline: 1. pick 423 locations on 218 street segments. 2. collect 492 street views from Mapillary. 3. classify objects and segment pixels with Mask2Former. 4. average the scores by street. 5. check accuracy against 150 labelled views. 6. next, compare with police crime records and Reddit posts.">
-            </picture>
-            <p class="credit">Photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with model labels added.</p>
-        </div>
-    <div class="project">
-            <h2>Solar and Wind Power Forecasting (Python, scikit-learn, XGBoost)</h2>
-            <div class="project-content">
-                <div class="project-img">
-                    <img src="python-ai-anaysis.png" alt="Project 3">
+    <main id="main">
+        <h1>Projects</h1>
+        <p class="lead">Research first, then tools and games.</p>
+
+        <section>
+            <h2>Research</h2>
+            <article class="lead-project" id="street-design">
+                <h3>Street design and safety in downtown Saskatoon</h3>
+                <p class="tools">Python, computer vision, Mask2Former</p>
+                <p>Does the design of a street relate to recorded crime, and to how safe people feel there? Instead of walking every block with a checklist, I use computer vision to measure street photos. Street-light counts match the labelled photos well (F1&nbsp;0.92), and measures that fail the accuracy check are not used.</p>
+                <div class="photo-pair">
+                    <figure><img src="img/street-classification.webp" width="1000" height="640" alt="Street photo with boxes naming a street light, poles, benches and trash cans" fetchpriority="high"><figcaption><strong>Classification</strong> names objects so they can be counted.</figcaption></figure>
+                    <figure><img src="img/street-segmentation.webp" width="1000" height="640" alt="The same photo with trees, sky, sidewalk and poles each shaded a different color" fetchpriority="high"><figcaption><strong>Segmentation</strong> labels every pixel to measure how much is trees, buildings or sidewalk.</figcaption></figure>
                 </div>
-                <div class="project-description">
-                    <p>
-                        Machine learning research at the University of Saskatchewan that predicts how much power solar panels and wind turbines will generate. I trained Random Forest and XGBoost models, tuned them with a custom Genetic Algorithm, and reached R-squared scores above 0.92. I also built the desktop tool shown here, so researchers with no machine learning background can run the full workflow. It plots predicted against actual values, reports R-squared, Mean Absolute Error (MAE) and Root Mean Squared Error (RMSE), and charts which input variables matter most.
-                    </p>
+                <h4>How the pipeline works</h4>
+                <picture>
+                    <source media="(max-width: 700px)" srcset="img/pipeline-phone.webp" width="760" height="1440">
+                    <img class="pipeline" src="img/pipeline.webp" width="2400" height="676" loading="lazy" alt="Five steps. 1: pick 423 locations on 218 street segments. 2: collect 492 street-level views. 3: label each photo with an image model. 4: score each street, checked against 150 labelled views. 5, next: compare street design with recorded crime and Reddit posts.">
+                </picture>
+                <p><a href="https://github.com/ryanocampo122/CPTED-Correlational-Study">Code and methods on GitHub</a></p>
+                <p class="credit">Photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>, with model labels added. Streets: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
+            </article>
+            <article class="project" id="energy">
+                <figure><img src="img/energy.webp" width="1192" height="772" alt="Desktop tool with a chart of predicted against actual power, accuracy scores and a feature importance chart" loading="lazy"><figcaption>This run uses every turbine sensor, which is why the fit is close to perfect.</figcaption></figure>
+                <div>
+                <h3>Solar and wind power forecasting</h3>
+                <p class="tools">Python, scikit-learn, XGBoost</p>
+                <p>Random Forest and XGBoost models that predict how much power solar panels and wind turbines will generate in Saskatchewan. I tuned them with a custom genetic algorithm and reached R² scores above 0.92.</p>
+                <p>I also built the desktop tool shown here, so researchers with no machine learning background can load data, run a model and read the results.</p>
                 </div>
-            </div>
-        </div>
-        <div class="project">
-             <h2><a href="https://github.com/ryanocampo122/Urban-Informatics">Urban Informatics: Climate, Crime and Sentiment (Python, VADER)</a></h2>
-             <div class="project-content">
-                <div class="project-img">
-                    <img src="Sentiment_Model.png" alt="Project 5">
+            </article>
+            <article class="project" id="urban-informatics">
+                <figure><img src="img/urban-informatics.webp" width="1400" height="563" alt="Line chart of monthly Reddit sentiment for Edmonton, Saskatoon, Regina and Winnipeg from 2009 to 2025" loading="lazy"><figcaption>Monthly Reddit sentiment by city.</figcaption></figure>
+                <div>
+                <h3>Urban Informatics: climate, crime and sentiment</h3>
+                <p class="tools">Python, VADER, statistics</p>
+                <p>An open-source pipeline that combines climate records, police-reported crime and 8,900+ Reddit posts for four Prairie cities. Twitter (X) posts were also collected for the wider project.</p>
+                <p>The most useful result was a caution. Edmonton’s violent crime looked strongly linked to humidity (r&nbsp;=&nbsp;−0.74), but the link disappeared once shared time trends were removed.</p>
+                <p><a href="https://github.com/ryanocampo122/Urban-Informatics">Code and paper on GitHub</a></p>
                 </div>
-                <div class="project-description">
-                    <p>
-                        An open-source Python pipeline that combines climate records, police-reported crime and 8,900+ Reddit posts for Edmonton, Saskatoon, Regina and Winnipeg from 2009 to 2025. It collects and cleans the data, scores each post with VADER sentiment analysis, runs the statistical tests and draws the maps and charts. Twitter (X) posts were also collected for the wider project. The most useful result was a caution: Edmonton's violent crime looked strongly linked to humidity (r = -0.74), but the link disappeared once shared time trends were removed. Checking for that is now built into the pipeline.
-                    </p>
+            </article>
+        </section>
+
+        <section>
+            <h2>Tools and apps</h2>
+            <article class="project" id="it-helper">
+                <figure><img src="img/it-helper.webp" width="1200" height="689" alt="IT Helper window with user details, computer details and support actions" loading="lazy"></figure>
+                <div>
+                <h3>IT Helper</h3>
+                <p class="tools">PowerShell, Active Directory</p>
+                <p>A desktop tool for IT support at Cameco. During my internship I worked with my supervisor to improve and maintain it. It puts account lookups, unlocks, password resets and remote computer checks in one window, for a team handling 50+ tickets a week.</p>
                 </div>
-            </div>
-        </div>
-        <div class="project">
-            <h2>IMDB Data Visualization (Python)</h2>
-            <div class="project-content">
-                <div class="project-img">
-                    <img src="imdbdatavisualser.png" alt="Project 6">
+            </article>
+            <article class="project" id="imdb">
+                <figure><img src="img/imdb.webp" width="1200" height="680" alt="Two scatter plots of movies by year, colored by IMDB rating, with filters beside them" loading="lazy"></figure>
+                <div>
+                <h3>IMDB explorer</h3>
+                <p class="tools">Python</p>
+                <p>An interactive view of movies released between 1950 and 2019, colored by IMDB rating. Filters for language, genre and content type let people compare two selections side by side.</p>
                 </div>
-                <div class="project-description">
-                    <p>
-                        This project is a sophisticated data visualization tool built in Python, designed to help users explore and understand a large dataset of movies released between 1950 and 2019. The centerpiece of the application is an interactive heat map that provides a quick,  high-level overview of the data. However, the true power of the tool lies in its robust filter system, which allows for a deep and personalized analysis of the dataset. Users can dynamically filter the movies based on several key criteria: language, to explore films from specific regions; content, to distinguish between TV shows and movies; and genre, to narrow the focus to areas of interest like drama, comedy, or action. Additionally, the tool utilizes a color scale on the heat map to represent the IMDB rating, providing an immediate visual reference for a movie's popularity and critical reception. This project highlights my proficiency in Python and data science libraries, demonstrating my ability to transform raw data into a clean, insightful, and interactive visual format that empowers users to derive their own conclusions.
-                    </p>
+            </article>
+            <article class="project" id="fitlog">
+                <figure><img src="img/fitlog.webp" width="1200" height="634" alt="FitLog home screen with a body map shaded by muscles worked" loading="lazy"></figure>
+                <div>
+                <h3>FitLog</h3>
+                <p class="tools">Java</p>
+                <p>A fitness app that shades a body map by the muscles you’ve worked. I led the project and designed and built the body map.</p>
                 </div>
-            </div>
-        </div>
-        <div class="project">
-             <h2>IT Helper Tool (PowerShell)</h2>
-             <div class="project-content">
-                <div class="project-img">
-                    <img src="it_helper.png" alt="Project 4">
+            </article>
+        </section>
+
+        <section>
+            <h2>Games</h2>
+            <article class="project" id="its-about-time">
+                <figure><img src="img/its-about-time.webp" width="1026" height="563" alt="Split-screen desert race between two players" loading="lazy"></figure>
+                <div>
+                <h3>It’s About Time</h3>
+                <p class="tools">Godot</p>
+                <p>A two-player racing platformer broken up by quick mini-games. I was team lead, coordinating programmers, artists and testers from first prototype to release.</p>
+                <p><a href="https://raimbeknusi.itch.io/its-about-time">Play it on itch.io</a></p>
                 </div>
-                <div class="project-description">
-                    <p>
-                        A PowerShell desktop tool used for Tier 1-2 IT support at Cameco. During my internship I worked with my supervisor to improve and maintain it. It brings user, device and network checks into one window: looking up Active Directory accounts, unlocking accounts and resetting passwords, viewing hardware, disk and Windows details on remote computers, and checking which machines are online. This cut down on manual lookups for a team handling 50+ support tickets a week.
-                    </p>
+            </article>
+            <article class="project" id="feltknight">
+                <figure><img src="img/felt-knight.webp" width="1200" height="651" alt="Top-down view of a felt-style knight fighting mushroom enemies" loading="lazy"></figure>
+                <div>
+                <h3>FeltKnight</h3>
+                <p class="tools">Godot</p>
+                <p>A top-down action game with a felt-craft look. I programmed the enemy behavior, and designed and animated the heavy enemy.</p>
+                <p><a href="https://jobster548.itch.io/felt-knight">Play it on itch.io</a></p>
                 </div>
-            </div>
-        </div>
-         <div class="project">
-            <h2>FitLog (Java)</h2>
-            <div class="project-content">
-                <div class="project-img">
-                    <img src="fitlog.png" alt="Project 7">
-                </div>
-                <div class="project-description">
-                    <p>
-                        FitLog is a health and fitness application designed to help users visualize and track their fitness progress in an engaging and interactive way. The app's core feature is its ability to visualize muscle groups on a human body model, with muscles dynamically changing their redness based on the exercises logged by the user. The app offers a seamless experience, allowing users to input workout routines, track exercises, and see real-time feedback on muscle engagement. As the project lead, I ensured that key features were met, such as the ability to visualize muscle groups on the human body model and the ability to track exercises. I was also a significant contributor to the design and art of the project, using my front-end skills to design and implement the dynamically changing body map and provide users with a clean interface.
-                    </p>
-                </div>
-            </div>
-        </div>  
-        <div class="project">
-            <h2><a href="https://jobster548.itch.io/felt-knight">FeltKnight (Godot)</a></h2>
-            <div class="project-content">
-                <div class="project-img">
-                    <img src="felt-knight.png" alt="Project 8">
-                </div>
-                <div class="project-description">
-                    <p>
-                        FeltKnight is a top-down, 2D action video game featuring a unique art style and engaging combat. You face off against different enemies, each equipped with their own unique abilities, while potion drops give you powers to defeat your foes. The game offers a dynamic and engaging experience with a focus on creative gameplay and innovative mechanics. For this project, I programmed the enemy behavior and designed and animated the heavy enemy. I also maintained the project in the GitLab repository, ensuring proper merging using standard Git procedures.
-                    </p>
-                </div>
-            </div>
-        </div>      
-        <div class="project">
-            <h2><a href="https://raimbeknusi.itch.io/its-about-time">Speed Runners (Godot)</a></h2>
-            <div class="project-content">
-                <div class="project-img">
-                    <img src="itsabouttime.png" alt="Project 9">
-                </div>
-                <div class="project-description">
-                    <p>
-                        This project is a high-energy, local two-player video game that fuses fast-paced platforming with competitive mini-games. The core objective is for two players to race across dynamic maps, utilizing unique abilities to outmaneuver each other and reach the finish line. The gameplay is broken up by a variety of short, chaotic mini-games that add a layer of unpredictability and strategic fun between races. As the team lead, I oversaw the full development cycle. Coordinating asset creation, gameplay design, and feature integration to ensure a polished and cohesive experience. I worked closely with programmers, artists, and testers to maintain strong collaboration, enforce clear design standards, and ensure each sprint delivers meaningful enhancements. My focus is on balancing competitive mechanics with accessible controls, fostering a game that is equally thrilling for casual players and skilled competitors. Through iterative prototyping and continuous feedback, I guided the team toward a final product that is visually engaging, and consistently fun to play.
-                    </p>
-                </div>
-            </div>
-        </div>
-        <div class="back-button">
-            <a href="index.html">
-                <button>Back to Homepage</button>
-            </a>
-        </div>
-    </section>
+            </article>
+        </section>
+    </main>
+    <footer class="site-footer">
+        <p>Looking for data, AI and software work in Saskatoon or remote.</p>
+        <p><a href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a></p>
+    </footer>
 </body>
 </html>
