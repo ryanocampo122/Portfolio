@@ -17,6 +17,7 @@
 /* One blue, one tint, one set of sizes for the whole site */
 /* One blue, one tint, one set of sizes for the whole site */
 /* One blue, one tint, one set of sizes for the whole site */
+/* One blue, one tint, one set of sizes for the whole site */
 :root {
     --ink: #14213d;
     --muted: #4b5875;
@@ -439,6 +440,37 @@ dt {
     margin-top: 2rem;
 }
 
+.role {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.intro-text {
+    margin-top: -1rem;
+}
+
+/* Four street views, shown three ways, all one size */
+.views {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.25rem;
+    margin: 1rem 0 2.5rem;
+}
+
+.intro-text + h3 {
+    margin-top: 2rem;
+}
+
+.views img {
+    border-radius: 1rem;
+    box-shadow: var(--shade);
+}
+
+.views:last-child {
+    margin-bottom: 0;
+}
+
 /* MOTION -------------------------------------------------------- */
 
 @keyframes rise {
@@ -465,7 +497,7 @@ dt {
         animation-range: entry 0% entry 90%;
     }
 
-    .steps img {
+    .steps img, .views img {
         animation: focus-in linear both;
         animation-timeline: view();
         animation-range: entry 0% entry 100%;
@@ -546,6 +578,10 @@ dt {
 
     .grid {
         gap: 3.5rem;
+    }
+
+    .views {
+        grid-template-columns: 1fr 1fr;
     }
 
     .site-footer {
