@@ -23,6 +23,29 @@
                     </p>
                 </div>
             </div>
+            <div class="segmentation">
+                <h3>What the segmentation model sees</h3>
+                <p>Each pair shows the street photo on the left and the model's labels on the right. The model sorts every pixel into a class, which lets me measure how much of each view is building, greenery, sidewalk or sky.</p>
+                <div class="segmentation-grid">
+                    <img src="segmentation/P0056_left.jpg" alt="Street photo and segmentation labels: a tree-lined street beside an apartment tower">
+                    <img src="segmentation/P0110_right.jpg" alt="Street photo and segmentation labels: a glass office building with two parked cars">
+                    <img src="segmentation/P0118_left.jpg" alt="Street photo and segmentation labels: a plaza with a tall pole sculpture">
+                    <img src="segmentation/P0146_right.jpg" alt="Street photo and segmentation labels: storefronts with angled parking in front">
+                    <img src="segmentation/P0284_right.jpg" alt="Street photo and segmentation labels: a street corner with apartment buildings">
+                    <img src="segmentation/P0386_right.jpg" alt="Street photo and segmentation labels: a parkade with a parked car and trees">
+                </div>
+                <ul class="segmentation-key">
+                    <li><i style="background:#e69f00"></i>Building</li>
+                    <li><i style="background:#009e73"></i>Vegetation</li>
+                    <li><i style="background:#56b4e9"></i>Sky</li>
+                    <li><i style="background:#6e6e6e"></i>Road</li>
+                    <li><i style="background:#cc79a7"></i>Sidewalk</li>
+                    <li><i style="background:#0072b2"></i>Pole</li>
+                    <li><i style="background:#d55e00"></i>Car</li>
+                    <li><i style="background:#a9d15b"></i>Grass and ground</li>
+                </ul>
+                <p class="credit">Photos: <a href="https://www.mapillary.com">Mapillary</a> contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, with segmentation labels added. Model: Mask2Former (Mapillary Vistas).</p>
+            </div>
         </div>
     <div class="project">
             <h2>Solar and Wind Power Forecasting (Python, scikit-learn, XGBoost)</h2>
@@ -45,7 +68,7 @@
                 </div>
                 <div class="project-description">
                     <p>
-                        An open-source Python pipeline that combines climate records, police-reported crime and 8,900+ Reddit posts for Edmonton, Saskatoon, Regina and Winnipeg from 2009 to 2025. It collects and cleans the data, scores each post with VADER sentiment analysis, runs the statistical tests and draws the maps and charts. The most useful result was a caution: Edmonton's violent crime looked strongly linked to humidity (r = -0.74), but the link disappeared once shared time trends were removed. Checking for that is now built into the pipeline.
+                        An open-source Python pipeline that combines climate records, police-reported crime and 8,900+ Reddit posts for Edmonton, Saskatoon, Regina and Winnipeg from 2009 to 2025. It collects and cleans the data, scores each post with VADER sentiment analysis, runs the statistical tests and draws the maps and charts. Twitter (X) posts were also collected for the wider project. The most useful result was a caution: Edmonton's violent crime looked strongly linked to humidity (r = -0.74), but the link disappeared once shared time trends were removed. Checking for that is now built into the pipeline.
                     </p>
                 </div>
             </div>
