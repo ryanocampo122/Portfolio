@@ -395,12 +395,142 @@ main > section + section {
 
 /* EXPERIENCE AND CASE STUDY -------------------------------------------------------- */
 
-.experience > div {
+.experience {
     display: grid;
-    grid-template-columns: 6fr 4fr 3fr;
-    gap: 0.25rem 2rem;
-    padding: 1.1rem 0;
-    border-top: 1px solid var(--line);
+    gap: 1rem;
+    margin-top: 1.75rem;
+}
+
+.job {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(20 33 61 / 0.06);
+    transition: border-color 0.25s, box-shadow 0.35s var(--ease), transform 0.35s var(--ease);
+}
+
+.job:hover, .job[open] {
+    border-color: var(--sky);
+    box-shadow: var(--shade);
+}
+
+.job:not([open]):hover {
+    transform: translateY(-3px);
+}
+
+.job summary {
+    display: grid;
+    grid-template-columns: 1fr 15rem 11.5rem;
+    gap: 0.75rem 2rem;
+    align-items: center;
+    padding: 1.4rem 1.75rem;
+    border-radius: var(--radius);
+    cursor: pointer;
+    list-style: none;
+}
+
+.job summary::-webkit-details-marker {
+    display: none;
+}
+
+.job summary:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+.job-title {
+    font: 650 1.25rem/1.25 "Archivo", system-ui, sans-serif;
+    letter-spacing: -0.01em;
+}
+
+.job-place {
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.45;
+}
+
+/* The button that invites a click */
+.job-cue {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    justify-self: end;
+    padding: 0.5rem 1.1rem;
+    border-radius: 99rem;
+    background: var(--tint);
+    color: var(--blue);
+    font-size: 1rem;
+    font-weight: 600;
+    white-space: nowrap;
+    transition: background-color 0.25s, color 0.25s;
+}
+
+.job summary:hover .job-cue {
+    background: var(--blue);
+    color: #fff;
+}
+
+.job-cue svg {
+    transition: transform 0.35s var(--ease);
+}
+
+.job:not([open]) summary:hover svg {
+    transform: translateY(3px);
+}
+
+.job[open]:not(.closing) .job-cue svg {
+    transform: rotate(180deg);
+}
+
+.when-open, .job[open]:not(.closing) .when-closed {
+    display: none;
+}
+
+.job[open]:not(.closing) .when-open {
+    display: inline;
+}
+
+.job-body {
+    overflow: hidden;
+    padding-inline: 1.75rem;
+}
+
+.job-body::after {
+    content: "";
+    display: block;
+    height: 1.75rem;
+}
+
+.job-body ul {
+    max-width: 46rem;
+    padding: 0.25rem 0 0 1.2rem;
+}
+
+.job-body li + li {
+    margin-top: 0.6rem;
+}
+
+.job-body li::marker {
+    color: var(--blue);
+}
+
+.job-body .links {
+    margin-top: 1rem;
+}
+
+.chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    max-width: none;
+    margin-top: 1.25rem;
+}
+
+.chips span {
+    padding: 0.2rem 0.85rem;
+    border-radius: 99rem;
+    background: var(--tint);
+    font-size: 1rem;
 }
 
 dt {
@@ -572,8 +702,20 @@ dt {
         --section: 5rem;
     }
 
-    .hero, .grid, .experience > div, .facts {
+    .hero, .grid, .job summary, .facts {
         grid-template-columns: 1fr;
+    }
+
+    .job summary {
+        padding: 1.25rem;
+    }
+
+    .job-cue {
+        justify-self: start;
+    }
+
+    .job-body {
+        padding-inline: 1.25rem;
     }
 
     .hero {

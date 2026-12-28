@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=6">
+    <link rel="stylesheet" href="style.css?v=7">
     <title>Ryan Ocampo | Data and Machine Learning</title>
 </head>
 <body>
@@ -58,17 +58,103 @@
         </section>
         <section>
             <h2>Experience</h2>
-            <dl class="experience">
-                <div><dt>Research Assistant, computer vision and sentiment</dt><dd>University of Saskatchewan</dd><dd>Sept 2025 to present</dd></div>
-                <div><dt>IT Intern</dt><dd>Saskatoon Airport Authority</dd><dd>May to Aug 2026</dd></div>
-                <div><dt>Research Assistant, machine learning</dt><dd>University of Saskatchewan</dd><dd>May to Aug 2025</dd></div>
-                <div><dt>IT Intern</dt><dd>Cameco</dd><dd>May to Aug 2024</dd></div>
-            </dl>
+            <p class="intro-text">Click a role to see what I worked on.</p>
+            <div class="experience">
+                <details class="job" open>
+                    <summary>
+                        <span class="job-title">Research Assistant, computer vision and sentiment</span>
+                        <span class="job-place">University of Saskatchewan<br>Sept 2025 to present</span>
+                        <span class="job-cue"><span class="when-closed">See what I did</span><span class="when-open">Close</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </summary>
+                    <div class="job-body">
+                        <ul>
+                            <li>Built a Python pipeline that collected and scored 8,900+ social media posts, and joined them with 15 years of climate records and police-reported crime for four Prairie cities.</li>
+                            <li>Tested whether climate and crime were really linked. A strong-looking pattern in Edmonton (r&nbsp;=&nbsp;−0.74) disappeared once shared time trends were removed.</li>
+                            <li>Developing a computer vision pipeline that measures street design in 492 views of downtown Saskatoon. Street-light counts reached F1&nbsp;0.92 against 150 labelled views.</li>
+                            <li>Shared charts, heatmaps and maps with faculty and collaborators.</li>
+                        </ul>
+                        <p class="chips"><span>Python</span> <span>Computer vision</span> <span>VADER</span> <span>Statistics</span></p>
+                        <p class="links"><a href="street-design.html">Street design case study</a> <a href="urban-informatics.html">Urban Informatics case study</a></p>
+                    </div>
+                </details>
+                <details class="job">
+                    <summary>
+                        <span class="job-title">IT Intern</span>
+                        <span class="job-place">Saskatoon Airport Authority<br>May to Aug 2026</span>
+                        <span class="job-cue"><span class="when-closed">See what I did</span><span class="when-open">Close</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </summary>
+                    <div class="job-body">
+                        <ul>
+                            <li>Wrote the ChatGPT usage guide and AI knowledge document that opened the airport’s AI roadmap. It was adopted as a standing reference for staff.</li>
+                            <li>Kept critical systems running, including passenger check-in kiosks and flight information screens.</li>
+                            <li>Gave frontline technical support and managed devices for airport staff, with as little downtime as possible.</li>
+                        </ul>
+                        <p class="chips"><span>AI adoption</span> <span>Technical writing</span> <span>Hardware and networks</span></p>
+                    </div>
+                </details>
+                <details class="job">
+                    <summary>
+                        <span class="job-title">Research Assistant, machine learning</span>
+                        <span class="job-place">University of Saskatchewan<br>May to Aug 2025</span>
+                        <span class="job-cue"><span class="when-closed">See what I did</span><span class="when-open">Close</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </summary>
+                    <div class="job-body">
+                        <ul>
+                            <li>Built Random Forest and XGBoost models, tuned with a custom genetic algorithm, to predict solar and wind power output in Saskatchewan, with R² above 0.92.</li>
+                            <li>Built the data pipeline that cleaned and combined solar and wind time-series data for training.</li>
+                            <li>Created a desktop app so researchers with no machine learning background could run the models and produce reports.</li>
+                            <li>Reviewed 30+ peer-reviewed papers, which shaped the model design and helped secure continued funding.</li>
+                        </ul>
+                        <p class="chips"><span>Python</span> <span>scikit-learn</span> <span>XGBoost</span> <span>Time series</span></p>
+                    </div>
+                </details>
+                <details class="job">
+                    <summary>
+                        <span class="job-title">IT Intern</span>
+                        <span class="job-place">Cameco<br>May to Aug 2024</span>
+                        <span class="job-cue"><span class="when-closed">See what I did</span><span class="when-open">Close</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                    </summary>
+                    <div class="job-body">
+                        <ul>
+                            <li>Improved IT Helper, a PowerShell tool that speeds up device and user lookups for a team handling 50+ support tickets a week.</li>
+                            <li>Automated recurring monitoring and reporting tasks with PowerShell.</li>
+                            <li>Supported vulnerability management across 200+ endpoints, and kept an inventory of 300+ hardware and software assets.</li>
+                        </ul>
+                        <p class="chips"><span>PowerShell</span> <span>Active Directory</span> <span>Security</span></p>
+                    </div>
+                </details>
+            </div>
         </section>
     </main>
     <footer class="site-footer">
         <h2>Get in touch</h2>
         <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
     </footer>
+    <script>
+        // Slide each role open and closed. Without this script the cards still open normally.
+        document.querySelectorAll(".job").forEach(function (job) {
+            var body = job.querySelector(".job-body");
+            var slide = null;
+            job.querySelector("summary").addEventListener("click", function (event) {
+                if (!body.animate || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+                event.preventDefault();
+                var closing = job.open && !job.classList.contains("closing");
+                var from = job.open ? body.offsetHeight : 0;
+                if (slide) slide.cancel();
+                job.open = true;
+                job.classList.toggle("closing", closing);
+                var to = closing ? 0 : body.scrollHeight;
+                slide = body.animate(
+                    [{ height: from + "px", opacity: closing ? 1 : 0.2 }, { height: to + "px", opacity: closing ? 0 : 1 }],
+                    { duration: 380, easing: "cubic-bezier(0.2, 0.8, 0.2, 1)" }
+                );
+                slide.onfinish = function () {
+                    if (closing) job.open = false;
+                    job.classList.remove("closing");
+                    slide = null;
+                };
+            });
+        });
+    </script>
 </body>
 </html>
