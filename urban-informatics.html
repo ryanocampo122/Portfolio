@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Case study: an open-source pipeline joining climate, crime and Reddit data for four Prairie cities.">
+    <meta name="description" content="Urban Informatics: sentiment analysis of 8,900+ Reddit posts, joined with climate and crime data for four Prairie cities.">
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=2">
-    <title>Climate, crime and sentiment in Prairie cities | Ryan Ocampo</title>
+    <link rel="stylesheet" href="style.css?v=3">
+    <title>Urban Informatics | Ryan Ocampo</title>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -21,35 +21,38 @@
     </header>
     <main id="main">
         <section class="page-title">
-            <h1><span class="line"><span>Climate, crime and sentiment</span></span> <span class="line"><span>in Prairie cities</span></span></h1>
+            <h1><span class="line"><span>Urban Informatics</span></span></h1>
             <p class="lead">Do weather, crime and how people talk about their city move together? I built an open-source pipeline that joins all three for Edmonton, Saskatoon, Regina and Winnipeg.</p>
             <dl class="facts">
                 <div><dt>Role</dt><dd>Research Assistant, University of Saskatchewan</dd></div>
-                <div><dt>Tools</dt><dd>Python, pandas, SciPy, VADER</dd></div>
-                <div><dt>Status</dt><dd>Code is public, paper being revised</dd></div>
+                <div><dt>Tools</dt><dd>Python, pandas, SciPy, VADER sentiment analysis</dd></div>
+                <div><dt>Status</dt><dd>Code and data are public, paper being revised</dd></div>
             </dl>
+            <p class="links"><a class="button" href="https://github.com/ryanocampo122/Urban-Informatics">See the code</a> <a href="https://github.com/ryanocampo122/Urban-Informatics/blob/main/docs/Urban-Informatics-manuscript.pdf">Read the manuscript</a></p>
         </section>
         <section>
             <h2>How the pipeline works</h2>
             <ol class="steps">
                 <li><img src="img/urban-1.webp" width="600" height="600" alt="Grid of monthly Saskatoon temperatures, dark in winter and pale in summer" loading="lazy"><h3>Collect climate records</h3><p>Weather from 2010 to 2025. Shown: Saskatoon temperatures, one row per year.</p></li>
                 <li><img src="img/urban-2.webp" width="600" height="600" alt="Line chart of violent crime in four cities since 2010" loading="lazy"><h3>Add police-reported crime</h3><p>Violent crime from 2010 to 2024, for each city.</p></li>
-                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Gather Reddit posts</h3><p>8,900+ posts that mention crime or weather, 2009 to 2025.</p></li>
-                <li><img src="img/urban-4.webp" width="600" height="600" alt="Grid of 100 dots shaded by negative, neutral and positive tone" loading="lazy"><h3>Score the tone</h3><p>43% of posts read as positive and 38% as negative.</p></li>
+                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Gather Reddit posts</h3><p>8,900+ posts from 2009 to 2025. The 7,521 that mention crime or weather go into the analysis.</p></li>
+                <li><img src="img/urban-4.webp" width="600" height="600" alt="Grid of 100 dots shaded by negative, neutral and positive tone" loading="lazy"><h3>Score the tone</h3><p>VADER rates the wording of each post. 43% read as positive and 38% as negative.</p></li>
                 <li><img src="img/urban-5.webp" width="600" height="600" alt="Two scatter plots, one with a clear slope and one without" loading="lazy"><h3>Test for false links</h3><p>A strong pattern in Edmonton (left) fell apart once time trends were removed (right).</p></li>
             </ol>
         </section>
         <section>
             <h2>What the data shows</h2>
             <div class="grid">
-                <figure class="tile"><div class="frame"><img src="img/urban-informatics.webp" width="1200" height="750" alt="Line chart of monthly Reddit sentiment for four cities, 2009 to 2025" loading="lazy"></div><h3>Sentiment over time</h3><figcaption>Monthly tone by city. The early swings come from months with only a few posts.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/urban-crime-tone.webp" width="1200" height="750" alt="Average tone of crime and weather posts by city, 2022 to 2023. Crime posts are more negative in all four cities." loading="lazy"></div><h3>Crime posts are more negative</h3><figcaption>In every city, posts about crime read as more negative than posts about weather.</figcaption></figure>
                 <figure class="tile"><div class="frame"><img src="img/urban-volatility.webp" width="1200" height="750" alt="Heatmap of sentiment volatility by city and period, falling over time" loading="lazy"></div><h3>Steadier with more posts</h3><figcaption>Tone varied most from 2009 to 2013, when there were 1 to 4 posts a month, and much less by 2022.</figcaption></figure>
             </div>
         </section>
         <section class="results">
             <h2>What I found</h2>
+            <p>Crime posts were significantly more negative than weather posts in 14 of 16 comparisons, across four cities and four periods from 2014 to 2025. The exceptions were Regina and Winnipeg in 2020 and 2021, during the pandemic.</p>
             <p>Edmonton’s violent crime looked strongly linked to humidity (r&nbsp;=&nbsp;−0.74). Both had been changing steadily for years, and once I removed those trends the link was gone.</p>
             <p>No city showed a link between climate and violent crime that survived the check, so the pipeline now runs it every time.</p>
+            <p>The sentiment scores describe how posts are worded. They don’t measure how safe people feel, and I read them with that limit in mind.</p>
             <p>Twitter (X) posts were also collected for the wider project.</p>
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/Urban-Informatics">See the code</a> <a href="projects.html">All projects</a></p>
         </section>

@@ -288,6 +288,11 @@ main > section + section {
     gap: 4.5rem var(--gap);
 }
 
+/* The three research projects sit side by side */
+.grid.three {
+    grid-template-columns: repeat(3, 1fr);
+}
+
 .tile {
     position: relative;
 }
@@ -514,6 +519,10 @@ dt {
 /* SMALL SCREENS -------------------------------------------------------- */
 
 @media (max-width: 960px) {
+    .grid.three {
+        grid-template-columns: 1fr;
+    }
+
     .steps {
         grid-template-columns: 1fr;
     }
