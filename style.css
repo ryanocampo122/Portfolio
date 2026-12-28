@@ -132,16 +132,12 @@ img {
     color: inherit;
 }
 
-/* Photo credit, tucked between a tile image and its title */
-.three .frame {
-    margin-bottom: 2.25rem;
-}
-
+/* Photo credit, last line of the tile so the titles stay level */
 .cite {
-    margin: -1.75rem 0 0.65rem;
+    margin-top: 0.75rem;
     color: var(--muted);
-    font-size: 0.8rem;
-    line-height: 1.1rem;
+    font-size: 0.875rem;
+    line-height: 1.5;
 }
 
 /* Keep these links clickable above the tile-wide link */
