@@ -631,17 +631,18 @@ dt {
     color: var(--muted);
 }
 
-/* Award label under a role */
+/* Award label beside a job title */
 .award {
-    display: block;
-    width: fit-content;
-    margin-top: 0.5rem;
-    padding: 0.2rem 0.85rem;
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.75rem;
     border-radius: 99rem;
     background: var(--tint);
     color: var(--blue);
     font: 600 1rem/1.5 "Atkinson Hyperlegible Next", system-ui, sans-serif;
     letter-spacing: 0;
+    vertical-align: 0.1em;
+    white-space: nowrap;
 }
 
 /* MOTION -------------------------------------------------------- */
