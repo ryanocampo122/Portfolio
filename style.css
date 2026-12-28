@@ -610,6 +610,40 @@ dt {
     margin-bottom: 0;
 }
 
+/* Pipeline diagrams: a wide one, and a simpler one on phones */
+.diagram {
+    display: block;
+    margin-bottom: 3rem;
+    padding: 2.5rem;
+    border-radius: var(--radius);
+    background: #fff;
+    box-shadow: var(--shade);
+}
+
+.notes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem var(--gap);
+}
+
+.notes p {
+    margin-top: 0.35rem;
+    color: var(--muted);
+}
+
+/* Award label under a role */
+.award {
+    display: block;
+    width: fit-content;
+    margin-top: 0.5rem;
+    padding: 0.2rem 0.85rem;
+    border-radius: 99rem;
+    background: var(--tint);
+    color: var(--blue);
+    font: 600 1rem/1.5 "Atkinson Hyperlegible Next", system-ui, sans-serif;
+    letter-spacing: 0;
+}
+
 /* MOTION -------------------------------------------------------- */
 
 @keyframes rise {
@@ -702,8 +736,12 @@ dt {
         --section: 5rem;
     }
 
-    .hero, .grid, .job summary, .facts {
+    .hero, .grid, .notes, .job summary, .facts {
         grid-template-columns: 1fr;
+    }
+
+    .diagram {
+        padding: 1rem;
     }
 
     .job summary {

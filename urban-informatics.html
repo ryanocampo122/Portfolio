@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="style.css?v=8">
     <title>Urban Informatics | Ryan Ocampo</title>
 </head>
 <body>
@@ -32,6 +32,10 @@
         </section>
         <section>
             <h2>How the pipeline works</h2>
+            <picture class="diagram">
+                <source media="(max-width: 800px)" srcset="img/urban-tile.webp" width="1200" height="750">
+                <img src="img/urban-wide.webp" width="1600" height="640" alt="Pipeline: climate and crime records are matched by city, Reddit posts are scored for tone, then both are tested and mapped">
+            </picture>
             <ol class="steps">
                 <li><img src="img/urban-1.webp" width="600" height="600" alt="Grid of monthly Saskatoon temperatures, dark in winter and pale in summer" loading="lazy"><h3>Collect climate records</h3><p>Weather from 2010 to 2025. Shown: Saskatoon temperatures, one row per year.</p></li>
                 <li><img src="img/urban-2.webp" width="600" height="600" alt="Line chart of violent crime in four cities since 2010" loading="lazy"><h3>Add police-reported crime</h3><p>Violent crime from 2010 to 2024, for each city.</p></li>
