@@ -124,12 +124,30 @@ img {
 
 .credit {
     max-width: none;
-    margin-top: 3rem;
+    margin-top: 1.75rem;
     font-size: 1rem;
 }
 
-.credit a {
+.credit a, .cite a {
     color: inherit;
+}
+
+/* Photo credit, tucked between a tile image and its title */
+.three .frame {
+    margin-bottom: 2.25rem;
+}
+
+.cite {
+    margin: -1.75rem 0 0.65rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.1rem;
+}
+
+/* Keep these links clickable above the tile-wide link */
+.cite a {
+    position: relative;
+    z-index: 1;
 }
 
 .links {
@@ -462,7 +480,7 @@ dt {
     box-shadow: var(--shade);
 }
 
-.views:last-child {
+.views:has(+ .credit) {
     margin-bottom: 0;
 }
 
