@@ -420,8 +420,8 @@ main > section + section {
 
 .job summary {
     display: grid;
-    grid-template-columns: 1fr 15rem 11.5rem;
-    gap: 0.75rem 2rem;
+    grid-template-columns: 5rem 1fr auto;
+    gap: 1rem 1.75rem;
     align-items: center;
     padding: 1.4rem 1.75rem;
     border-radius: var(--radius);
@@ -443,7 +443,34 @@ main > section + section {
     letter-spacing: -0.01em;
 }
 
-.job-place {
+.job-logo {
+    width: 5rem;
+    height: 5rem;
+    padding: 0.35rem;
+    border: 1px solid var(--line);
+    border-radius: 1rem;
+    background: #fff;
+    object-fit: contain;
+}
+
+.job-title, .job-company, .job-date {
+    display: block;
+}
+
+.job-company {
+    margin-top: 0.3rem;
+    font-weight: 600;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+}
+
+.job-company b {
+    color: var(--blue);
+    font-weight: 700;
+}
+
+.job-date {
+    margin-top: 0.15rem;
     color: var(--muted);
     font-size: 1rem;
     line-height: 1.45;
@@ -493,6 +520,12 @@ main > section + section {
 .job-body {
     overflow: hidden;
     padding-inline: 1.75rem;
+}
+
+@media (min-width: 801px) {
+    .job-body {
+        padding-left: 8.5rem;
+    }
 }
 
 .job-body::after {
@@ -737,7 +770,7 @@ dt {
         --section: 5rem;
     }
 
-    .hero, .grid, .notes, .job summary, .facts {
+    .hero, .grid, .notes, .facts {
         grid-template-columns: 1fr;
     }
 
@@ -746,10 +779,23 @@ dt {
     }
 
     .job summary {
+        grid-template-columns: 4rem 1fr;
+        gap: 1rem;
+        align-items: start;
         padding: 1.25rem;
     }
 
+    .job-logo {
+        width: 4rem;
+        height: 4rem;
+    }
+
+    .award {
+        margin-left: 0;
+    }
+
     .job-cue {
+        grid-column: 2;
         justify-self: start;
     }
 
