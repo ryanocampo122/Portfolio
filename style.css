@@ -731,7 +731,7 @@ dt {
     cursor: pointer;
 }
 
-/* What I'd bring to your team: a skill, the proof, and where it helps */
+/* Application: a skill, the proof, and where it helps */
 .skills {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
