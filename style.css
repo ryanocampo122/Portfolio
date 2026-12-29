@@ -279,6 +279,49 @@ main > section + section {
     max-width: 46rem;
 }
 
+.also {
+    margin-top: var(--close);
+    color: var(--muted);
+}
+
+/* Three results in the hero, each a link to its case study */
+.proof {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-width: 44rem;
+    margin-top: var(--block);
+    list-style: none;
+}
+
+.proof a {
+    display: block;
+    height: 100%;
+    padding: 0.8rem 1.1rem 0.9rem;
+    border-radius: var(--radius-small);
+    background: #fff;
+    box-shadow: var(--shade);
+    color: var(--muted);
+    font-size: 1rem;
+    line-height: 1.4;
+    text-decoration: none;
+    transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+
+.proof a:hover {
+    box-shadow: var(--shade-lifted);
+    transform: translateY(-4px);
+}
+
+.proof b {
+    display: block;
+    color: var(--blue);
+    font-family: "Archivo", sans-serif;
+    font-size: 1.9rem;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+}
+
 /* Headline lines slide up into place, one after another */
 .line {
     display: block;
@@ -1027,6 +1070,19 @@ section > p + .steps {
 
     .hero, .grid, .notes, .facts, .algorithm, .skills {
         grid-template-columns: 1fr;
+    }
+
+    /* On phones each result is one row: number, then words */
+    .proof {
+        grid-template-columns: 1fr;
+        gap: 0.6rem;
+    }
+
+    .proof a {
+        display: grid;
+        grid-template-columns: 6.4rem 1fr;
+        gap: 0.75rem;
+        align-items: center;
     }
 
     .algorithm {
