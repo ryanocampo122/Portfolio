@@ -31,15 +31,9 @@
         </section>
         <section>
             <h2>What the model sees</h2>
-            <div class="grid">
-                <figure class="tile"><div class="frame"><img src="img/corner-classification.webp?v=2" width="1200" height="750" alt="Downtown street corner with named boxes around street lights, poles, benches, a trash can and a traffic light" fetchpriority="high"></div><h3>Classification</h3><figcaption>Names objects, such as street lights and benches, so they can be counted.</figcaption></figure>
-                <figure class="tile"><div class="frame"><img src="img/corner-segmentation.webp?v=2" width="1200" height="750" alt="The same corner with buildings, trees, sky, road, sidewalk and poles each shaded a different color" fetchpriority="high"></div><h3>Segmentation</h3><figcaption>Labels every pixel, to measure how much is trees, buildings or sidewalk.</figcaption></figure>
-            </div>
-            <p class="credit">Photo: <a href="https://www.mapillary.com/app/?pKey=499876417883837">21st Street East, 2020</a>, by a Mapillary contributor, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added.</p>
-        </section>
-        <section>
-            <h2>More downtown streets</h2>
-            <p>Switch between the photo and the two ways the model reads it. It misses some objects, which is why I checked it against 150 labelled views.</p>
+            <p><b>Classification</b> names objects, such as street lights and benches, so they can be counted.</p>
+            <p><b>Segmentation</b> labels every pixel, to measure how much of a view is buildings, trees or sidewalk.</p>
+            <p>The model makes some mistakes, which is why I checked it against 150 labelled views.</p>
             <div class="looks">
                 <fieldset class="switch">
                     <legend>Show</legend>
@@ -48,44 +42,44 @@
                     <label><input type="radio" name="look" value="segmentation"><span>Segmentation</span></label>
                 </fieldset>
                 <ul class="key">
-                    <li style="--dot:#ec9e14">Building</li><li style="--dot:#109650">Trees and plants</li><li style="--dot:#a0d646">Grass</li><li style="--dot:#5cb0f0">Sky</li><li style="--dot:#707080">Road</li><li style="--dot:#de6eb4">Sidewalk</li><li style="--dot:#1446c8">Pole</li><li style="--dot:#ffe100">Street light</li><li style="--dot:#00c48c">Traffic light</li><li style="--dot:#c49669">Wall</li><li style="--dot:#b4b4b4">Other</li>
+                    <li style="--dot:#e69f00">Building</li><li style="--dot:#009e73">Trees and plants</li><li style="--dot:#aacd5f">Grass and soil</li><li style="--dot:#56b4e9">Sky</li><li style="--dot:#6e6e6e">Road</li><li style="--dot:#cc79a7">Sidewalk</li><li style="--dot:#f0bed7">Pedestrian area</li><li style="--dot:#9696c8">Curb</li><li style="--dot:#0072b2">Pole</li><li style="--dot:#f0e442">Street light</li><li style="--dot:#d55e00">Car</li><li style="--dot:#8c5a32">Fence</li><li style="--dot:#2d2d2d">Camera’s own car</li>
                 </ul>
                 <div class="places">
                     <figure>
                         <div class="stack">
-                            <img class="photo" src="img/place-1-photo.webp?v=2" width="960" height="640" alt="Photo of 1st Avenue South" loading="lazy">
-                            <img class="classification" src="img/place-1-classification.webp?v=2" width="960" height="640" alt="1st Avenue South with named boxes around traffic lights, street lights, poles, benches and a trash can" loading="lazy">
-                            <img class="segmentation" src="img/place-1-segmentation.webp?v=2" width="960" height="640" alt="1st Avenue South with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                            <img class="photo" src="img/scene-1-photo.webp" width="960" height="640" alt="Photo of 2nd Avenue North: shops">
+                            <img class="classification" src="img/scene-1-classification.webp" width="960" height="640" alt="2nd Avenue North with named boxes around a sign, a pole, a bike rack and a light">
+                            <img class="segmentation" src="img/scene-1-segmentation.webp" width="960" height="640" alt="2nd Avenue North with every part of the view shaded by type, such as building, trees, sidewalk and pole">
                         </div>
-                        <figcaption>1st Avenue South</figcaption>
+                        <figcaption>2nd Avenue North</figcaption>
                     </figure>
                     <figure>
                         <div class="stack">
-                            <img class="photo" src="img/place-2-photo.webp?v=2" width="960" height="640" alt="Photo of 3rd Avenue South" loading="lazy">
-                            <img class="classification" src="img/place-2-classification.webp?v=2" width="960" height="640" alt="3rd Avenue South with named boxes around benches, poles, a trash can, a street light and traffic lights" loading="lazy">
-                            <img class="segmentation" src="img/place-2-segmentation.webp?v=2" width="960" height="640" alt="3rd Avenue South with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                            <img class="photo" src="img/scene-2-photo.webp" width="960" height="640" alt="Photo of 19th Street East: an apartment building with trees">
+                            <img class="classification" src="img/scene-2-classification.webp" width="960" height="640" alt="19th Street East with named boxes around poles, a street light, benches and a trash can">
+                            <img class="segmentation" src="img/scene-2-segmentation.webp" width="960" height="640" alt="19th Street East with every part of the view shaded by type, such as building, trees, sidewalk and pole">
                         </div>
-                        <figcaption>3rd Avenue South</figcaption>
+                        <figcaption>19th Street East</figcaption>
                     </figure>
                     <figure>
                         <div class="stack">
-                            <img class="photo" src="img/place-3-photo.webp?v=2" width="960" height="640" alt="Photo of Spadina Crescent East" loading="lazy">
-                            <img class="classification" src="img/place-3-classification.webp?v=2" width="960" height="640" alt="Spadina Crescent East with named boxes around a person running, benches, a trash can and a street light" loading="lazy">
-                            <img class="segmentation" src="img/place-3-segmentation.webp?v=2" width="960" height="640" alt="Spadina Crescent East with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                            <img class="photo" src="img/scene-3-photo.webp" width="960" height="640" alt="Photo of Idylwyld Drive South: trees and a car carrying a kayak">
+                            <img class="classification" src="img/scene-3-classification.webp" width="960" height="640" alt="Idylwyld Drive South with named boxes around cars, poles and a sign">
+                            <img class="segmentation" src="img/scene-3-segmentation.webp" width="960" height="640" alt="Idylwyld Drive South with every part of the view shaded by type, such as building, trees, sidewalk and pole">
                         </div>
-                        <figcaption>Spadina Crescent East</figcaption>
+                        <figcaption>Idylwyld Drive South</figcaption>
                     </figure>
                     <figure>
                         <div class="stack">
-                            <img class="photo" src="img/place-4-photo.webp?v=2" width="960" height="640" alt="Photo of 1st Avenue South farther north" loading="lazy">
-                            <img class="classification" src="img/place-4-classification.webp?v=2" width="960" height="640" alt="1st Avenue South with named boxes around street lights, poles, benches, a trash can and a fire hydrant" loading="lazy">
-                            <img class="segmentation" src="img/place-4-segmentation.webp?v=2" width="960" height="640" alt="1st Avenue South with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                            <img class="photo" src="img/scene-4-photo.webp" width="960" height="640" alt="Photo of 4th Avenue South: a blank wall and a lamp">
+                            <img class="classification" src="img/scene-4-classification.webp" width="960" height="640" alt="4th Avenue South with named boxes around a street light and its pole">
+                            <img class="segmentation" src="img/scene-4-segmentation.webp" width="960" height="640" alt="4th Avenue South with every part of the view shaded by type, such as building, trees, sidewalk and pole">
                         </div>
-                        <figcaption>1st Avenue South, farther north</figcaption>
+                        <figcaption>4th Avenue South</figcaption>
                     </figure>
                 </div>
             </div>
-            <p class="credit">Photos: <a href="https://www.mapillary.com/app/?pKey=483578789590712">1st Avenue South</a>, <a href="https://www.mapillary.com/app/?pKey=384351289534667">3rd Avenue South</a>, <a href="https://www.mapillary.com/app/?pKey=311255253824799">Spadina Crescent East</a>, <a href="https://www.mapillary.com/app/?pKey=1646902438852937">1st Avenue South, farther north</a>. All 2020, by Mapillary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added. Segmentation edges are sharpened for display.</p>
+            <p class="credit">Photos: <a href="https://www.mapillary.com/app/?pKey=178258767534944">2nd Avenue North, 2020</a>, <a href="https://www.mapillary.com/app/?pKey=814185625890977">19th Street East, 2020</a>, <a href="https://www.mapillary.com/app/?pKey=210450911768355">Idylwyld Drive South, 2023</a>, <a href="https://www.mapillary.com/app/?pKey=833356744201075">4th Avenue South, 2020</a>, by Mapillary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added.</p>
         </section>
         <section>
             <h2>How the pipeline works</h2>
