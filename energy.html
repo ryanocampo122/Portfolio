@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=10">
+    <link rel="stylesheet" href="style.css?v=11">
     <title>Renewable energy forecasting | Ryan Ocampo</title>
 </head>
 <body>
@@ -49,12 +49,20 @@
                 <div><h3>Watch the gap</h3><p>Each day it compares the energy made with the energy expected over the last five windy days, and raises an alarm when the gap is unusual.</p></div>
             </div>
         </section>
+        <section>
+            <h2>The desktop app</h2>
+            <p>I built this app so people who don’t code can use the models. Open a table, choose what to predict, pick a model and press Run.</p>
+            <video class="demo" controls muted playsinline preload="none" width="1200" height="774" poster="img/energy-app.webp" aria-label="Screen recording of the desktop app, with no sound. A wind turbine table is opened, a Random Forest and a tuned XGBoost model are run, and the app shows predicted against actual power, the error scores and the most important inputs.">
+                <source src="img/energy-app.mp4" type="video/mp4">
+                <a href="img/energy-app.mp4">Watch the app demo</a>
+            </video>
+        </section>
         <section class="results">
             <h2>What I learned</h2>
             <p>Average error doesn’t tell the whole story. All five methods were within 4&nbsp;kW of each other in 2020, and none was clearly better. The Random Forest won on steadiness: its health score barely drifted between the autumn months, so its alarm could be set much tighter.</p>
             <p>An almost perfect score can be a warning sign. With every turbine sensor as an input, R² passes 0.99, because rotor speed and generator speed nearly give the answer away. The results here leave those sensors out.</p>
             <p>The losses in the test are simulated, and losses under 8% are mostly missed. The next step is testing on more turbines with known faults.</p>
-            <p>I also built a desktop app so people who don’t code can train the models, and tested how well they forecast up to six hours ahead. Both are in the <a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">repository</a>.</p>
+            <p>I also tested how well the models forecast up to six hours ahead. Those results are in the <a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">repository</a>.</p>
             <p>The data is a public set of 32,728 ten-minute records from one turbine. Its location isn’t given and its climate is much warmer than Saskatchewan’s, so it would need local data before being used here.</p>
             <p>Supervised by Varuni Jayasooriya (University of Saskatchewan) and Jacob Muthu (University of Regina).</p>
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">See the code</a> <a href="projects.html">All projects</a></p>

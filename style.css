@@ -644,6 +644,16 @@ dt {
 }
 
 /* Pipeline diagrams: a wide one, and a simpler one on phones */
+/* Screen recording of the desktop app */
+.demo {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 1.5rem;
+    border-radius: var(--radius-small);
+    box-shadow: var(--shade);
+}
+
 .diagram {
     display: block;
     margin-bottom: 3rem;
