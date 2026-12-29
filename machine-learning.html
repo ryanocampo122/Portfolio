@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Machine learning projects by Ryan Ocampo: a small transformer that shows its work, hourly demand forecasts and generated handwritten digits.">
+    <meta name="theme-color" content="#dbe8ff">
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=28">
+    <title>Machine learning | Ryan Ocampo</title>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="mailto:ocamporyan137@gmail.com">Contact</a>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="page-title">
+            <h1><span class="line"><span>Machine learning</span></span></h1>
+            <p class="lead">Three models, built with a small team: one that solves problems step by step, one that predicts demand, and one that draws. You can try each of them here.</p>
+            <dl class="facts">
+                <div><dt>Tools</dt><dd>Python, PyTorch, NumPy, pandas</dd></div>
+                <div><dt>Methods</dt><dd>Transformers, Poisson regression, Gaussian mixture models</dd></div>
+                <div><dt>Checked with</dt><dd>Unseen data, cross-validation, repeated training runs</dd></div>
+            </dl>
+        </section>
+        <section id="reasoning">
+            <h2>Teaching a small transformer to show its work</h2>
+            <p>Models that write out their steps often reason better. To see why, this project trains two copies of a small transformer on the same problems: add the numbers, divide, and give the remainder (“mod”). One answers directly. The other writes the sum first.</p>
+            <p>Both models are running in your browser. Change a number, or make the problem longer than anything they trained on.</p>
+            <div class="demo sum-demo">
+                <p class="problem"></p>
+                <div class="answers" aria-live="polite">
+                    <div class="answer direct"><h3>Direct answer</h3><p class="written"></p><p class="verdict"></p></div>
+                    <div class="answer stepwise"><h3>Shows its work</h3><p class="written"></p><p class="verdict"></p></div>
+                </div>
+                <div class="net-switch">
+                    <button type="button" class="new-problem">New problem</button>
+                    <button type="button" class="more-numbers">Add a number</button>
+                    <button type="button" class="run-many">Test on 100</button>
+                </div>
+                <p class="tally" aria-live="polite"></p>
+            </div>
+            <div class="shots">
+                <figure><img src="img/reason-length.webp" width="1200" height="750" alt="Bar chart of correct answers. Four numbers: 90.6 percent direct, 99.1 percent with steps. Five numbers: 35.4 and 12.5 percent. Six numbers: 22.4 and 19.8 percent." loading="lazy"><figcaption>Both models only trained on four numbers</figcaption></figure>
+                <figure><img src="img/reason-rates.webp" width="1200" height="750" alt="Line chart of final training loss at five learning rates. Both models do best near 0.003 to 0.01." loading="lazy"><figcaption>Choosing how fast each model learns</figcaption></figure>
+            </div>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>A small decoder-only transformer, in PyTorch</li>
+                        <li>Two token formats, with and without steps</li>
+                        <li>A masked loss, so the model learns only from the part it has to write</li>
+                        <li>A learning rate search for each model</li>
+                        <li>Three training runs per model, to check the gap wasn’t luck</li>
+                    </ul>
+                </div>
+                <div class="skill green">
+                    <h3>Results</h3>
+                    <p><b>Four numbers:</b> writing the sum first raised accuracy from 90.6% to 99.1% on 2,000 new problems.</p>
+                    <p><b>Five or six numbers:</b> both fell apart. The model with steps got only 13% and 20% right.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>What I learned</h3>
+                    <p>Smaller steps are easier to learn. Checking them also shows where a model fails, which a wrong answer alone can’t.</p>
+                    <p>It learned to add four numbers, not how to add. With five, its written sum was right less than 1% of the time.</p>
+                </div>
+            </div>
+        </section>
+        <section id="rentals">
+            <h2>Predicting bike rentals by the hour</h2>
+            <p>How many bikes will people rent in the next hour? This model predicts it from the time, season and weather, using 8,000 hours of rentals in Washington, D.C.</p>
+            <p>Pick the conditions to see a forecast for the whole day.</p>
+            <div class="demo rental-demo">
+                <div class="controls">
+                    <label>Month <select name="month"><option value="0">January</option><option value="1">February</option><option value="2">March</option><option value="3">April</option><option value="4">May</option><option value="5" selected>June</option><option value="6">July</option><option value="7">August</option><option value="8">September</option><option value="9">October</option><option value="10">November</option><option value="11">December</option></select></label>
+                    <label>Day <select name="day"><option value="0">Workday</option><option value="1">Weekend or holiday</option></select></label>
+                    <label>Weather <select name="weather"><option value="0" selected>Clear</option><option value="1">Misty or cloudy</option><option value="2">Light rain or snow</option></select></label>
+                    <label class="wide">Hour <input type="range" name="hour" min="0" max="23" value="8"></label>
+                </div>
+                <p class="forecast" aria-live="polite"><strong class="prediction"></strong> <span class="when"></span></p>
+                <svg viewBox="0 0 1040 345" role="img" aria-label="Predicted rentals for each hour of the day">
+                    <path class="under"></path><path class="base" d="M60 300H992"></path><path class="curve"></path><circle class="dot" r="10"></circle><text class="at" text-anchor="middle"></text>
+                    <text class="tick" x="60" y="332">Midnight</text><text class="tick" x="303" y="332" text-anchor="middle">6 a.m.</text><text class="tick" x="546" y="332" text-anchor="middle">Noon</text><text class="tick" x="789" y="332" text-anchor="middle">6 p.m.</text>
+                </svg>
+            </div>
+            <div class="shots">
+                <figure><img src="img/rental-hours.webp" width="1200" height="750" alt="Line chart of average rentals by hour. Workdays peak at 8 a.m. and 5 p.m. Weekends and holidays rise to one long afternoon peak." loading="lazy"><figcaption>Workdays have two rush hours, and days off have one long afternoon</figcaption></figure>
+                <figure><img src="img/rental-error.webp" width="1200" height="750" alt="Bar chart of the average miss: 106.8 rentals when always guessing the average, 45.2 with simple features and 24.8 with combined features" loading="lazy"><figcaption>How far off each version was, on hours it hadn’t seen</figcaption></figure>
+            </div>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>Poisson regression, which is made for counts</li>
+                        <li>Gradient descent written from scratch in NumPy</li>
+                        <li>Combined features, such as hour with workday</li>
+                        <li>5-fold cross-validation, so every hour gets tested</li>
+                    </ul>
+                </div>
+                <div class="skill green">
+                    <h3>Results</h3>
+                    <p>The final model was off by about 25 rentals an hour on average. Always guessing the average was off by 107.</p>
+                    <p>86% of its predictions were within 50 rentals.</p>
+                    <p>The first version showed light rain cutting rentals by about a third.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>What I learned</h3>
+                    <p>Better inputs beat a fancier model. Treating 8 a.m. on a workday differently from 8 a.m. on a Sunday helped cut the error nearly in half.</p>
+                    <p>The model should fit the data. Counts can’t be negative, and Poisson regression never predicts a negative number.</p>
+                </div>
+            </div>
+        </section>
+        <section id="digits">
+            <h2>Generating handwritten digits</h2>
+            <p>This model studies 60,000 handwritten digits, sorts them into groups that look alike, then draws new ones that nobody wrote. It’s a simple ancestor of today’s image generators.</p>
+            <p>Change the number of groups, or clusters, to see how the drawings improve.</p>
+            <div class="demo digit-demo">
+                <div class="net-switch" role="group" aria-label="Number of clusters">
+                    <button type="button" data-row="1" aria-pressed="false">1 cluster</button>
+                    <button type="button" data-row="2" aria-pressed="false">10 clusters</button>
+                    <button type="button" data-row="3" aria-pressed="true">50 clusters</button>
+                    <button type="button" data-row="4" aria-pressed="false">200 clusters</button>
+                    <button type="button" data-row="0" aria-pressed="false">Real digits</button>
+                </div>
+                <div class="digits" role="img" aria-label="Ten digits from the chosen model"><span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span><span class="digit"></span></div>
+                <div class="net-switch"><button type="button" class="draw-more">Draw ten more</button></div>
+            </div>
+            <div class="shots">
+                <figure><img src="img/digit-clusters.webp" width="1200" height="750" alt="Forty blurry average digits. Different clusters hold different digits and writing styles." loading="lazy"><figcaption>Most clusters settle on one digit and one writing style</figcaption></figure>
+                <figure><img src="img/digit-score.webp" width="1200" height="750" alt="Line chart of the score over ten steps for 5, 20 and 50 clusters. The score falls with more clusters." loading="lazy"><figcaption>The score settles within a few steps</figcaption></figure>
+            </div>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>A Gaussian mixture model, written from scratch in NumPy</li>
+                        <li>Clustering by nearest average, repeated until it settles</li>
+                        <li>Cholesky decomposition, to turn random numbers into digit shapes</li>
+                        <li>A small correction for pixels that never change, so the math doesn’t break</li>
+                    </ul>
+                </div>
+                <div class="skill green">
+                    <h3>Results</h3>
+                    <p>With one cluster, the drawings are smears of every digit at once. With 50 or more, most can be read.</p>
+                    <p>On images of the digit 1, the score fell from 528 with one cluster to 128 with 50 (lower means a closer fit).</p>
+                </div>
+                <div class="skill orange">
+                    <h3>What I learned</h3>
+                    <p>A better score doesn’t always mean a better model. Here it drops partly because each cluster holds fewer images, so I looked at the drawings too.</p>
+                    <p>Splitting a hard problem into simple pieces works. Many simple shapes together can describe something one can’t.</p>
+                </div>
+            </div>
+        </section>
+        <p class="links"><a class="button" href="projects.html">All projects</a> <a href="energy.html">See my wind power forecasting research</a></p>
+        <p class="credit">Rentals: <a href="https://archive.ics.uci.edu/dataset/275/bike+sharing+dataset">Bike Sharing Dataset</a>, UCI Machine Learning Repository, 2011 data. Digits: MNIST. The demos use a fresh run of the project code, so their scores can differ slightly from the results above.</p>
+    </main>
+    <footer class="site-footer">
+        <h2>Get in touch</h2>
+        <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
+    </footer>
+    <script src="ml-models.js?v=1"></script>
+    <script src="ml-demos.js?v=1"></script>
+</body>
+</html>

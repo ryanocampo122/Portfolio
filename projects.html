@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=27">
+    <link rel="stylesheet" href="style.css?v=28">
     <title>Projects | Ryan Ocampo</title>
 </head>
 <body>
@@ -47,6 +47,32 @@
                 <p class="tools">Python, sentiment analysis, statistics</p>
                 <p>Climate records, police-reported crime and the tone of 8,900+ Reddit posts, joined in one pipeline for four Prairie cities.</p>
                 <p class="more" aria-hidden="true">Read the case study</p>
+            </article>
+        </div>
+        </section>
+        <section id="machine-learning">
+        <h2>Machine learning</h2>
+        <div class="grid three">
+            <article class="tile linked" id="ml-reasoning">
+                <div class="frame"><div class="wipe charts"><img src="img/reason-tile.webp" width="1200" height="750" alt="A sum answered directly, and the same sum answered in steps" loading="lazy"><img src="img/reason-length.webp" width="1200" height="750" alt="Bar chart of correct answers by problem length" class="labels" loading="lazy"></div></div>
+                <h3><a href="machine-learning.html#reasoning">A transformer that shows its work</a></h3>
+                <p class="tools">Python, PyTorch</p>
+                <p>Writing out the steps raised a small model’s accuracy from 90.6% to 99.1%. Longer problems broke it.</p>
+                <p class="more" aria-hidden="true">Try it</p>
+            </article>
+            <article class="tile linked" id="ml-rentals">
+                <div class="frame"><div class="wipe charts"><img src="img/rental-hours.webp" width="1200" height="750" alt="Line chart of average bike rentals by hour, on workdays and days off" loading="lazy"><img src="img/rental-error.webp" width="1200" height="750" alt="Bar chart of the average miss for three versions" class="labels" loading="lazy"></div></div>
+                <h3><a href="machine-learning.html#rentals">Predicting bike rentals by the hour</a></h3>
+                <p class="tools">Python, NumPy</p>
+                <p>Forecasts hourly demand from the time, season and weather, and is off by about 25 rentals on average.</p>
+                <p class="more" aria-hidden="true">Try it</p>
+            </article>
+            <article class="tile linked" id="ml-digits">
+                <div class="frame"><div class="wipe charts"><img src="img/digit-tile.webp" width="1200" height="750" alt="Forty digits drawn by the model" loading="lazy"><img src="img/digit-clusters.webp" width="1200" height="750" alt="The average image in each cluster" class="labels" loading="lazy"></div></div>
+                <h3><a href="machine-learning.html#digits">Generating handwritten digits</a></h3>
+                <p class="tools">Python, NumPy</p>
+                <p>Learns from 60,000 real digits, then draws new ones that nobody wrote.</p>
+                <p class="more" aria-hidden="true">Try it</p>
             </article>
         </div>
         </section>
