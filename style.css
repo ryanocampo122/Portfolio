@@ -493,17 +493,14 @@ main > section + section {
 
 /* The button that invites a click */
 .job-cue {
-    display: inline-flex;
-    gap: 0.5rem;
-    align-items: center;
+    display: grid;
+    place-items: center;
     justify-self: end;
-    padding: 0.5rem 1.1rem;
-    border-radius: 99rem;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
     background: var(--tint);
     color: var(--blue);
-    font-size: 1rem;
-    font-weight: 600;
-    white-space: nowrap;
     transition: background-color 0.25s, color 0.25s;
 }
 
@@ -522,14 +519,6 @@ main > section + section {
 
 .job[open]:not(.closing) .job-cue svg {
     transform: rotate(180deg);
-}
-
-.when-open, .job[open]:not(.closing) .when-closed {
-    display: none;
-}
-
-.job[open]:not(.closing) .when-open {
-    display: inline;
 }
 
 .job-body {
@@ -1049,7 +1038,7 @@ section > p + .steps {
     }
 
     .job summary {
-        grid-template-columns: 4rem 1fr;
+        grid-template-columns: 4rem 1fr 2.75rem;
         gap: 1rem;
         align-items: start;
         padding: 1.25rem;
@@ -1062,11 +1051,6 @@ section > p + .steps {
 
     .award {
         margin-left: 0;
-    }
-
-    .job-cue {
-        grid-column: 2;
-        justify-self: start;
     }
 
     .job-body {
