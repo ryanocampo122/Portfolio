@@ -310,6 +310,16 @@ p + .grid {
     margin-top: var(--block);
 }
 
+/* What other people can take from a study */
+.lessons {
+    gap: 2rem var(--gap);
+    margin-bottom: var(--block);
+}
+
+.lessons p {
+    margin-top: var(--close);
+}
+
 /* The three research projects sit side by side */
 .grid.three {
     grid-template-columns: repeat(3, 1fr);

@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=32">
+    <link rel="stylesheet" href="style.css?v=33">
     <title>Urban Informatics | Ryan Ocampo</title>
 </head>
 <body>
@@ -95,11 +95,29 @@
                 <figure class="tile"><div class="frame"><img src="img/urban-volatility.webp?v=2" width="1200" height="750" alt="Scatter plot of posts per month against how much the monthly average varies. The average varies most when there are only a few posts." loading="lazy"></div><h3>More posts make the averages steadier</h3><figcaption>From 2009 to 2013, a typical month had only one to four posts per city, so the average swung widely. In 2022 and 2023, a typical month had about 15 to 43 posts, and the average settled. That is why the paper describes the early years but doesn’t test them.</figcaption></figure>
             </div>
         </section>
-        <section class="results">
-            <h2>What I found</h2>
-            <p>Crime posts were significantly more negative than weather posts in 14 of 16 comparisons, across four cities and four periods from 2014 to 2025. The exceptions were Regina and Winnipeg in 2020 and 2021, during the pandemic.</p>
-            <p>No city showed a link between climate and violent crime once I removed long-term trends.</p>
-            <p>Online tone can add to police data, but it can’t replace it. It shows how one group of people writes about their city, and it needs to be checked for each city and period before anyone relies on it.</p>
+        <section>
+            <h2>Why this research matters</h2>
+            <p>Cities make safety decisions using police records, which only count what gets reported. How people feel is much harder to see. Most research linking weather to crime also comes from milder places than the Prairies, so cities here have little evidence of their own as the climate changes.</p>
+            <p>This study asked two bigger questions. Can free, public data help fill that gap, and how can anyone tell when that data should be trusted?</p>
+            <div class="grid lessons">
+                <div>
+                    <h3>Public posts can show what police records miss</h3>
+                    <p>Reddit is a running record of how people talk about their city. Crime posts were clearly more negative than weather posts in 14 of 16 comparisons, so they carry a signal of their own. Researchers can use it to look back over years when nobody ran a survey.</p>
+                </div>
+                <div>
+                    <h3>Online data has to pass a test first</h3>
+                    <p>The signal faded in Regina and Winnipeg during the pandemic, just when a city might want it most. The study turns that into a rule: check that the signal is there before drawing conclusions, and flag the periods when it isn’t. The same check could work for posts about housing, health or the environment.</p>
+                </div>
+                <div>
+                    <h3>A strong pattern can point to the wrong cause</h3>
+                    <p>In Edmonton, dry air looked like a strong explanation for violent crime until I removed the long-term trends. Acting on the first result could have sent money and attention to the wrong problem. As the climate keeps changing, more numbers will move together like this, so climate studies need the same check.</p>
+                </div>
+                <div>
+                    <h3>A mood score can’t rank how safe cities are</h3>
+                    <p>Regina’s posts were the most positive, yet it ranks among Canada’s higher-crime cities. A dashboard built on tone alone could steer help away from where it’s needed. Reddit also leaves out many voices, including those of many Indigenous residents, so it should be used alongside surveys and community input.</p>
+                </div>
+            </div>
+            <p>The code and data are public, so researchers can repeat the study, test it in another city, or add new data without starting from scratch.</p>
         </section>
         <section>
             <h2 id="manuscript">The manuscript</h2>
