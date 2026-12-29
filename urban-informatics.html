@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=30">
+    <link rel="stylesheet" href="style.css?v=31">
     <title>Urban Informatics | Ryan Ocampo</title>
 </head>
 <body>
@@ -28,7 +28,7 @@
                 <div><dt>Tools</dt><dd>Python, pandas, SciPy, VADER sentiment analysis</dd></div>
                 <div><dt>Status</dt><dd>Code and data are public, paper being revised</dd></div>
             </dl>
-            <p class="links"><a class="button" href="https://github.com/ryanocampo122/Urban-Informatics">See the code</a> <a href="https://github.com/ryanocampo122/Urban-Informatics/blob/main/docs/Urban-Informatics-manuscript.pdf">Read the manuscript</a></p>
+            <p class="links"><a class="button" href="https://github.com/ryanocampo122/Urban-Informatics">See the code</a> <a href="#manuscript">Read the manuscript</a></p>
         </section>
         <section>
             <h2>How the pipeline works</h2>
@@ -96,21 +96,32 @@
             <p>No city showed a link between climate and violent crime once I removed long-term trends.</p>
         </section>
         <section>
-            <h2>The manuscript</h2>
+            <h2 id="manuscript">The manuscript</h2>
             <div class="paper">
-                <a class="pages" href="https://github.com/ryanocampo122/Urban-Informatics/blob/main/docs/Urban-Informatics-manuscript.pdf"><img src="img/urban-paper.webp" width="1680" height="760" alt="Three pages of the Urban Informatics manuscript: the abstract, the pipeline diagram and a sentiment heatmap" loading="lazy"></a>
                 <div>
                     <h3>Urban Informatics: An Open-Source Computational Pipeline for Longitudinal Urban Safety Monitoring</h3>
                     <p>By Varuni Jayasooriya and Ryan Ocampo. The paper is being revised.</p>
-                    <ul>
-                        <li>How each data source was collected and cleaned</li>
-                        <li>How Reddit posts changed over five periods</li>
-                        <li>Climate and crime tests for each city</li>
-                        <li>Maps, limitations and conclusions</li>
-                    </ul>
-                    <p class="links"><a class="button" href="https://github.com/ryanocampo122/Urban-Informatics/blob/main/docs/Urban-Informatics-manuscript.pdf">Read the full manuscript</a> <span class="size">PDF, 35 pages</span></p>
                 </div>
+                <ul>
+                    <li>How each data source was collected and cleaned</li>
+                    <li>How Reddit posts changed over five periods</li>
+                    <li>Climate and crime tests for each city</li>
+                    <li>Maps, limitations and conclusions</li>
+                </ul>
             </div>
+            <dialog class="reader" open role="region" aria-label="The manuscript" data-folder="papers/urban-informatics" data-pages="35" data-size="612x936">
+                <div class="reader-bar">
+                    <span class="reader-where">35 pages</span>
+                    <span class="reader-zoom">
+                        <button type="button" data-zoom="out" aria-label="Zoom out">−</button>
+                        <button type="button" data-zoom="fit" title="Back to normal size">100%</button>
+                        <button type="button" data-zoom="in" aria-label="Zoom in">+</button>
+                    </span>
+                    <button type="button" class="reader-full">Full screen</button>
+                    <a href="papers/urban-informatics-manuscript.pdf" download>Download PDF</a>
+                </div>
+                <div class="reader-pages" tabindex="0" role="group" aria-label="Pages of the manuscript"></div>
+            </dialog>
         </section>
         <section>
             <h2>Application</h2>
@@ -140,5 +151,6 @@
     </footer>
     <script src="animation.js?v=2" defer></script>
     <script src="urban-animations.js?v=2" defer></script>
+    <script src="reader.js?v=1" defer></script>
 </body>
 </html>

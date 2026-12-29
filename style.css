@@ -830,28 +830,15 @@ section > p + .steps {
     cursor: pointer;
 }
 
-/* Manuscript or report: pages on the left, contents on the right */
+/* Manuscript or report: what it covers, then the paper itself */
 .paper {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.3fr 1fr;
     gap: var(--gap);
-    align-items: center;
+    align-items: start;
 }
 
-.paper img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border-radius: var(--radius);
-    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
-}
-
-.pages:hover img {
-    transform: translateY(-4px);
-    box-shadow: var(--shade);
-}
-
-.paper p, .paper ul {
+.paper p {
     margin-top: 0.75rem;
 }
 
@@ -859,8 +846,127 @@ section > p + .steps {
     padding-left: 1.4rem;
 }
 
-.paper .size {
-    color: var(--muted);
+.reader {
+    position: static;
+    width: 100%;
+    max-width: none;
+    margin: var(--block) 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: var(--radius-small);
+    background: #fff;
+    box-shadow: var(--shade);
+    color: var(--ink);
+}
+
+.reader[open] {
+    display: flex;
+    flex-direction: column;
+    height: min(46rem, 80vh);
+}
+
+.reader:modal {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    border-radius: 0;
+}
+
+html:has(.reader:modal) {
+    overflow: hidden;
+}
+
+.reader-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    align-items: center;
+    padding: 0.5rem 1rem;
+}
+
+.reader-where {
+    margin-right: auto;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-zoom {
+    display: flex;
+    gap: 0.25rem;
+    align-items: center;
+}
+
+.reader-bar button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border: 0;
+    border-radius: 99rem;
+    background: var(--tint);
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.reader-bar button:hover {
+    background: var(--sky);
+}
+
+.reader-bar button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.reader-bar button[data-zoom=fit] {
+    min-width: 4.75rem;
+    padding: 0;
+    background: none;
+    font-variant-numeric: tabular-nums;
+}
+
+.reader-bar button[data-zoom=out], .reader-bar button[data-zoom=in] {
+    padding: 0;
+    font-size: 1.35rem;
+    line-height: 1;
+}
+
+.reader-bar a {
+    padding: 0.5rem 0;
+}
+
+.reader button:focus-visible, .reader-pages:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: -3px;
+}
+
+.reader-pages {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    container-type: inline-size;
+    background: #dfe6f2;
+    overflow-anchor: none;
+    touch-action: pan-x pan-y;
+}
+
+.reader-sheet {
+    --zoom: 1;
+    display: grid;
+    gap: 1rem;
+    box-sizing: content-box;
+    width: calc(var(--zoom) * min(100cqw - 2rem, 51rem));
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.reader-sheet img {
+    width: 100%;
+    height: auto;
+    background: #fff;
 }
 
 /* Application: a skill, the proof, and where it helps */
@@ -1335,6 +1441,10 @@ section[id] {
 
     .hero, .grid, .notes, .facts, .algorithm, .paper, .skills, .shots, .tile.solo {
         grid-template-columns: 1fr;
+    }
+
+    .paper {
+        gap: var(--close);
     }
 
     .pets {
