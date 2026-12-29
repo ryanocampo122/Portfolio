@@ -371,7 +371,7 @@ main > section + section {
     text-decoration-color: currentColor;
 }
 
-/* Street photo sweeps into what the model sees */
+/* The first picture sweeps into a second one: photo to labels, or chart to chart */
 .wipe {
     position: relative;
 }
@@ -390,6 +390,11 @@ main > section + section {
 @media (hover: none) {
     .wipe .labels {
         clip-path: inset(0 0 0 50%);
+    }
+
+    /* Half of each chart would be hard to read, so touch screens show the first one */
+    .wipe.charts .labels {
+        clip-path: inset(0 100% 0 0);
     }
 }
 
