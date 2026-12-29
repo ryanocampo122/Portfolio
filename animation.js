@@ -41,6 +41,9 @@
 
     // Player: starts when the picture scrolls into view, then pause, replay or drag -----
 
+    // Below 1 is slower: every picture plays at this share of its written pace
+    var SPEED = 0.6;
+
     function start(makers) {
         var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -69,7 +72,7 @@
             function tick(now) {
                 if (!playing) return;
                 // A hidden tab stops the clock, so never jump more than a tenth of a second
-                time = Math.min(picture.length, time + Math.min(0.1, (now - before) / 1000));
+                time = Math.min(picture.length, time + SPEED * Math.min(0.1, (now - before) / 1000));
                 before = now;
                 if (time >= picture.length) playing = false;
                 show();
