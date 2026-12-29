@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=16">
+    <link rel="stylesheet" href="style.css?v=17">
     <title>Street design and safety in Saskatoon | Ryan Ocampo</title>
 </head>
 <body>
@@ -32,36 +32,60 @@
         <section>
             <h2>What the model sees</h2>
             <div class="grid">
-                <figure class="tile"><div class="frame"><img src="img/street-classification.webp" width="1200" height="750" alt="Street photo with boxes naming a street light, poles, benches and trash cans" fetchpriority="high"></div><h3>Classification</h3><figcaption>Names objects, such as street lights and benches, so they can be counted.</figcaption></figure>
-                <figure class="tile"><div class="frame"><img src="img/street-segmentation.webp" width="1200" height="750" alt="The same photo with trees, sky, sidewalk and poles each shaded a different color" fetchpriority="high"></div><h3>Segmentation</h3><figcaption>Labels every pixel, to measure how much is trees, buildings or sidewalk.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/corner-classification.webp" width="1200" height="750" alt="Downtown street corner with named boxes around street lights, poles, benches, a trash can and a traffic light" fetchpriority="high"></div><h3>Classification</h3><figcaption>Names objects, such as street lights and benches, so they can be counted.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/corner-segmentation.webp" width="1200" height="750" alt="The same corner with buildings, trees, sky, road, sidewalk and poles each shaded a different color" fetchpriority="high"></div><h3>Segmentation</h3><figcaption>Labels every pixel, to measure how much is trees, buildings or sidewalk.</figcaption></figure>
             </div>
-            <p class="credit">Photo: <a href="https://www.mapillary.com/app/?pKey=750924818909089">Spadina Crescent, 2020</a>, by a Mapillary contributor, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added.</p>
+            <p class="credit">Photo: <a href="https://www.mapillary.com/app/?pKey=499876417883837">21st Street East, 2020</a>, by a Mapillary contributor, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added.</p>
         </section>
         <section>
             <h2>More downtown streets</h2>
-            <p class="intro-text">The same four places, as photographed, with objects classified, and with every pixel segmented.</p>
-            <h3>Photo</h3>
-            <div class="views">
-                <img src="img/view-1-photo.webp" width="640" height="480" alt="Photo of the Saskatoon Board of Education building" loading="lazy">
-                <img src="img/view-2-photo.webp" width="640" height="480" alt="Photo of a plaza with tall poles" loading="lazy">
-                <img src="img/view-3-photo.webp" width="640" height="480" alt="Photo of a roundabout with a statue" loading="lazy">
-                <img src="img/view-4-photo.webp" width="640" height="480" alt="Photo of a glass building with small trees" loading="lazy">
+            <p>Switch between the photo and the two ways the model reads it. It misses some objects, which is why I checked it against 150 labelled views.</p>
+            <div class="looks">
+                <fieldset class="switch">
+                    <legend>Show</legend>
+                    <label><input type="radio" name="look" value="photo"><span>Photo</span></label>
+                    <label><input type="radio" name="look" value="classification" checked><span>Classification</span></label>
+                    <label><input type="radio" name="look" value="segmentation"><span>Segmentation</span></label>
+                </fieldset>
+                <ul class="key">
+                    <li style="--dot:#e69f00">Building</li><li style="--dot:#009e73">Trees and plants</li><li style="--dot:#aacd5f">Grass</li><li style="--dot:#56b4e9">Sky</li><li style="--dot:#6e6e6e">Road</li><li style="--dot:#cc79a7">Sidewalk</li><li style="--dot:#0072b2">Pole</li><li style="--dot:#f0e442">Street light</li><li style="--dot:#b4b4b4">Other</li>
+                </ul>
+                <div class="places">
+                    <figure>
+                        <div class="stack">
+                            <img class="photo" src="img/place-1-photo.webp" width="960" height="640" alt="Photo of 1st Avenue South" loading="lazy">
+                            <img class="classification" src="img/place-1-classification.webp" width="960" height="640" alt="1st Avenue South with named boxes around traffic lights, street lights, poles, benches and a trash can" loading="lazy">
+                            <img class="segmentation" src="img/place-1-segmentation.webp" width="960" height="640" alt="1st Avenue South with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                        </div>
+                        <figcaption>1st Avenue South</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="stack">
+                            <img class="photo" src="img/place-2-photo.webp" width="960" height="640" alt="Photo of 3rd Avenue South" loading="lazy">
+                            <img class="classification" src="img/place-2-classification.webp" width="960" height="640" alt="3rd Avenue South with named boxes around benches, poles, a trash can, a street light and traffic lights" loading="lazy">
+                            <img class="segmentation" src="img/place-2-segmentation.webp" width="960" height="640" alt="3rd Avenue South with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                        </div>
+                        <figcaption>3rd Avenue South</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="stack">
+                            <img class="photo" src="img/place-3-photo.webp" width="960" height="640" alt="Photo of Spadina Crescent East" loading="lazy">
+                            <img class="classification" src="img/place-3-classification.webp" width="960" height="640" alt="Spadina Crescent East with named boxes around a person running, benches, a trash can and a street light" loading="lazy">
+                            <img class="segmentation" src="img/place-3-segmentation.webp" width="960" height="640" alt="Spadina Crescent East with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                        </div>
+                        <figcaption>Spadina Crescent East</figcaption>
+                    </figure>
+                    <figure>
+                        <div class="stack">
+                            <img class="photo" src="img/place-4-photo.webp" width="960" height="640" alt="Photo of Spadina Crescent" loading="lazy">
+                            <img class="classification" src="img/place-4-classification.webp" width="960" height="640" alt="Spadina Crescent with named boxes around benches, trash cans, poles and a street light" loading="lazy">
+                            <img class="segmentation" src="img/place-4-segmentation.webp" width="960" height="640" alt="Spadina Crescent with buildings, trees, sky, road and sidewalk each shaded a different color" loading="lazy">
+                        </div>
+                        <figcaption>Spadina Crescent</figcaption>
+                    </figure>
+                </div>
             </div>
-            <h3>Classification</h3>
-            <div class="views">
-                <img src="img/view-1-classification.webp" width="640" height="480" alt="Classification of the Saskatoon Board of Education building" loading="lazy">
-                <img src="img/view-2-classification.webp" width="640" height="480" alt="Classification of a plaza with tall poles" loading="lazy">
-                <img src="img/view-3-classification.webp" width="640" height="480" alt="Classification of a roundabout with a statue" loading="lazy">
-                <img src="img/view-4-classification.webp" width="640" height="480" alt="Classification of a glass building with small trees" loading="lazy">
-            </div>
-            <h3>Segmentation</h3>
-            <div class="views">
-                <img src="img/view-1-segmentation.webp" width="640" height="480" alt="Segmentation of the Saskatoon Board of Education building" loading="lazy">
-                <img src="img/view-2-segmentation.webp" width="640" height="480" alt="Segmentation of a plaza with tall poles" loading="lazy">
-                <img src="img/view-3-segmentation.webp" width="640" height="480" alt="Segmentation of a roundabout with a statue" loading="lazy">
-                <img src="img/view-4-segmentation.webp" width="640" height="480" alt="Segmentation of a glass building with small trees" loading="lazy">
-            </div>
-            <p class="credit">Photos, left to right: <a href="https://www.mapillary.com/app/?pKey=384351289534667">3rd Avenue South</a>, <a href="https://www.mapillary.com/app/?pKey=394730515015916">Spadina Crescent</a>, <a href="https://www.mapillary.com/app/?pKey=300355241560785">roundabout</a>, <a href="https://www.mapillary.com/app/?pKey=518940209137364">2nd Avenue South</a>. All 2020, by Mapillary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>, with model labels added.</p>
+            <p class="credit">Photos: <a href="https://www.mapillary.com/app/?pKey=483578789590712">1st Avenue South</a>, <a href="https://www.mapillary.com/app/?pKey=384351289534667">3rd Avenue South</a>, <a href="https://www.mapillary.com/app/?pKey=311255253824799">Spadina Crescent East</a>, <a href="https://www.mapillary.com/app/?pKey=750924818909089">Spadina Crescent</a>. All 2020, by Mapillary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added.</p>
         </section>
         <section>
             <h2>How the pipeline works</h2>
