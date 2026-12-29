@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Computer vision projects by Ryan Ocampo: segmentation, shape and texture recognition, and neural networks.">
+    <meta name="description" content="Computer vision projects by Ryan Ocampo: greenery in street photos, lentil plot detection, texture recognition and neural networks.">
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=26">
+    <link rel="stylesheet" href="style.css?v=27">
     <title>Computer vision | Ryan Ocampo</title>
 </head>
 <body>
@@ -22,108 +22,128 @@
     <main id="main">
         <section class="page-title">
             <h1><span class="line"><span>Computer vision</span></span></h1>
-            <p class="lead">Teaching a computer to see starts with small, exact questions. Which pixels are the leaf? Is this grass or bark? I built these four projects to answer questions like that, and checked every result against known answers.</p>
+            <p class="lead">Teaching a computer to see starts with small, exact questions. How green is this street? Where are the plots in this field? I built these four projects to answer questions like that, then tested where each one breaks.</p>
             <dl class="facts">
                 <div><dt>Tools</dt><dd>Python, scikit-image, scikit-learn, Keras</dd></div>
-                <div><dt>Methods</dt><dd>Segmentation, shape and texture features, neural networks</dd></div>
-                <div><dt>Checked with</dt><dd>Dice score, outline distance, confusion matrices, unseen photos</dd></div>
+                <div><dt>Methods</dt><dd>Segmentation, blob detection, texture features, neural networks</dd></div>
+                <div><dt>Tested on</dt><dd>Saskatoon street photos, a lentil field, 7,390 pet photos</dd></div>
             </dl>
         </section>
-        <section id="leaf">
-            <h2>Finding a leaf in a cluttered photo</h2>
-            <p>Each photo shows one leaf on a messy desk, surrounded by paper, plastic and tools. The goal was to mark every pixel of the leaf automatically, without training a model.</p>
+        <section id="greenery">
+            <h2>Measuring greenery in street photos</h2>
+            <p>My <a href="street-design.html">street design research</a> measures trees and grass with a large image model. Here I do it with colour alone, which needs no training and far less computing.</p>
             <div class="shots">
-                <figure><img src="img/leaf-photo.webp" width="1017" height="672" alt="A dark green leaf lying on printed papers and folders" loading="lazy"><figcaption>1. The photo</figcaption></figure>
-                <figure><img src="img/leaf-greenness.webp" width="1017" height="672" alt="The same photo with the leaf bright green and everything else dark blue" loading="lazy"><figcaption>2. How green each pixel is</figcaption></figure>
-                <figure><img src="img/leaf-threshold.webp" width="1017" height="672" alt="The leaf in white on a dark background, with a few white specks in one corner" loading="lazy"><figcaption>3. Everything green enough</figcaption></figure>
-                <figure><img src="img/leaf-found.webp" width="1017" height="672" alt="The photo with a red outline that follows the edge of the leaf" loading="lazy"><figcaption>4. The leaf it found, after cleaning up</figcaption></figure>
+                <figure><img src="img/green-photo.webp" width="1200" height="750" alt="Trees and a lawn beside a sidewalk on 3rd Avenue North in Saskatoon" loading="lazy"><figcaption>1. The photo</figcaption></figure>
+                <figure><img src="img/green-score.webp" width="1200" height="750" alt="The same view with trees and grass bright green and everything else dark blue" loading="lazy"><figcaption>2. How green each pixel is</figcaption></figure>
+                <figure><img src="img/green-found.webp" width="1200" height="750" alt="The photo in grey with the trees and lawn filled in green" loading="lazy"><figcaption>3. The trees and grass it found</figcaption></figure>
+                <figure><img src="img/green-agree.webp" width="1200" height="750" alt="Scatter chart of green share for 260 photos. The colour method rises with the research model but stays below it on the greenest photos." loading="lazy"><figcaption>Each dot is one of 260 photos, compared with my research model</figcaption></figure>
             </div>
             <div class="skills">
                 <div class="skill violet">
                     <h3>Techniques</h3>
                     <ul>
                         <li>A greenness score that ignores brightness</li>
-                        <li>Otsu’s method, which picks the cut-off for each photo</li>
-                        <li>Morphology, to fill holes and trim specks</li>
-                        <li>Connected components, to keep only the largest shape</li>
+                        <li>Otsu’s method, which picks a cut-off for each photo</li>
+                        <li>A minimum cut-off, so a street with no greenery scores near zero</li>
+                        <li>Morphology, to clear away specks</li>
+                        <li>A random walker version for very noisy photos</li>
                     </ul>
                 </div>
                 <div class="skill green">
                     <h3>Results</h3>
-                    <p>It found the leaf in all 30 photos. On average, the shape it marked overlapped the correct one by 0.998, where 1 is a perfect match (Dice score).</p>
-                    <p>The leaf here had the worst single error. The outline was 101 pixels off at one point.</p>
+                    <p><b>Streets:</b> it agreed closely with the research model on 260 photos (correlation 0.83). It counts too little on the leafiest streets.</p>
+                    <p><b>Single leaves:</b> across 30 test photos, it matched the correct shape by 0.998 out of 1 (Dice score). The noisy version scored 0.989.</p>
                 </div>
                 <div class="skill orange">
                     <h3>What I learned</h3>
-                    <p>One score can hide a mistake. This leaf scored 0.996 for overlap, but my clean-up step had cut off its stem.</p>
-                    <p>Measuring the distance between outlines as well as the overlap is what showed me.</p>
+                    <p>A method can be nearly perfect on one set of photos and fail on the next. Otsu always picks something, so at first it found greenery on streets that had none.</p>
+                    <p>A minimum cut-off, without filling in gaps, fixed that. I chose it on one half of the photos and tested it on the other.</p>
                 </div>
             </div>
         </section>
-        <section id="noise">
-            <h2>Finding a leaf in a noisy photo</h2>
-            <p>These are the same kind of photos, now covered in noise. The method had to be light enough for a phone, so I couldn’t filter the noise out first.</p>
+        <section id="lentils">
+            <h2>Finding lentil plots in a field</h2>
+            <p>Plant breeders grow each type of lentil in its own small plot. Before they can study the plants in a field image, software has to find every plot and ignore the soil.</p>
             <div class="shots">
-                <figure><img src="img/noisy-photo.webp" width="1017" height="672" alt="A leaf on a desk with wrenches, in a grainy photo" loading="lazy"><figcaption>1. The noisy photo</figcaption></figure>
-                <figure><img src="img/noisy-markers.webp" width="1017" height="672" alt="The photo shaded green on the leaf, blue on the background and yellow along the edges" loading="lazy"><figcaption>2. Starting points: leaf in green, background in blue, undecided in yellow</figcaption></figure>
-                <figure><img src="img/noisy-found.webp" width="1017" height="672" alt="The noisy photo with a red outline that follows the leaf" loading="lazy"><figcaption>3. The leaf it found</figcaption></figure>
-                <figure><img src="img/noisy-missed.webp" width="1017" height="672" alt="A leaf partly over a dark book cover. The red outline cuts off the tip that lies on the cover." loading="lazy"><figcaption>Its weakest result, with one tip missed on the dark book cover</figcaption></figure>
+                <figure><img src="img/lentil-map.webp" width="1200" height="750" alt="Map of a field drawn as circles, one for each plot found. The main field is a dense grid, and a few orange circles sit on bare soil below it." loading="lazy"><figcaption>Each circle is one find, drawn at its real position and size</figcaption></figure>
+                <figure><img src="img/lentil-gap.webp" width="1200" height="750" alt="Close-up of the right side of the field, with a dashed box around an area where plots are missing" loading="lazy"><figcaption>Where it struggled</figcaption></figure>
             </div>
             <div class="skills">
                 <div class="skill violet">
                     <h3>Techniques</h3>
                     <ul>
-                        <li>Random walker, which spreads out from starting points and stops at edges</li>
-                        <li>Distance transform and watershed, to separate the leaf from objects touching it</li>
-                        <li>Colour averaged over whole pieces, to cancel the noise</li>
+                        <li>Blob detection with the Laplacian of Gaussian, compared with two other methods</li>
+                        <li>Blob sizes matched to the size of a plot</li>
+                        <li>An overlap limit, so each plot gets one circle</li>
                     </ul>
                 </div>
                 <div class="skill green">
                     <h3>Results</h3>
-                    <p>The average overlap was 0.989 across 30 photos, close to the 0.998 on the clean ones.</p>
-                    <p>The best photo scored 0.994 and the worst 0.977.</p>
+                    <p>It made 1,163 finds, and 953 of them are in the main field.</p>
+                    <p>Only about 20 landed on bare soil. A lower cut-off put 48 there.</p>
                 </div>
                 <div class="skill orange">
                     <h3>What I learned</h3>
-                    <p>The result is only as good as its starting points. My code marked the missed tip as background, and the random walker can’t undo that.</p>
-                    <p>Next time I’d leave mixed areas undecided and let it work them out.</p>
+                    <p>Good settings come from the thing you’re looking for. Plots are 20 to 30 pixels wide, so I searched for blobs about that size. Smaller ones split plots in two, and larger ones merged neighbours.</p>
+                    <p>Plots grow in a regular grid. Next, I’d use the grid to drop false finds and recheck the gaps.</p>
                 </div>
             </div>
         </section>
-        <section id="shape-texture">
-            <h2>Recognizing shapes and textures</h2>
-            <p>These are two sorting tasks. The first names a leaf’s type from its outline alone. The second names a surface, such as grass or bark, even when the photo has been turned.</p>
+        <section id="surfaces">
+            <h2>Recognizing surfaces by texture</h2>
+            <p>Texture can show whether a patch is road, grass, trees or a building, even without colour. I built two ways to describe texture, then tried the better one on Saskatoon street photos.</p>
             <div class="shots">
-                <figure><img src="img/shape-edge.webp" width="1200" height="750" alt="A leaf outline coloured by curvature, with orange tips and dark blue notches" loading="lazy"><figcaption>How curved each part of the edge is: pointed tips in orange, notches in blue</figcaption></figure>
-                <figure><img src="img/shape-missed.webp" width="1200" height="750" alt="Two leaf shapes: one with short, blunt lobes and one with a ragged tear" loading="lazy"><figcaption>The only two leaves it got wrong. One has unusually blunt tips, and the other is torn.</figcaption></figure>
-                <figure><img src="img/texture-steps.webp" width="1200" height="750" alt="Bar chart of the GLCM texture score after each change: 52.5, 66.2, 71.9, 87.8, 90.9 and 96.9 percent" loading="lazy"><figcaption>Improving GLCM, the first texture method, one change at a time</figcaption></figure>
-                <figure><img src="img/texture-missed.webp" width="1200" height="750" alt="Eight grey texture photos, each with a black corner" loading="lazy"><figcaption>Textures GLCM got wrong. All 10 of its mistakes had a black corner, left over from turning the photo.</figcaption></figure>
+                <figure><img src="img/surface-guesses.webp" width="1200" height="750" alt="Eight patches from street photos with the method’s guess under each. Four are right and four are wrong." loading="lazy"><figcaption>Four it got right and four it got wrong</figcaption></figure>
+                <figure><img src="img/surface-gap.webp" width="1200" height="750" alt="Bar chart: 98.8 percent on clean texture samples, 66 percent on street photos and 25 percent for random guessing" loading="lazy"><figcaption>Real streets are much harder than clean samples</figcaption></figure>
+                <figure><img src="img/texture-steps.webp" width="1200" height="750" alt="Bar chart of the GLCM texture score after each change: 52.5, 66.2, 71.9, 87.8, 90.9 and 96.9 percent" loading="lazy"><figcaption>Improving GLCM, the first method, one change at a time</figcaption></figure>
+                <figure><img src="img/texture-missed.webp" width="1200" height="750" alt="Eight grey texture photos, each with a black corner" loading="lazy"><figcaption>Samples GLCM got wrong. All 10 had a black corner, left over from turning the photo.</figcaption></figure>
             </div>
             <div class="skills">
                 <div class="skill violet">
                     <h3>Techniques</h3>
                     <ul>
-                        <li>A histogram of curvature at several scales, to describe an outline</li>
-                        <li>GLCM and local binary patterns, two ways to describe texture</li>
+                        <li>Local binary patterns, which compare each pixel with its neighbours</li>
+                        <li>GLCM, which counts how often grey levels sit side by side</li>
                         <li>K-nearest neighbours, to pick the closest known example</li>
-                        <li>Confusion matrices, to see which types get mixed up</li>
+                        <li>Confusion matrices, to see what gets mixed up</li>
                     </ul>
                 </div>
                 <div class="skill green">
                     <h3>Results</h3>
-                    <p><b>Leaf types:</b> 127 of 129 correct (98.4%).</p>
-                    <p><b>Textures:</b> 316 of 320 correct (98.8%) with local binary patterns, and 310 of 320 (96.9%) with GLCM.</p>
+                    <p><b>Clean samples:</b> 316 of 320 correct (98.8%) with local binary patterns, and 310 (96.9%) with GLCM. I tuned GLCM on these same samples, so its score may be a little high.</p>
+                    <p><b>Street photos:</b> 67 of 101 correct (66%). Trees were easiest. Buildings were most often mistaken for road.</p>
                 </div>
                 <div class="skill orange">
                     <h3>What I learned</h3>
-                    <p>What you measure matters more than the classifier. One feature, contrast, had much larger numbers than the rest and drowned them out, so removing it raised the score.</p>
-                    <p>I compared settings on the test photos, so scores on new ones could be a little lower. Next time I’d keep a separate set for that.</p>
+                    <p>Clean test data makes a method look better than it is. Street photos have blur and shadows, so I’d test on them from the start.</p>
+                    <p>What you measure matters too. One feature, contrast, had much larger numbers than the rest and drowned them out, so removing it raised the score.</p>
                 </div>
             </div>
         </section>
         <section id="cats-dogs">
             <h2>Teaching a network to tell cats from dogs</h2>
-            <p>I trained a small neural network from scratch on 23,000 photos. Then I adapted Inception V3, a large network already trained on everyday objects, and compared the two on 399 photos neither had seen.</p>
+            <p>I trained a small neural network from scratch on 23,000 photos. Then I adapted Inception V3, a large network already trained on everyday objects. Switch between them to compare their guesses.</p>
+            <div class="guesses" data-net="small">
+                <div class="net-switch" role="group" aria-label="Choose a network">
+                    <button type="button" data-net="small" aria-pressed="true">Small network</button>
+                    <button type="button" data-net="inception" aria-pressed="false">Inception V3</button>
+                    <p aria-live="polite" data-small="10 of 12 right" data-inception="12 of 12 right">10 of 12 right</p>
+                </div>
+                <div class="pets">
+                    <figure><img src="img/pet-1.webp" width="440" height="440" alt="A cream and grey cat with blue eyes" loading="lazy"><figcaption><span class="guess small"><b>Cat</b> 79% sure</span><span class="guess inception"><b>Cat</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-2.webp" width="440" height="440" alt="A tan dog with tall ears, facing the camera" loading="lazy"><figcaption><span class="guess small"><b>Dog</b> 99% sure</span><span class="guess inception"><b>Dog</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-3.webp" width="440" height="440" alt="A spotted silver cat standing on a blue background" loading="lazy"><figcaption><span class="guess small"><b>Cat</b> 87% sure</span><span class="guess inception"><b>Cat</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-4.webp" width="440" height="440" alt="A Siamese cat sitting in tall grass" loading="lazy"><figcaption><span class="guess small wrong"><b>Dog</b> 98% sure, wrong</span><span class="guess inception"><b>Cat</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-5.webp" width="440" height="440" alt="A small tan dog looking up from a tiled floor" loading="lazy"><figcaption><span class="guess small"><b>Dog</b> 98% sure</span><span class="guess inception"><b>Dog</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-6.webp" width="440" height="440" alt="A fluffy orange and white cat" loading="lazy"><figcaption><span class="guess small"><b>Cat</b> 99% sure</span><span class="guess inception"><b>Cat</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-7.webp" width="440" height="440" alt="A black and white spaniel in a green field" loading="lazy"><figcaption><span class="guess small"><b>Dog</b> 99% sure</span><span class="guess inception"><b>Dog</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-8.webp" width="440" height="440" alt="A grey cat with green eyes" loading="lazy"><figcaption><span class="guess small"><b>Cat</b> 94% sure</span><span class="guess inception"><b>Cat</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-9.webp" width="440" height="440" alt="A fluffy white dog walking indoors" loading="lazy"><figcaption><span class="guess small wrong"><b>Cat</b> 94% sure, wrong</span><span class="guess inception"><b>Dog</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-10.webp" width="440" height="440" alt="A pug licking its nose" loading="lazy"><figcaption><span class="guess small"><b>Dog</b> 99% sure</span><span class="guess inception"><b>Dog</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-11.webp" width="440" height="440" alt="A spotted silver kitten" loading="lazy"><figcaption><span class="guess small"><b>Cat</b> 99% sure</span><span class="guess inception"><b>Cat</b> 99% sure</span></figcaption></figure>
+                    <figure><img src="img/pet-12.webp" width="440" height="440" alt="A brown boxer dog in profile" loading="lazy"><figcaption><span class="guess small"><b>Dog</b> 99% sure</span><span class="guess inception"><b>Dog</b> 99% sure</span></figcaption></figure>
+                </div>
+            </div>
             <div class="shots">
                 <figure><img src="img/cnn-curve.webp" width="1200" height="750" alt="Line chart of accuracy over 40 training rounds. Accuracy on training photos keeps rising to 92 percent, while accuracy on other photos levels off near 87 percent after round 20." loading="lazy"><figcaption>The small network starts to memorize its training photos</figcaption></figure>
                 <figure><img src="img/cnn-compare.webp" width="1200" height="750" alt="Bar chart: the small network got 89.7 percent of new photos right after 93 minutes of training, and Inception V3 got 97.5 percent after 9.5 minutes" loading="lazy"><figcaption>The pretrained network was better, in a tenth of the time</figcaption></figure>
@@ -140,22 +160,23 @@
                 </div>
                 <div class="skill green">
                     <h3>Results</h3>
-                    <p><b>Small network:</b> 89.7% correct after 40 rounds.</p>
-                    <p><b>Inception V3:</b> 97.5% correct after one round. It also saw larger photos, 256 pixels wide instead of 64.</p>
+                    <p><b>First test, 399 photos:</b> 89.7% correct for the small network and 97.5% for Inception V3, which also saw larger photos.</p>
+                    <p><b>Second test, 7,390 pet photos:</b> 83% and 98%. The small network took a third of the cats for dogs.</p>
                 </div>
                 <div class="skill orange">
                     <h3>What I learned</h3>
-                    <p>More training isn’t always better. After about round 20, the small network improved only on photos it had already seen, so I could have stopped halfway.</p>
-                    <p>Starting from a pretrained network saves time and data. My <a href="street-design.html">street design research</a> starts from one too.</p>
+                    <p>More training isn’t always better. After about round 20, the small network improved only on photos it had already seen.</p>
+                    <p>Starting from a pretrained network saves time, and it held up better on a new set of photos. My <a href="street-design.html">street design research</a> starts from one too.</p>
                 </div>
             </div>
         </section>
         <p class="links"><a class="button" href="projects.html">All projects</a> <a href="street-design.html">See my street design research</a></p>
-        <p class="credit">I didn’t take the leaf photos; they came with the project data. Textures are from the Brodatz collection. I made the in-between leaf pictures by running my code again on saved copies of the photos.</p>
+        <p class="credit">Street photo: <a href="https://www.mapillary.com/app/?pKey=513705636432523">3rd Avenue North, 2020</a>. Street surfaces: photos <a href="https://www.mapillary.com/app/?pKey=985031748902343" aria-label="Street photo 1">1</a> <a href="https://www.mapillary.com/app/?pKey=144358271069016" aria-label="Street photo 2">2</a> <a href="https://www.mapillary.com/app/?pKey=325298402306017" aria-label="Street photo 3">3</a> <a href="https://www.mapillary.com/app/?pKey=477355633588078" aria-label="Street photo 4">4</a> <a href="https://www.mapillary.com/app/?pKey=141408374645297" aria-label="Street photo 5">5</a> <a href="https://www.mapillary.com/app/?pKey=1935861516577676" aria-label="Street photo 6">6</a> <a href="https://www.mapillary.com/app/?pKey=817257385585796" aria-label="Street photo 7">7</a> <a href="https://www.mapillary.com/app/?pKey=945093339611381" aria-label="Street photo 8">8</a>. All by Mapillary contributors, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>, cropped and marked up. The lentil map is drawn from a field image provided by Dr. Kirstin Bett, Plant Sciences, University of Saskatchewan. Clean textures: Brodatz collection. Cats and dogs: <a href="https://www.robots.ox.ac.uk/~vgg/data/pets/">Oxford-IIIT Pet Dataset</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>, cropped. Their guesses come from a fresh run of the same code, with Inception V3 trained on 5,000 photos.</p>
     </main>
     <footer class="site-footer">
         <h2>Get in touch</h2>
         <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
     </footer>
+    <script src="guesses.js?v=1"></script>
 </body>
 </html>

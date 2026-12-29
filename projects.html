@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=26">
+    <link rel="stylesheet" href="style.css?v=27">
     <title>Projects | Ryan Ocampo</title>
 </head>
 <body>
@@ -53,32 +53,32 @@
         <section id="computer-vision">
         <h2>Computer vision</h2>
         <div class="grid">
-            <article class="tile linked" id="cv-leaf">
-                <div class="frame"><div class="wipe"><img src="img/leaf-tile.webp" width="1200" height="750" alt="A leaf on a desk covered in papers" loading="lazy"><img src="img/leaf-tile-found.webp" width="1200" height="750" alt="The same leaf with a red outline around it" class="labels" loading="lazy"></div></div>
-                <h3><a href="computer-vision.html#leaf">Finding a leaf in a cluttered photo</a></h3>
+            <article class="tile linked" id="cv-greenery">
+                <div class="frame"><div class="wipe"><img src="img/green-photo.webp" width="1200" height="750" alt="Trees and a lawn on 3rd Avenue North in Saskatoon" loading="lazy"><img src="img/green-found.webp" width="1200" height="750" alt="The same view with the trees and grass filled in green" class="labels" loading="lazy"></div></div>
+                <h3><a href="computer-vision.html#greenery">Measuring greenery in street photos</a></h3>
                 <p class="tools">Python, scikit-image</p>
-                <p>Marks every pixel of a leaf on a messy desk. Its overlap with the correct shape averaged 0.998 out of 1 across 30 photos.</p>
+                <p>Finds trees and grass from colour alone, and agrees closely with the large model from my street design research.</p>
                 <p class="more" aria-hidden="true">See how it works</p>
             </article>
-            <article class="tile linked" id="cv-noise">
-                <div class="frame"><div class="wipe"><img src="img/noisy-tile.webp" width="1200" height="750" alt="A leaf and wrenches in a grainy photo" loading="lazy"><img src="img/noisy-tile-markers.webp" width="1200" height="750" alt="The same photo shaded into leaf, background and undecided areas" class="labels" loading="lazy"></div></div>
-                <h3><a href="computer-vision.html#noise">Finding a leaf in a noisy photo</a></h3>
+            <article class="tile linked" id="cv-lentils">
+                <div class="frame"><div class="wipe charts"><img src="img/lentil-map.webp" width="1200" height="750" alt="Map of a lentil field with a circle for every plot found" loading="lazy"><img src="img/lentil-gap.webp" width="1200" height="750" alt="Close-up of the area where plots were missed" class="labels" loading="lazy"></div></div>
+                <h3><a href="computer-vision.html#lentils">Finding lentil plots in a field</a></h3>
                 <p class="tools">Python, scikit-image</p>
-                <p>The same task through heavy noise, without filtering it out first. It still scored 0.989 out of 1.</p>
+                <p>Picks out more than 900 small plots in one field image, so plant breeders could study each one.</p>
                 <p class="more" aria-hidden="true">See how it works</p>
             </article>
-            <article class="tile linked" id="cv-shape">
-                <div class="frame"><div class="wipe charts"><img src="img/shape-plain.webp" width="1200" height="750" alt="A plain leaf shape" loading="lazy"><img src="img/shape-edge.webp" width="1200" height="750" alt="The leaf’s outline coloured by how curved it is" class="labels" loading="lazy"></div></div>
-                <h3><a href="computer-vision.html#shape-texture">Recognizing shapes and textures</a></h3>
+            <article class="tile linked" id="cv-surfaces">
+                <div class="frame"><div class="wipe charts"><img src="img/surface-guesses.webp" width="1200" height="750" alt="Eight street surface patches with a guess under each" loading="lazy"><img src="img/surface-gap.webp" width="1200" height="750" alt="Bar chart: 98.8 percent on clean samples, 66 percent on street photos" class="labels" loading="lazy"></div></div>
+                <h3><a href="computer-vision.html#surfaces">Recognizing surfaces by texture</a></h3>
                 <p class="tools">Python, scikit-learn</p>
-                <p>Names leaf types from their outlines and surfaces from their texture, with over 98% correct on both.</p>
+                <p>Tells road, grass, trees and buildings apart by texture. It’s nearly perfect on clean samples, but real streets are harder.</p>
                 <p class="more" aria-hidden="true">See how it works</p>
             </article>
             <article class="tile linked" id="cv-cats-dogs">
-                <div class="frame"><div class="wipe charts"><img src="img/cnn-compare.webp" width="1200" height="750" alt="Bar chart: 89.7 percent for a small network, 97.5 percent for Inception V3" loading="lazy"><img src="img/cnn-curve.webp" width="1200" height="750" alt="Line chart of the small network’s accuracy over 40 training rounds" class="labels" loading="lazy"></div></div>
+                <div class="frame"><div class="wipe"><img src="img/pets-small.webp" width="1200" height="750" alt="Six pet photos with the small network’s guesses, two of them wrong" loading="lazy"><img src="img/pets-inception.webp" width="1200" height="750" alt="The same photos with Inception V3’s guesses, all correct" class="labels" loading="lazy"></div></div>
                 <h3><a href="computer-vision.html#cats-dogs">Teaching a network to tell cats from dogs</a></h3>
                 <p class="tools">Python, Keras</p>
-                <p>A network trained from scratch against a pretrained one. The pretrained one won, in a tenth of the time.</p>
+                <p>A network trained from scratch against a pretrained one, tested on 7,390 new photos. Hover to compare their guesses.</p>
                 <p class="more" aria-hidden="true">See how it works</p>
             </article>
         </div>
