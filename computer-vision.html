@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Computer vision projects by Ryan Ocampo: segmentation, shape and texture recognition, and neural networks.">
+    <meta name="theme-color" content="#dbe8ff">
+    <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="style.css?v=26">
+    <title>Computer vision | Ryan Ocampo</title>
+</head>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+        <nav aria-label="Main">
+            <a href="index.html">Home</a>
+            <a href="projects.html">Projects</a>
+            <a href="mailto:ocamporyan137@gmail.com">Contact</a>
+        </nav>
+    </header>
+    <main id="main">
+        <section class="page-title">
+            <h1><span class="line"><span>Computer vision</span></span></h1>
+            <p class="lead">Teaching a computer to see starts with small, exact questions. Which pixels are the leaf? Is this grass or bark? I built these four projects to answer questions like that, and checked every result against known answers.</p>
+            <dl class="facts">
+                <div><dt>Tools</dt><dd>Python, scikit-image, scikit-learn, Keras</dd></div>
+                <div><dt>Methods</dt><dd>Segmentation, shape and texture features, neural networks</dd></div>
+                <div><dt>Checked with</dt><dd>Dice score, outline distance, confusion matrices, unseen photos</dd></div>
+            </dl>
+        </section>
+        <section id="leaf">
+            <h2>Finding a leaf in a cluttered photo</h2>
+            <p>Each photo shows one leaf on a messy desk, surrounded by paper, plastic and tools. The goal was to mark every pixel of the leaf automatically, without training a model.</p>
+            <div class="shots">
+                <figure><img src="img/leaf-photo.webp" width="1017" height="672" alt="A dark green leaf lying on printed papers and folders" loading="lazy"><figcaption>1. The photo</figcaption></figure>
+                <figure><img src="img/leaf-greenness.webp" width="1017" height="672" alt="The same photo with the leaf bright green and everything else dark blue" loading="lazy"><figcaption>2. How green each pixel is</figcaption></figure>
+                <figure><img src="img/leaf-threshold.webp" width="1017" height="672" alt="The leaf in white on a dark background, with a few white specks in one corner" loading="lazy"><figcaption>3. Everything green enough</figcaption></figure>
+                <figure><img src="img/leaf-found.webp" width="1017" height="672" alt="The photo with a red outline that follows the edge of the leaf" loading="lazy"><figcaption>4. The leaf it found, after cleaning up</figcaption></figure>
+            </div>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>A greenness score that ignores brightness</li>
+                        <li>Otsu’s method, which picks the cut-off for each photo</li>
+                        <li>Morphology, to fill holes and trim specks</li>
+                        <li>Connected components, to keep only the largest shape</li>
+                    </ul>
+                </div>
+                <div class="skill green">
+                    <h3>Results</h3>
+                    <p>It found the leaf in all 30 photos. On average, the shape it marked overlapped the correct one by 0.998, where 1 is a perfect match (Dice score).</p>
+                    <p>The leaf here had the worst single error. The outline was 101 pixels off at one point.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>What I learned</h3>
+                    <p>One score can hide a mistake. This leaf scored 0.996 for overlap, but my clean-up step had cut off its stem.</p>
+                    <p>Measuring the distance between outlines as well as the overlap is what showed me.</p>
+                </div>
+            </div>
+        </section>
+        <section id="noise">
+            <h2>Finding a leaf in a noisy photo</h2>
+            <p>These are the same kind of photos, now covered in noise. The method had to be light enough for a phone, so I couldn’t filter the noise out first.</p>
+            <div class="shots">
+                <figure><img src="img/noisy-photo.webp" width="1017" height="672" alt="A leaf on a desk with wrenches, in a grainy photo" loading="lazy"><figcaption>1. The noisy photo</figcaption></figure>
+                <figure><img src="img/noisy-markers.webp" width="1017" height="672" alt="The photo shaded green on the leaf, blue on the background and yellow along the edges" loading="lazy"><figcaption>2. Starting points: leaf in green, background in blue, undecided in yellow</figcaption></figure>
+                <figure><img src="img/noisy-found.webp" width="1017" height="672" alt="The noisy photo with a red outline that follows the leaf" loading="lazy"><figcaption>3. The leaf it found</figcaption></figure>
+                <figure><img src="img/noisy-missed.webp" width="1017" height="672" alt="A leaf partly over a dark book cover. The red outline cuts off the tip that lies on the cover." loading="lazy"><figcaption>Its weakest result, with one tip missed on the dark book cover</figcaption></figure>
+            </div>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>Random walker, which spreads out from starting points and stops at edges</li>
+                        <li>Distance transform and watershed, to separate the leaf from objects touching it</li>
+                        <li>Colour averaged over whole pieces, to cancel the noise</li>
+                    </ul>
+                </div>
+                <div class="skill green">
+                    <h3>Results</h3>
+                    <p>The average overlap was 0.989 across 30 photos, close to the 0.998 on the clean ones.</p>
+                    <p>The best photo scored 0.994 and the worst 0.977.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>What I learned</h3>
+                    <p>The result is only as good as its starting points. My code marked the missed tip as background, and the random walker can’t undo that.</p>
+                    <p>Next time I’d leave mixed areas undecided and let it work them out.</p>
+                </div>
+            </div>
+        </section>
+        <section id="shape-texture">
+            <h2>Recognizing shapes and textures</h2>
+            <p>These are two sorting tasks. The first names a leaf’s type from its outline alone. The second names a surface, such as grass or bark, even when the photo has been turned.</p>
+            <div class="shots">
+                <figure><img src="img/shape-edge.webp" width="1200" height="750" alt="A leaf outline coloured by curvature, with orange tips and dark blue notches" loading="lazy"><figcaption>How curved each part of the edge is: pointed tips in orange, notches in blue</figcaption></figure>
+                <figure><img src="img/shape-missed.webp" width="1200" height="750" alt="Two leaf shapes: one with short, blunt lobes and one with a ragged tear" loading="lazy"><figcaption>The only two leaves it got wrong. One has unusually blunt tips, and the other is torn.</figcaption></figure>
+                <figure><img src="img/texture-steps.webp" width="1200" height="750" alt="Bar chart of the GLCM texture score after each change: 52.5, 66.2, 71.9, 87.8, 90.9 and 96.9 percent" loading="lazy"><figcaption>Improving GLCM, the first texture method, one change at a time</figcaption></figure>
+                <figure><img src="img/texture-missed.webp" width="1200" height="750" alt="Eight grey texture photos, each with a black corner" loading="lazy"><figcaption>Textures GLCM got wrong. All 10 of its mistakes had a black corner, left over from turning the photo.</figcaption></figure>
+            </div>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>A histogram of curvature at several scales, to describe an outline</li>
+                        <li>GLCM and local binary patterns, two ways to describe texture</li>
+                        <li>K-nearest neighbours, to pick the closest known example</li>
+                        <li>Confusion matrices, to see which types get mixed up</li>
+                    </ul>
+                </div>
+                <div class="skill green">
+                    <h3>Results</h3>
+                    <p><b>Leaf types:</b> 127 of 129 correct (98.4%).</p>
+                    <p><b>Textures:</b> 316 of 320 correct (98.8%) with local binary patterns, and 310 of 320 (96.9%) with GLCM.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>What I learned</h3>
+                    <p>What you measure matters more than the classifier. One feature, contrast, had much larger numbers than the rest and drowned them out, so removing it raised the score.</p>
+                    <p>I compared settings on the test photos, so scores on new ones could be a little lower. Next time I’d keep a separate set for that.</p>
+                </div>
+            </div>
+        </section>
+        <section id="cats-dogs">
+            <h2>Teaching a network to tell cats from dogs</h2>
+            <p>I trained a small neural network from scratch on 23,000 photos. Then I adapted Inception V3, a large network already trained on everyday objects, and compared the two on 399 photos neither had seen.</p>
+            <div class="shots">
+                <figure><img src="img/cnn-curve.webp" width="1200" height="750" alt="Line chart of accuracy over 40 training rounds. Accuracy on training photos keeps rising to 92 percent, while accuracy on other photos levels off near 87 percent after round 20." loading="lazy"><figcaption>The small network starts to memorize its training photos</figcaption></figure>
+                <figure><img src="img/cnn-compare.webp" width="1200" height="750" alt="Bar chart: the small network got 89.7 percent of new photos right after 93 minutes of training, and Inception V3 got 97.5 percent after 9.5 minutes" loading="lazy"><figcaption>The pretrained network was better, in a tenth of the time</figcaption></figure>
+            </div>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Techniques</h3>
+                    <ul>
+                        <li>A convolutional network with four layers, in Keras</li>
+                        <li>Flipped, zoomed and slanted copies of photos, for variety</li>
+                        <li>L2 regularization, to discourage memorizing</li>
+                        <li>Transfer learning, by retraining only the final layers of Inception V3</li>
+                    </ul>
+                </div>
+                <div class="skill green">
+                    <h3>Results</h3>
+                    <p><b>Small network:</b> 89.7% correct after 40 rounds.</p>
+                    <p><b>Inception V3:</b> 97.5% correct after one round. It also saw larger photos, 256 pixels wide instead of 64.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>What I learned</h3>
+                    <p>More training isn’t always better. After about round 20, the small network improved only on photos it had already seen, so I could have stopped halfway.</p>
+                    <p>Starting from a pretrained network saves time and data. My <a href="street-design.html">street design research</a> starts from one too.</p>
+                </div>
+            </div>
+        </section>
+        <p class="links"><a class="button" href="projects.html">All projects</a> <a href="street-design.html">See my street design research</a></p>
+        <p class="credit">I didn’t take the leaf photos; they came with the project data. Textures are from the Brodatz collection. I made the in-between leaf pictures by running my code again on saved copies of the photos.</p>
+    </main>
+    <footer class="site-footer">
+        <h2>Get in touch</h2>
+        <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
+    </footer>
+</body>
+</html>
