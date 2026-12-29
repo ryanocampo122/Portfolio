@@ -334,6 +334,22 @@ main > section + section {
     transform: translateY(-6px) scale(1.02);
 }
 
+/* A company logo beside a heading */
+.with-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.with-logo img {
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    background: #fff;
+}
+
 /* A project with a section to itself: picture beside the text */
 .tile.solo {
     display: grid;
