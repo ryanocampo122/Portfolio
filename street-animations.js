@@ -84,7 +84,7 @@
         };
     }
 
-    // Reddit comments: hide who wrote it, then tag the place and the street feature ---------
+    // Reddit: scrape a post, add its comments, then tag the place and the street feature -----
 
     function chips(svg, words) {
         return words.map(function (word) {
@@ -97,34 +97,47 @@
         });
     }
     function comments(svg) {
-        add(svg, "circle", { cx: 42, cy: 32, r: 17, fill: "#c9d6ee" });
-        var name = add(svg, "text", { x: 70, y: 40, "font-size": 23, "font-weight": 700 });
-        var words = chips(svg, [[24, 66, 118, "Downtown"], [148, 66, 62, "gets"], [216, 66, 30, "a"], [252, 66, 66, "little"], [324, 66, 62, "dark"], [392, 66, 118, "at night."],
-            [24, 112, 58, "Text"], [88, 112, 48, "me"], [142, 112, 36, "at"], [184, 112, 158, "306-555-0142"]]);
-        var place = words[0], little = words[3], dark = words[4], phone = words[9];
-        // "lit" is hiding inside "little"
-        var trap = add(svg, "path", { d: "M259 100H280", stroke: "#c2480c", "stroke-width": 4, "stroke-linecap": "round" });
-        var rows = [["Privacy", "Name scrambled, phone number hidden", "#6b4fe0", 1], ["Place", "Downtown", BLUE, 3], ["Street feature", "Lighting, from the word “dark”", GREEN, 4.4], ["Not counted", "The “lit” inside “little”", "#c2480c", 5.8]].map(function (row, i) {
-            var group = add(svg, "g", {}), y = 200 + i * 46;
-            add(group, "circle", { cx: 34, cy: y - 7, r: 9, fill: row[2] });
-            add(group, "text", { x: 54, y: y, "font-size": 21, "font-weight": 700 }, row[0]);
-            add(group, "text", { x: 212, y: y, "font-size": 21 }, row[1]);
-            return { group: group, start: row[3] };
+        // One real thread, reworded. The tags are the ones in the data.
+        var step = add(svg, "text", { x: 24, y: 32, "font-size": 24, "font-weight": 700 });
+        var post = add(svg, "g", {});
+        add(post, "rect", { x: 20, y: 48, width: 560, height: 98, rx: 12, fill: "#e4e0fb" });
+        add(post, "text", { x: 38, y: 74, "font-size": 18, "class": "soft" }, "Post in r/saskatoon, August 2026");
+        add(post, "text", { x: 38, y: 103, "font-size": 23, "font-weight": 700 }, "How safe is it to walk on campus after dark?");
+        add(post, "text", { x: 38, y: 131, "font-size": 18, "class": "soft" }, "Found by searching “safe” and “safety”");
+        var thread = add(svg, "path", { fill: "none", stroke: "#b9b1ee", "stroke-width": 4, "stroke-linecap": "round" });
+        var cards = [
+            [["Campus is probably the safest spot at "], ["night"]], [["No "], ["lights"], [" work on the field house path"]],
+            [["Stick to paths that have "], ["streetlights"]], [["Dog spray makes me feel safer "], ["downtown"]]
+        ].map(function (pieces, i) {
+            var tag = [["Time of day", ORANGE, "#fbd3bd"], ["Lighting", GREEN, "#a5dbad"], ["Lighting", GREEN, "#a5dbad"], ["Downtown", BLUE, "#b9d0fb"]][i];
+            var y = 158 + i * 52, group = add(svg, "g", {});
+            add(group, "rect", { x: 52, y: y, width: 528, height: 44, rx: 10, fill: "#edf1fa" });
+            var line = add(group, "text", { x: 66, y: y + 29, "font-size": 19 });
+            var found = pieces.map(function (piece) {
+                var span = add(line, "tspan", {}, piece[0]);
+                return piece[0].indexOf(" ") < 0 ? span : null;
+            }).filter(Boolean)[0];
+            var chip = add(group, "g", {});
+            add(chip, "rect", { x: 458, y: y + 6, width: 114, height: 32, rx: 8, fill: tag[2] });
+            add(chip, "text", { x: 515, y: y + 28, "text-anchor": "middle", "font-size": 18, "font-weight": 600 }, tag[0]);
+            return { group: group, chip: chip, found: found, start: 2.6 + i * 0.5, tagged: 6 + i * 0.6 };
         });
-        var end = add(svg, "text", { x: 24, y: 414, "font-size": 23, "font-weight": 700 }, "195 posts and 6,403 comments, ready to score");
+        var more = add(svg, "text", { x: 66, y: 386, "font-size": 19, "class": "soft" }, "and 23 more comments under this post");
+        var end = add(svg, "text", { x: 24, y: 422, "font-size": 23, "font-weight": 700 }, "In total: 195 posts + 6,403 comments");
         return {
-            length: 9,
+            length: 11,
             draw: function (time) {
-                var hidden = time > 1.2;
-                say(name, hidden ? "18063a853b304490" : "prairie_walker");
-                say(phone.words, hidden ? "[phone]" : "306-555-0142");
-                phone.box.setAttribute("fill", time > 0.8 ? "#d9d0fa" : "#edf1fa");
-                place.box.setAttribute("fill", time > 3 ? "#b9d0fb" : "#edf1fa");
-                dark.box.setAttribute("fill", time > 4.4 ? "#a5dbad" : "#edf1fa");
-                little.box.setAttribute("fill", time > 5.8 ? "#fbd3bd" : "#edf1fa");
-                set(trap, { opacity: part(time, 5.8, 6.1) });
-                rows.forEach(function (row) { set(row.group, { opacity: part(time, row.start, row.start + 0.4) }); });
-                set(end, { opacity: part(time, 7.4, 7.9) });
+                say(step, time < 2.4 ? "1. Scrape the post" : time < 5.8 ? "2. Add its 27 comments" : "3. Tag places and street features");
+                set(post, { opacity: part(time, 0.2, 0.7) });
+                set(thread, { d: "M36 156V" + (156 + 180 * part(time, 2.5, 4.5)), opacity: part(time, 2.4, 2.6) });
+                cards.forEach(function (card) {
+                    var shown = part(time, card.start, card.start + 0.5), tagged = part(time, card.tagged, card.tagged + 0.4);
+                    set(card.group, { opacity: shown, transform: "translate(0 " + (1 - shown) * -16 + ")" });
+                    set(card.chip, { opacity: tagged });
+                    set(card.found, { "font-weight": tagged > 0.5 ? 700 : 400 });
+                });
+                set(more, { opacity: part(time, 4.7, 5.1) });
+                set(end, { opacity: part(time, 8.8, 9.3) });
             }
         };
     }
@@ -132,13 +145,13 @@
     // VADER with and without the project's changes, on the same sentence -------------------
 
     function adjusted(svg) {
-        var words = chips(svg, [[24, 10, 58, "That"], [88, 10, 66, "alley"], [160, 10, 68, "feels"], [234, 10, 92, "sketchy"], [332, 10, 52, "and"], [390, 10, 92, "unsafe."],
-            [24, 56, 34, "Is"], [64, 56, 30, "it"], [100, 56, 60, "safe"], [166, 56, 36, "to"], [208, 56, 62, "walk"], [276, 56, 76, "there?"]]);
-        var sketchy = words[3], unsafe = words[5], safe = words[8], signal = [sketchy, unsafe, safe];
+        var words = chips(svg, [[24, 10, 50, "Big"], [80, 10, 72, "cities"], [158, 10, 54, "feel"], [218, 10, 60, "safe"], [284, 10, 36, "at"], [326, 10, 72, "night."],
+            [24, 56, 62, "Ours"], [92, 56, 66, "feels"], [164, 56, 92, "unsafe,"], [262, 56, 58, "with"], [326, 56, 38, "no"], [370, 56, 54, "one"], [430, 56, 122, "downtown."]]);
+        var safe = words[3], unsafe = words[8], no = words[10], signal = [safe, unsafe, no];
         function place(score) { return 300 + score * 260; }
         var panels = [
-            { y: 128, title: "Standard VADER", values: ["sketchy 0", "unsafe 0", "safe +1.9"], score: 0.44, label: "+0.44, positive", start: 1.6 },
-            { y: 266, title: "Adjusted for this study", values: ["sketchy −1.5", "unsafe −1.9", "safe +1.9"], score: -0.36, label: "−0.36, negative", start: 5.2 }
+            { y: 128, title: "Standard VADER", values: ["safe +1.9", "unsafe 0", "no −1.2"], score: 0.18, label: "+0.18, positive", start: 1.6 },
+            { y: 266, title: "Adjusted for this study", values: ["safe +1.9", "unsafe −1.9", "no −1.2"], score: -0.30, label: "−0.30, negative", start: 5.2 }
         ].map(function (panel) {
             var group = add(svg, "g", {}), y = panel.y;
             add(group, "text", { x: 24, y: y, "font-size": 23, "font-weight": 700 }, panel.title);
@@ -153,13 +166,13 @@
             panel.group = group;
             return panel;
         });
-        var end = add(svg, "text", { x: 24, y: 420, "font-size": 21, "font-weight": 600 }, "This changed the label on 46 of 6,403 comments");
+        var end = add(svg, "text", { x: 24, y: 420, "font-size": 21, "font-weight": 600 }, "Across the data, 46 of 6,403 comments changed label");
         return {
             length: 11,
             draw: function (time) {
                 var second = time > 5.6;
                 words.forEach(function (word) { if (signal.indexOf(word) < 0) set(word.group, { opacity: 1 - 0.55 * part(time, 1, 1.4) }); });
-                sketchy.box.setAttribute("fill", second ? "#f9b592" : "#edf1fa");
+                no.box.setAttribute("fill", time > 2.6 ? "#f9b592" : "#edf1fa");
                 unsafe.box.setAttribute("fill", second ? "#f9b592" : "#edf1fa");
                 safe.box.setAttribute("fill", time > 2.6 ? "#a5dbad" : "#edf1fa");
                 panels.forEach(function (panel) {

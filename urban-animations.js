@@ -32,7 +32,7 @@
             draw: function (time) {
                 var first = part(time, 3.4, 4.8), second = part(time, 6.2, 7.6);
                 say(total, thousands(10388 * part(time, 0.2, 2.6) - 1461 * first - 1406 * second) + " posts");
-                say(note, time < 3.2 ? "Collected from Reddit. Each dot is 25 posts." : time < 6 ? "Remove posts that are off topic" : time < 8 ? "Remove posts only about COVID-19" : "Ready to analyse");
+                say(note, time < 3.2 ? "Scraped from Reddit. Each dot is 25 posts." : time < 6 ? "Remove posts that are off topic" : time < 8 ? "Remove posts only about COVID-19" : "Ready to analyse");
                 dots.forEach(function (dot) {
                     var shown = part(time, dot.start, dot.start + 0.4);
                     var marked = dot.leaves ? part(time, dot.leaves - 0.7, dot.leaves - 0.2) : 0;
@@ -110,20 +110,20 @@
             return { group: group, box: box, words: words };
         }
         var plain = "#edf1fa";
-        var others = [[24, 14, 48, "My", "my"], [78, 14, 58, "bike"], [142, 14, 54, "was"], [278, 14, 118, "downtown"], [24, 58, 80, "Police", "police"], [110, 58, 62, "were"]].map(function (word) {
+        // A real post from the data: a Global News headline shared in r/Edmonton, January 2022
+        var words = [[24, 14, 126, "Edmonton’s", "edmonton s"], [156, 14, 114, "Chinatown", "chinatown"], [276, 14, 122, "community"], [404, 14, 48, "fed"], [458, 14, 40, "up"], [504, 14, 56, "with"],
+            [24, 58, 74, "crime,", "crime"], [104, 58, 118, "vandalism:", "vandalism"], [228, 58, 100, "‘Nobody", "nobody"], [334, 58, 64, "feels"], [404, 58, 66, "safe’", "safe"]].map(function (word) {
             var made = chip(word[0], word[1], word[2], word[3]);
             made.box.setAttribute("fill", plain);
             made.raw = word[3];
             made.clean = word[4] || word[3];
             return made;
         });
-        var stolen = chip(202, 14, 70, "stolen"), bang = chip(402, 14, 36, "!!"), very = chip(178, 58, 56, "very"), helpful = chip(240, 58, 84, "helpful");
-        var link = chip(330, 58, 246, "https://example.com");
-        link.box.setAttribute("fill", "#fbd3bd");
+        var crime = words[6], nobody = words[8], safe = words[10];
 
         // Bars for the words that count, left = negative, right = positive
-        var middle = 340, unit = 82;
-        var rows = [["stolen", 128, 0, -2.2, "−2.2", 2.6], ["very helpful", 164, 0, 2.093, "+2.1", 3.9], ["!!", 200, 0, -0.584, "−0.6", 5.2]].map(function (row) {
+        var middle = 340, unit = 76;
+        var rows = [["crime", 128, 0, -2.5, "−2.5", 2.6], ["safe", 164, 0, 1.9, "+1.9", 3.9], ["nobody", 200, 0, 0, "no score", 5.2]].map(function (row) {
             var group = add(svg, "g", {});
             return {
                 group: group, row: row, name: add(group, "text", { x: 24, y: row[1] + 20, "font-size": 21 }, row[0]),
@@ -157,32 +157,27 @@
             length: 13,
             draw: function (time) {
                 var cleaned = time > 1.4, scoring = part(time, 2.2, 2.6);
-                others.forEach(function (word) {
+                words.forEach(function (word) {
                     say(word.words, cleaned ? word.clean : word.raw);
-                    set(word.group, { opacity: 1 - 0.55 * scoring });
+                    set(word.group, { opacity: word === crime || word === safe || word === nobody ? 1 : 1 - 0.55 * scoring });
                 });
-                set(link.group, { opacity: 1 - part(time, 1, 1.7), transform: "translate(0 " + -20 * part(time, 1, 1.7) + ")" });
-                set(stolen.box, { fill: time > 2.6 ? "#f9b592" : plain });
-                set(helpful.box, { fill: time > 3.9 ? "#a5dbad" : plain });
-                set(very.box, { fill: time > 4.5 ? "#a5dbad" : plain });
-                set(bang.box, { fill: time > 5.2 ? "#f9b592" : plain });
+                set(crime.box, { fill: time > 2.6 ? "#f9b592" : plain });
+                set(safe.box, { fill: time > 3.9 ? "#a5dbad" : plain });
+                set(nobody.box, { fill: time > 5.2 ? "#cfd6e6" : plain });
                 set(axis, { opacity: scoring });
-                rows.forEach(function (item, i) {
+                rows.forEach(function (item) {
                     var row = item.row, grown = part(time, row[5], row[5] + 0.5), value = row[3] * grown;
-                    // "helpful" is +1.8 until "very" boosts it to +2.1
-                    if (i === 1) value = 1.8 * grown + 0.293 * part(time, 4.5, 4.9);
                     var width = Math.abs(value) * unit;
                     set(item.group, { opacity: grown > 0 ? 1 : 0 });
                     set(item.bar, { x: value < 0 ? middle - width : middle, width: width });
                     set(item.value, { x: middle + (value < 0 ? -width - 8 : width + 8) });
-                    say(item.name, i === 1 && time < 4.5 ? "helpful" : row[0]);
-                    say(item.value, i === 1 && time < 4.7 ? "+1.8" : row[4]);
+                    say(item.value, row[4]);
                 });
                 set(scale, { opacity: part(time, 6.2, 6.7) });
-                var moved = part(time, 6.9, 7.9), score = -0.18 * moved;
+                var moved = part(time, 6.9, 7.9), score = -0.15 * moved;
                 marker.setAttribute("cx", place(score));
                 result.setAttribute("x", place(score));
-                say(result, moved < 1 ? "Total −0.7, scaled" : "−0.18, negative");
+                say(result, moved < 1 ? "Total −0.6, scaled" : "−0.15, negative");
                 shares.forEach(function (item, i) {
                     var grown = part(time, 9 + i * 0.4, 10 + i * 0.4), full = 400 * grown, a = item.row[2] * full, b = item.row[3] * full;
                     set(item.group, { opacity: part(time, 8.8, 9.1) });

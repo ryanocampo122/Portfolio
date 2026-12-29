@@ -89,13 +89,13 @@
                 <li><img src="img/step-2.webp" width="600" height="600" alt="Street photo of downtown storefronts" loading="lazy"><h3>Collect photos</h3><p>492 street-level views, one for each side of the street.</p></li>
                 <li><img src="img/step-3.webp" width="600" height="600" alt="The storefront photo with building, sky, tree and sidewalk shaded" loading="lazy"><h3>Label each photo</h3><p>An image model names objects and labels every pixel.</p></li>
                 <li><img src="img/step-4.webp" width="600" height="600" alt="Map of downtown streets shaded by number of street lights" loading="lazy"><h3>Score each street</h3><p>Darker streets have more street lights.</p></li>
-                <li><img src="img/step-5.webp" width="600" height="600" alt="Three stacked map layers" loading="lazy"><h3>Compare, up next</h3><p>Street design, recorded crime and Reddit posts, layered by location.</p></li>
+                <li><img src="img/step-5.webp" width="600" height="600" alt="Three stacked map layers" loading="lazy"><h3>Compare, up next</h3><p>Street design, recorded crime, and Reddit posts and comments, layered by location.</p></li>
             </ol>
             <p class="credit">Photo in steps 2 and 3: <a href="https://www.mapillary.com/app/?pKey=178258767534944">2nd Avenue North, 2020</a>, by a Mapillary contributor, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added in step 3. Streets: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
         </section>
         <section>
             <h2>Collecting and cleaning the data</h2>
-            <p>The study uses three sources: street photos, police records and Reddit. The photos and police records cover downtown, and Reddit covers the whole city.</p>
+            <p>The study uses three sources: street photos, police records, and Reddit posts with their comments. The photos and police records cover downtown, and Reddit covers the whole city.</p>
             <div class="algorithm violet">
                 <div class="viz" data-viz="photos" data-label="Animation of choosing street photos. Of 423 points on downtown streets, 11 are on bridges or freeways, 100 have no recent photo and 66 only have photos facing sideways. That leaves 246 points and 492 views."></div>
                 <div>
@@ -113,22 +113,24 @@
                 </div>
             </div>
             <div class="algorithm orange">
-                <div class="viz" data-viz="comments" data-label="Animation of cleaning an example comment. The username is scrambled and the phone number hidden. The comment is tagged with the place downtown and the feature lighting, and the letters l i t inside the word little are not counted."></div>
+                <div class="viz" data-viz="comments" data-label="Animation of one real Reddit thread, reworded. First a post is scraped, asking how safe it is to walk on campus after dark. Then its 27 comments are added underneath. Four are shown, tagged with time of day, lighting, lighting and downtown. In total there are 195 posts and 6,403 comments."></div>
                 <div>
-                    <h3>Reddit comments</h3>
-                    <p>Each comment is tagged with the places and street features it mentions. The one here is made up.</p>
-                    <p>An early version matched parts of words, so “little” and “politics” counted as lighting. I found that by checking the tags, and switched to whole words.</p>
+                    <h3>Reddit posts, then their comments</h3>
+                    <p>I scraped the posts first. Searches for 31 safety and crime terms in r/saskatoon found 195 posts from June to August 2026. Then I collected the comments under each one, which added 6,403 comments on top.</p>
+                    <p>The thread shown is a real one from the data, reworded so nobody can be traced. Usernames are scrambled, and each post and comment is tagged with the places and street features it mentions.</p>
+                    <p>An early version matched parts of words, so “little” counted as “lit”. In a set of 14,889 comments, switching to whole words cut the lighting tags from 1,457 to 201.</p>
                 </div>
             </div>
         </section>
         <section>
             <h2>Scoring the tone with VADER</h2>
             <div class="algorithm violet">
-                <div class="viz" data-viz="adjusted" data-label="Animation comparing standard and adjusted VADER on the example: that alley feels sketchy and unsafe, is it safe to walk there? Standard VADER scores it plus 0.44, positive. The adjusted version scores it minus 0.36, negative. The change moved 46 of 6,403 comments."></div>
+                <div class="viz" data-viz="adjusted" data-label="Animation comparing standard and adjusted VADER on a reworded comment: big cities feel safe at night, ours feels unsafe, with no one downtown. Standard VADER scores it plus 0.18, positive. The adjusted version scores it minus 0.30, negative. The change moved 46 of 6,403 comments."></div>
                 <div>
                     <h3>Adjusting VADER</h3>
                     <p>VADER scores tone from a dictionary of words, but it has no score for “unsafe”, “sketchy” or “afraid”. It also counts “safety” as a positive word.</p>
                     <p>I added scores for the three missing words and made “safety” neutral, since it’s the topic of the search.</p>
+                    <p>The example is a real comment from a thread about a downtown attack. I reworded it, but the scored words and both scores match the original.</p>
                     <p>The effect was small overall, with 32% of comments negative, but the scores now fit the subject.</p>
                 </div>
             </div>
@@ -165,14 +167,14 @@
                 </div>
                 <div class="skill orange">
                     <h3>Working with location data</h3>
-                    <p>I placed 423 points along 218 downtown street segments, so photos, police records and Reddit posts can be compared by location.</p>
+                    <p>I placed 423 points along 218 downtown street segments, so photos, police records, and Reddit posts and comments can be compared by location.</p>
                     <p class="use"><b>Useful for</b> city planning, utilities, delivery and emergency services.</p>
                 </div>
             </div>
         </section>
         <section class="results">
             <h2>What’s next</h2>
-            <p>I’ll compare the street measures with police records and Reddit discussion, street by street where the data allows. The study looks for links, so it won’t prove that street design causes or prevents crime.</p>
+            <p>I’ll compare the street measures with police records and the Reddit posts and comments, street by street where the data allows. The study looks for links, so it won’t prove that street design causes or prevents crime.</p>
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/CPTED-Correlational-Study">See the code</a> <a href="projects.html">All projects</a></p>
         </section>
     </main>
@@ -181,6 +183,6 @@
         <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
     </footer>
     <script src="animation.js?v=2" defer></script>
-    <script src="street-animations.js?v=1" defer></script>
+    <script src="street-animations.js?v=2" defer></script>
 </body>
 </html>

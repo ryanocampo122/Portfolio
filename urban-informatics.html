@@ -39,7 +39,7 @@
             <ol class="steps">
                 <li><img src="img/urban-1.webp" width="600" height="600" alt="Grid of monthly Saskatoon temperatures, dark in winter and pale in summer" loading="lazy"><h3>Collect climate records</h3><p>Weather from 2010 to 2025. Shown: Saskatoon temperatures, one row per year.</p></li>
                 <li><img src="img/urban-2.webp" width="600" height="600" alt="Line chart of violent crime in four cities since 2010" loading="lazy"><h3>Add police-reported crime</h3><p>Violent crime from 2010 to 2024, for each city.</p></li>
-                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Gather Reddit posts</h3><p>8,900+ posts from 2009 to 2025. The 7,521 that mention crime or weather go into the analysis.</p></li>
+                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Scrape Reddit posts</h3><p>8,900+ posts from 2009 to 2025. The 7,521 that mention crime or weather go into the analysis.</p></li>
                 <li><img src="img/urban-4.webp" width="600" height="600" alt="Grid of 100 dots shaded by negative, neutral and positive tone" loading="lazy"><h3>Score the tone</h3><p>VADER rates the wording of each post. 43% read as positive and 38% as negative.</p></li>
                 <li><img src="img/urban-5.webp" width="600" height="600" alt="Two scatter plots, one with a clear slope and one without" loading="lazy"><h3>Test for false links</h3><p>A strong pattern in Edmonton (left) fell apart once time trends were removed (right).</p></li>
             </ol>
@@ -48,9 +48,10 @@
             <h2>Collecting and cleaning the data</h2>
             <p>The records came from three public sources, and each one needed its own cleaning. Statistics Canada lists 314 types of crime for each city, which I grouped into violent, property and total crime. The other two are shown here.</p>
             <div class="algorithm violet">
-                <div class="viz" data-viz="posts" data-label="Animation of the Reddit cleaning. 10,388 posts are collected. Removing off-topic posts leaves 8,927, and removing posts only about COVID-19 leaves 7,521."></div>
+                <div class="viz" data-viz="posts" data-label="Animation of the Reddit cleaning. 10,388 posts are scraped. Removing off-topic posts leaves 8,927, and removing posts only about COVID-19 leaves 7,521."></div>
                 <div>
                     <h3>Reddit posts</h3>
+                    <p>I scraped the posts with Python, saving each one’s title, text, date and score. From 2014 on, I also saved how many comments it got. This study scores posts only. My <a href="street-design.html">street design study</a> adds the comments too.</p>
                     <p>The oldest posts came from a search of all of Reddit. Most were off topic, partly because “Regina” is also a person’s name. I kept only the seven city and provincial forums in the study.</p>
                     <p>I also removed duplicates and deleted posts, scrambled usernames and hid phone numbers and emails.</p>
                 </div>
@@ -67,10 +68,10 @@
         <section>
             <h2>Scoring the tone with VADER</h2>
             <div class="algorithm orange">
-                <div class="viz" data-viz="vader" data-label="Animation of VADER scoring an example post: my bike was stolen downtown, police were very helpful. Stolen scores minus 2.2, very helpful plus 2.1 and two exclamation marks minus 0.6. The total becomes minus 0.18, which is negative. Across all posts, 57 percent of crime posts and 26 percent of weather posts are negative."></div>
+                <div class="viz" data-viz="vader" data-label="Animation of VADER scoring a real post, a news headline: Edmonton’s Chinatown community fed up with crime, vandalism: Nobody feels safe. Crime scores minus 2.5, safe plus 1.9, and nobody has no score. The total becomes minus 0.15, which is negative. Across all posts, 57 percent of crime posts and 26 percent of weather posts are negative."></div>
                 <div>
                     <h3>VADER</h3>
-                    <p>VADER is a dictionary of words with scores, plus a few grammar rules. The post here is a made-up example.</p>
+                    <p>VADER is a dictionary of words with scores, plus a few grammar rules. The example is a real post from the data, a <a href="https://www.reddit.com/r/Edmonton/comments/sai7rx/">Global News headline</a> shared in r/Edmonton in January 2022.</p>
                     <ol>
                         <li>Clean the text and remove links.</li>
                         <li>Look up each word’s score.</li>
@@ -78,7 +79,7 @@
                         <li>Scale the total to between −1 and +1.</li>
                         <li>Label it negative, neutral or positive.</li>
                     </ol>
-                    <p>I ran this on every post, then compared crime posts with weather posts.</p>
+                    <p>VADER misses some meaning. It has no score for “nobody”, so “safe” still counts as positive here. That’s why I compare averages over thousands of posts, not single ones.</p>
                 </div>
             </div>
         </section>
@@ -138,6 +139,6 @@
         <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
     </footer>
     <script src="animation.js?v=2" defer></script>
-    <script src="urban-animations.js?v=1" defer></script>
+    <script src="urban-animations.js?v=2" defer></script>
 </body>
 </html>
