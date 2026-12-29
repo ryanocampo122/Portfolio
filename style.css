@@ -649,6 +649,88 @@ dt {
 }
 
 /* Pipeline diagrams: a wide one, and a simpler one on phones */
+/* Animated algorithms: one colour for each technique */
+.algorithm {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--gap);
+    align-items: center;
+    margin-top: 2.5rem;
+    padding: 2rem;
+    border-radius: var(--radius);
+    background: var(--wash);
+}
+
+.violet { --wash: #ede9fd; --mark: #5a3dd0; }
+.green { --wash: #def3e1; --mark: #00700f; }
+.orange { --wash: #fdeade; --mark: #b0440b; }
+
+.algorithm h3 {
+    color: var(--mark);
+    font-size: 1.6rem;
+}
+
+.algorithm p, .algorithm ol {
+    margin-top: 0.75rem;
+}
+
+.algorithm ol {
+    padding-left: 1.4rem;
+}
+
+.viz {
+    padding: 1rem;
+    border-radius: var(--radius-small);
+    background: #fff;
+    box-shadow: var(--shade);
+}
+
+.viz:empty {
+    display: none;
+}
+
+.viz svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.viz text {
+    fill: var(--ink);
+    font-family: "Archivo", sans-serif;
+}
+
+.viz .soft {
+    fill: var(--muted);
+}
+
+.viz-controls {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 0.75rem;
+}
+
+.viz-controls button {
+    min-width: 6rem;
+    min-height: 2.75rem;
+    border: 0;
+    border-radius: 99rem;
+    background: var(--mark);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.viz-controls input {
+    flex: 1;
+    min-width: 0;
+    height: 2.75rem;
+    accent-color: var(--mark);
+    cursor: pointer;
+}
+
 /* Model scores */
 .scores {
     width: 100%;
@@ -813,8 +895,18 @@ dt {
         --section: 5rem;
     }
 
-    .hero, .grid, .notes, .facts {
+    .hero, .grid, .notes, .facts, .algorithm {
         grid-template-columns: 1fr;
+    }
+
+    .algorithm {
+        gap: 1.5rem;
+        padding: 1rem;
+        padding-bottom: 1.5rem;
+    }
+
+    .viz {
+        padding: 0.6rem;
     }
 
     .diagram {

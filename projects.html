@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
     <title>Projects | Ryan Ocampo</title>
 </head>
 <body>
@@ -36,10 +36,10 @@
                 <p class="cite">Photo: <a href="https://www.mapillary.com/app/?pKey=750924818909089">Mapillary contributor</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a></p>
             </article>
             <article class="tile linked" id="energy">
-                <div class="frame"><div class="wipe charts"><img src="img/power-real.webp" width="1200" height="750" alt="Scatter plot of real turbine power against wind speed" loading="lazy"><img src="img/power-model.webp" width="1200" height="750" alt="The model’s predictions for the same readings, which follow the same curve. R squared is 0.98 on data it never saw." class="labels"></div></div>
+                <div class="frame"><div class="wipe charts"><img src="img/power-real.webp" width="1200" height="750" alt="Scatter plot of real turbine power against wind speed" loading="lazy"><img src="img/power-model.webp" width="1200" height="750" alt="Random Forest predictions for the same readings, which follow the same curve. R squared is 0.98 on unseen data." class="labels"></div></div>
                 <h3><a href="energy.html">Renewable energy forecasting</a></h3>
                 <p class="tools">Python, scikit-learn, XGBoost</p>
-                <p>A Random Forest model, tuned with a genetic algorithm I wrote, that predicts a wind turbine’s power from wind and temperature.</p>
+                <p>Random Forest and XGBoost, tuned with a genetic algorithm, predict a wind turbine’s power from wind and temperature.</p>
                 <p class="more" aria-hidden="true">Read the case study</p>
             </article>
             <article class="tile linked" id="urban-informatics">

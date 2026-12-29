@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=13">
+    <link rel="stylesheet" href="style.css?v=14">
     <title>Renewable energy forecasting | Ryan Ocampo</title>
 </head>
 <body>
@@ -22,7 +22,7 @@
     <main id="main">
         <section class="page-title">
             <h1><span class="line"><span>Renewable energy</span></span> <span class="line"><span>forecasting</span></span></h1>
-            <p class="lead">I built a machine learning model that predicts how much power a wind turbine makes from three things: wind speed, wind direction and temperature. On data it had never seen, it explained 98% of the changes in power.</p>
+            <p class="lead">A Random Forest, tuned with a genetic algorithm, that predicts how much power a wind turbine makes from wind speed, wind direction and temperature. On data it had never seen, it explained 98% of the changes in power.</p>
             <dl class="facts">
                 <div><dt>Role</dt><dd>Research Assistant, University of Saskatchewan, May to Aug 2025</dd></div>
                 <div><dt>Award</dt><dd>Collaborative Energy, Minerals and Society Research Award (CEMSRA), 2025</dd></div>
@@ -31,34 +31,59 @@
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">See the code</a></p>
         </section>
         <section>
-            <h2>The model</h2>
+            <h2>Predicting power with a Random Forest</h2>
             <div class="grid">
-                <figure class="tile"><div class="frame"><img src="img/power-real.webp" width="1200" height="750" alt="Scatter plot of real turbine power against wind speed. Power stays near zero in light wind, climbs steeply from about 4 metres per second and levels off near 9."></div><h3>What the turbine made</h3><figcaption>6,546 readings from early 2020, which the model never saw while it was learning.</figcaption></figure>
-                <figure class="tile"><div class="frame"><img src="img/power-model.webp" width="1200" height="750" alt="The model’s predictions for the same readings. They follow the same curve closely."></div><h3>What my model predicted</h3><figcaption>For the same moments, it was off by 46&nbsp;kW on average. The turbine’s peak is about 1,780&nbsp;kW.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/power-real.webp" width="1200" height="750" alt="Scatter plot of real turbine power against wind speed. Power stays near zero in light wind, climbs steeply from about 4 metres per second and levels off near 9."></div><h3>Real turbine power</h3><figcaption>6,546 readings from early 2020, which the Random Forest never saw while it was learning.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/power-model.webp" width="1200" height="750" alt="The model’s predictions for the same readings. They follow the same curve closely."></div><h3>Random Forest prediction</h3><figcaption>For the same moments, it was off by 46&nbsp;kW on average. The turbine’s peak is about 1,780&nbsp;kW.</figcaption></figure>
             </div>
         </section>
         <section>
-            <h2>How it works</h2>
+            <h2>The algorithms</h2>
             <picture class="diagram">
                 <source media="(max-width: 800px)" srcset="img/energy-tile.webp" width="1200" height="750">
-                <img src="img/energy-wide.webp" width="1600" height="250" alt="Pipeline: weather goes through a genetic search into a Random Forest, which gives the predicted power" loading="lazy">
+                <img src="img/energy-wide.webp" width="1600" height="250" alt="Pipeline: weather goes through a genetic algorithm into a Random Forest, which gives the predicted power" loading="lazy">
             </picture>
-            <div class="notes">
-                <div><h3>Random Forest</h3><p>50 decision trees each learn simple rules, such as how much power to expect above a certain wind speed. The prediction is their average.</p></div>
-                <div><h3>Genetic algorithm</h3><p>I wrote a search that starts with ten random sets of model settings, keeps the best, mixes them and changes a few, for five rounds.</p></div>
-                <div><h3>Fair testing</h3><p>The model learned from the first 80% of the data in time order and was tested on the last 20%. The search never saw the test data.</p></div>
+            <div class="algorithm violet">
+                <div class="viz" data-viz="genetic" data-label="Animation of the genetic algorithm. Ten rows of model settings are scored and sorted, the best two are kept, and the rest are replaced by mixes of the better half. After five rounds the best settings are 50 trees, depth 10, split 10 and leaf 4."></div>
+                <div>
+                    <h3>Genetic algorithm</h3>
+                    <p>This finds good settings for the Random Forest by copying how evolution works.</p>
+                    <ol>
+                        <li>Start with ten random sets of settings.</li>
+                        <li>Train a model with each and score it.</li>
+                        <li>Keep the best two and mix the better half.</li>
+                        <li>Change a few settings at random (outlined).</li>
+                        <li>Repeat for five rounds.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="algorithm green">
+                <div class="viz" data-viz="forest" data-label="Animation of the Random Forest. One weather reading goes down three decision trees, which answer 1,418, 1,199 and 1,256 kilowatts. All 50 trees are then shown as dots, and their average is 1,306 kilowatts."></div>
+                <div>
+                    <h3>Random Forest</h3>
+                    <p>50 decision trees each ask up to ten yes-or-no questions about the weather. The first three are shown.</p>
+                    <p>Single trees disagree, here by up to 276&nbsp;kW. Averaging all 50 cancels out much of their error.</p>
+                </div>
+            </div>
+            <div class="algorithm orange">
+                <div class="viz" data-viz="boosting" data-label="Animation of XGBoost. With one tree the prediction is a nearly flat line and the average error is 419 kilowatts. As trees are added, the line bends to match the real power, and with 50 trees the error is 52 kilowatts."></div>
+                <div>
+                    <h3>XGBoost</h3>
+                    <p>XGBoost also uses decision trees, but it builds them one after another. Each new tree corrects part of the error left by the trees before it.</p>
+                    <p>The thin lines show that error. It falls from 419&nbsp;kW with one tree to 52&nbsp;kW with 50.</p>
+                </div>
             </div>
         </section>
         <section>
-            <h2>Comparing models</h2>
-            <p>I trained two kinds of model, Random Forest and XGBoost, with and without the genetic search. The tuned Random Forest had the lowest error, so I kept that one.</p>
+            <h2>Random Forest and XGBoost compared</h2>
+            <p>Every version learned from the first 80% of the data in time order and was tested on the last 20%. The genetic algorithm never saw the test data. The tuned Random Forest had the lowest error, so I kept that one.</p>
             <table class="scores">
                 <thead><tr><th scope="col">Model</th><th scope="col">R²</th><th scope="col">Average error</th></tr></thead>
                 <tbody>
-                    <tr class="best"><th scope="row">Random Forest, genetic search</th><td>0.981</td><td>46.4&nbsp;kW</td></tr>
+                    <tr class="best"><th scope="row">Random Forest, genetic algorithm</th><td>0.981</td><td>46.4&nbsp;kW</td></tr>
                     <tr><th scope="row">Random Forest</th><td>0.979</td><td>48.8&nbsp;kW</td></tr>
                     <tr><th scope="row">XGBoost</th><td>0.978</td><td>48.8&nbsp;kW</td></tr>
-                    <tr><th scope="row">XGBoost, genetic search</th><td>0.979</td><td>52.5&nbsp;kW</td></tr>
+                    <tr><th scope="row">XGBoost, genetic algorithm</th><td>0.979</td><td>52.5&nbsp;kW</td></tr>
                 </tbody>
             </table>
             <p class="links"><a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting/tree/main/model">Get the trained model</a></p>
@@ -73,7 +98,7 @@
         </section>
         <section class="results">
             <h2>What I learned</h2>
-            <p>Tuning helps, but only so much. The genetic search lowered the Random Forest’s average error by about 5% and didn’t help XGBoost. With three inputs, the default settings already work well, and wind speed does almost all of the work.</p>
+            <p>Tuning helps, but only so much. The genetic algorithm lowered the Random Forest’s average error by about 5% and didn’t help XGBoost. With three inputs, the default settings already work well, and wind speed does almost all of the work.</p>
             <p>An almost perfect score can be a warning sign. With every turbine sensor as an input, R² passes 0.99, because rotor speed and generator speed nearly give the answer away. I left those sensors out.</p>
             <p>The model estimates power from the wind at the same moment, so predicting tomorrow’s power would also need a weather forecast. In December 2026 I tested two next steps, forecasting ahead and spotting lost power. Those results are in the <a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">repository</a>.</p>
             <p>The data is a public set of 32,728 ten-minute records from one turbine. Its location isn’t given and its climate is much warmer than Saskatchewan’s, so it would need local data before being used here.</p>
@@ -82,6 +107,7 @@
         </section>
         <p class="credit">Data: <a href="https://www.kaggle.com/datasets/theforcecoder/wind-power-forecasting">Wind Power Forecasting</a>, Kaggle.</p>
     </main>
+    <script src="algorithms.js?v=1" defer></script>
     <footer class="site-footer">
         <h2>Get in touch</h2>
         <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
