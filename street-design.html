@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <title>Street design and safety in Saskatoon | Ryan Ocampo</title>
 </head>
 <body>
@@ -74,11 +74,29 @@
             </ol>
             <p class="credit">Photo in steps 2 and 3: <a href="https://www.mapillary.com/app/?pKey=178258767534944">2nd Avenue North, 2020</a>, by a Mapillary contributor, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added in step 3. Streets: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
         </section>
+        <section>
+            <h2>What I’d bring to your team</h2>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Turning photos into numbers</h3>
+                    <p>I turned 492 street photos into measurements for each street, such as how many lights it has and how much of the view is trees or buildings.</p>
+                    <p class="use"><b>Useful for</b> inspecting roads, buildings, signs or equipment from photos.</p>
+                </div>
+                <div class="skill green">
+                    <h3>Testing AI before trusting it</h3>
+                    <p>I checked the results against 150 labelled views and set a pass mark. Street lights (F1&nbsp;0.92) and seating (F1&nbsp;0.72) passed. Automatic graffiti scores didn’t, so I don’t use them.</p>
+                    <p class="use"><b>Useful for</b> checking any AI tool before a team relies on it.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>Working with location data</h3>
+                    <p>I placed 423 points along 218 downtown street segments, so photos, police records and Reddit posts can be compared by location.</p>
+                    <p class="use"><b>Useful for</b> city planning, utilities, delivery and emergency services.</p>
+                </div>
+            </div>
+        </section>
         <section class="results">
-            <h2>What I’ve found so far</h2>
-            <p>I checked the model against 150 labelled views and kept only the measures that agreed well, with an F1 score of 0.7 or higher.</p>
-            <p>Street-light counts (F1&nbsp;0.92) and seating (F1&nbsp;0.72) passed. Automatic scores for graffiti and boarded windows from a second model, CLIP, did not, so I don’t use them.</p>
-            <p>Next, I’ll compare the street measures with police records and Reddit discussion, street by street where the data allows.</p>
+            <h2>What’s next</h2>
+            <p>I’ll compare the street measures with police records and Reddit discussion, street by street where the data allows. The study looks for links, so it won’t prove that street design causes or prevents crime.</p>
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/CPTED-Correlational-Study">See the code</a> <a href="projects.html">All projects</a></p>
         </section>
     </main>

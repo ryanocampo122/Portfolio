@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=14">
+    <link rel="stylesheet" href="style.css?v=15">
     <title>Renewable energy forecasting | Ryan Ocampo</title>
 </head>
 <body>
@@ -77,6 +77,7 @@
         <section>
             <h2>Random Forest and XGBoost compared</h2>
             <p>Every version learned from the first 80% of the data in time order and was tested on the last 20%. The genetic algorithm never saw the test data. The tuned Random Forest had the lowest error, so I kept that one.</p>
+            <p>The genetic algorithm cut the Random Forest’s average error by about 5% but didn’t help XGBoost, so tuning isn’t always worth the extra computing time.</p>
             <table class="scores">
                 <thead><tr><th scope="col">Model</th><th scope="col">R²</th><th scope="col">Average error</th></tr></thead>
                 <tbody>
@@ -96,12 +97,30 @@
                 <a href="img/energy-app.mp4">Watch the app demo</a>
             </video>
         </section>
+        <section>
+            <h2>What I’d bring to your team</h2>
+            <div class="skills">
+                <div class="skill violet">
+                    <h3>Spotting equipment problems</h3>
+                    <p>Once a model knows what a machine should produce, a gap between expected and actual output points to a problem. In December 2026 I tested this on the turbine’s records, and it picked out a real 65&#8209;hour stop.</p>
+                    <p class="use"><b>Useful for</b> maintenance and monitoring in energy, mining and manufacturing.</p>
+                </div>
+                <div class="skill green">
+                    <h3>Results you can trust</h3>
+                    <p>With every sensor included, the score passed 0.99. That was too good: several sensors nearly gave the answer away. I took them out and reported the honest 0.98.</p>
+                    <p class="use"><b>Useful for</b> forecasts and risk scores that have to hold up after launch.</p>
+                </div>
+                <div class="skill orange">
+                    <h3>Tools people will use</h3>
+                    <p>I put the models in a desktop app, so someone who has never coded can open a table, train a model and read the results.</p>
+                    <p class="use"><b>Useful for</b> getting analytics to operations, field and business teams.</p>
+                </div>
+            </div>
+        </section>
         <section class="results">
-            <h2>What I learned</h2>
-            <p>Tuning helps, but only so much. The genetic algorithm lowered the Random Forest’s average error by about 5% and didn’t help XGBoost. With three inputs, the default settings already work well, and wind speed does almost all of the work.</p>
-            <p>An almost perfect score can be a warning sign. With every turbine sensor as an input, R² passes 0.99, because rotor speed and generator speed nearly give the answer away. I left those sensors out.</p>
-            <p>The model estimates power from the wind at the same moment, so predicting tomorrow’s power would also need a weather forecast. In December 2026 I tested two next steps, forecasting ahead and spotting lost power. Those results are in the <a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">repository</a>.</p>
-            <p>The data is a public set of 32,728 ten-minute records from one turbine. Its location isn’t given and its climate is much warmer than Saskatchewan’s, so it would need local data before being used here.</p>
+            <h2>Limits and next steps</h2>
+            <p>The model estimates power from the wind at the same moment. To predict tomorrow’s power, it would need a weather forecast as its input.</p>
+            <p>The data is a public set of 32,728 ten-minute records from one turbine. Its climate is much warmer than Saskatchewan’s, so I would retrain the model on local data before using it here.</p>
             <p>Supervised by Varuni Jayasooriya (University of Saskatchewan) and Jacob Muthu (University of Regina).</p>
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">See the code</a> <a href="projects.html">All projects</a></p>
         </section>
