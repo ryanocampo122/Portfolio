@@ -130,24 +130,11 @@ img {
     font-size: 1rem;
 }
 
-.credit a, .cite a {
+.credit a {
     color: inherit;
 }
 
-/* Photo credit, last line of the tile so the titles stay level */
-.cite {
-    margin-top: 0.75rem;
-    color: var(--muted);
-    font-size: 0.875rem;
-    line-height: 1.5;
-}
-
 /* Keep these links clickable above the tile-wide link */
-.cite a {
-    position: relative;
-    z-index: 1;
-}
-
 .links {
     display: flex;
     flex-wrap: wrap;
@@ -813,6 +800,39 @@ section > p + .steps {
     cursor: pointer;
 }
 
+/* Manuscript or report: pages on the left, contents on the right */
+.paper {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: var(--gap);
+    align-items: center;
+}
+
+.paper img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius);
+    transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease);
+}
+
+.pages:hover img {
+    transform: translateY(-4px);
+    box-shadow: var(--shade);
+}
+
+.paper p, .paper ul {
+    margin-top: 0.75rem;
+}
+
+.paper ul {
+    padding-left: 1.4rem;
+}
+
+.paper .size {
+    color: var(--muted);
+}
+
 /* Application: a skill, the proof, and where it helps */
 .skills {
     display: grid;
@@ -1019,7 +1039,7 @@ section > p + .steps {
         --section: 3rem;
     }
 
-    .hero, .grid, .notes, .facts, .algorithm, .skills {
+    .hero, .grid, .notes, .facts, .algorithm, .paper, .skills {
         grid-template-columns: 1fr;
     }
 

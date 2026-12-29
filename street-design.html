@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20">
+    <link rel="stylesheet" href="style.css?v=21">
     <title>Street design and safety in Saskatoon | Ryan Ocampo</title>
 </head>
 <body>
@@ -94,6 +94,63 @@
             <p class="credit">Photo in steps 2 and 3: <a href="https://www.mapillary.com/app/?pKey=178258767534944">2nd Avenue North, 2020</a>, by a Mapillary contributor, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC&nbsp;BY-SA&nbsp;4.0</a>. Cropped, with model labels added in step 3. Streets: <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</p>
         </section>
         <section>
+            <h2>Collecting and cleaning the data</h2>
+            <p>The study uses three sources: street photos, police records and Reddit. The photos and police records cover downtown, and Reddit covers the whole city.</p>
+            <div class="algorithm violet">
+                <div class="viz" data-viz="photos" data-label="Animation of choosing street photos. Of 423 points on downtown streets, 11 are on bridges or freeways, 100 have no recent photo and 66 only have photos facing sideways. That leaves 246 points and 492 views."></div>
+                <div>
+                    <h3>Street photos</h3>
+                    <p>I checked for a Mapillary photo from 2020 or later within 30&nbsp;metres of each point.</p>
+                    <p>A photo only counts if the camera faced along the street, so the side views show buildings and not the road.</p>
+                </div>
+            </div>
+            <div class="algorithm green">
+                <div class="viz" data-viz="records" data-label="Animation of filtering police records. 9,650 reported offences become 2,982 in the study’s crime types, then 257 downtown: 163 property crimes and 94 assaults and robberies."></div>
+                <div>
+                    <h3>Police records</h3>
+                    <p>These are Saskatoon Police Service records from June to August 2026. I kept six crime types that street design might affect, such as theft from vehicles and vandalism.</p>
+                    <p>255 of the 257 downtown records could be matched to a street segment.</p>
+                </div>
+            </div>
+            <div class="algorithm orange">
+                <div class="viz" data-viz="comments" data-label="Animation of cleaning an example comment. The username is scrambled and the phone number hidden. The comment is tagged with the place downtown and the feature lighting, and the letters l i t inside the word little are not counted."></div>
+                <div>
+                    <h3>Reddit comments</h3>
+                    <p>Each comment is tagged with the places and street features it mentions. The one here is made up.</p>
+                    <p>An early version matched parts of words, so “little” and “politics” counted as lighting. I found that by checking the tags, and switched to whole words.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>Scoring the tone with VADER</h2>
+            <div class="algorithm violet">
+                <div class="viz" data-viz="adjusted" data-label="Animation comparing standard and adjusted VADER on the example: that alley feels sketchy and unsafe, is it safe to walk there? Standard VADER scores it plus 0.44, positive. The adjusted version scores it minus 0.36, negative. The change moved 46 of 6,403 comments."></div>
+                <div>
+                    <h3>Adjusting VADER</h3>
+                    <p>VADER scores tone from a dictionary of words, but it has no score for “unsafe”, “sketchy” or “afraid”. It also counts “safety” as a positive word.</p>
+                    <p>I added scores for the three missing words and made “safety” neutral, since it’s the topic of the search.</p>
+                    <p>The effect was small overall, with 32% of comments negative, but the scores now fit the subject.</p>
+                </div>
+            </div>
+        </section>
+        <section>
+            <h2>The progress report</h2>
+            <div class="paper">
+                <a class="pages" href="https://github.com/ryanocampo122/CPTED-Correlational-Study/blob/main/Deliverables/2026-10_october_update/CPTED_ComputerVis_2026.pdf"><img src="img/street-report.webp" width="1680" height="733" alt="Three pages of the October 2026 progress report: the summary, the study plan and the photo search" loading="lazy"></a>
+                <div>
+                    <h3>CPTED: Computer Vision and Sentiment Correlational Analysis</h3>
+                    <p>My October 2026 report to Dr.&nbsp;Varuni Jayasooriya and Dr.&nbsp;Timothy Kang. The paper comes after the comparison is done.</p>
+                    <ul>
+                        <li>Study plan and timeline</li>
+                        <li>Which crime types are included, and why</li>
+                        <li>How street photos were found and tested</li>
+                        <li>Past research behind the method</li>
+                    </ul>
+                    <p class="links"><a class="button" href="https://github.com/ryanocampo122/CPTED-Correlational-Study/blob/main/Deliverables/2026-10_october_update/CPTED_ComputerVis_2026.pdf">Read the full report</a> <span class="size">PDF, 8 pages</span></p>
+                </div>
+            </div>
+        </section>
+        <section>
             <h2>Application</h2>
             <div class="skills">
                 <div class="skill violet">
@@ -123,5 +180,7 @@
         <h2>Get in touch</h2>
         <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">Email me</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
     </footer>
+    <script src="animation.js?v=1" defer></script>
+    <script src="street-animations.js?v=1" defer></script>
 </body>
 </html>
