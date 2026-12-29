@@ -47,30 +47,44 @@
                 <div class="viz" data-viz="genetic" data-label="Animation of the genetic algorithm. Ten rows of model settings are scored and sorted, the best two are kept, and the rest are replaced by mixes of the better half. After five rounds the best settings are 50 trees, depth 10, split 10 and leaf 4."></div>
                 <div>
                     <h3>Genetic algorithm</h3>
-                    <p>This finds good settings for the Random Forest by copying how evolution works.</p>
+                    <p>A genetic algorithm searches for good settings by copying natural selection. Here it tunes the Random Forest: how many trees to grow, how deep they go, and how many readings each split and leaf needs.</p>
                     <ol>
                         <li>Start with ten random sets of settings.</li>
-                        <li>Train a model with each and score it.</li>
-                        <li>Keep the best two and mix the better half.</li>
+                        <li>Train a model with each one, then score it on later readings.</li>
+                        <li>Keep the best two and mix settings from the better half.</li>
                         <li>Change a few settings at random (outlined).</li>
                         <li>Repeat for five rounds.</li>
                     </ol>
+                    <p>The search never sees the final test data, so it can’t tune itself to the answers. It cut the average error from 48.8 to 46.4&nbsp;kW. The gain is small because wind speed alone does almost all of the work.</p>
                 </div>
             </div>
             <div class="algorithm green">
                 <div class="viz" data-viz="forest" data-label="Animation of the Random Forest. One weather reading goes down three decision trees, which answer 1,418, 1,199 and 1,256 kilowatts. All 50 trees are then shown as dots, and their average is 1,306 kilowatts."></div>
                 <div>
                     <h3>Random Forest</h3>
-                    <p>50 decision trees each ask up to ten yes-or-no questions about the weather. The first three are shown.</p>
-                    <p>Single trees disagree, here by up to 276&nbsp;kW. Averaging all 50 cancels out much of their error.</p>
+                    <p>A Random Forest averages the answers of many decision trees. It’s the model this project uses to predict turbine power. The example is one weather reading, with wind at 8&nbsp;m/s.</p>
+                    <ol>
+                        <li>Train 50 trees, each on a different random sample of past readings.</li>
+                        <li>Give every tree the same new reading.</li>
+                        <li>Each tree asks up to ten yes-or-no questions about the weather.</li>
+                        <li>Average the 50 answers to get 1,306&nbsp;kW.</li>
+                    </ol>
+                    <p>Single trees disagree, here by up to 276&nbsp;kW, and averaging cancels out much of their error. On later readings it had never seen, the forest was off by 46&nbsp;kW on average. It learned from one turbine, so another would need its own training.</p>
                 </div>
             </div>
             <div class="algorithm orange">
                 <div class="viz" data-viz="boosting" data-label="Animation of XGBoost. With one tree the prediction is a nearly flat line and the average error is 419 kilowatts. As trees are added, the line bends to match the real power, and with 50 trees the error is 52 kilowatts."></div>
                 <div>
                     <h3>XGBoost</h3>
-                    <p>XGBoost also uses decision trees, but it builds them one after another. Each new tree corrects part of the error left by the trees before it.</p>
-                    <p>The thin lines show that error. It falls from 419&nbsp;kW with one tree to 52&nbsp;kW with 50.</p>
+                    <p>XGBoost also uses decision trees, but it builds them one after another. I trained it on the same data to check whether a different method would predict power better.</p>
+                    <ol>
+                        <li>Start with one small tree. Its average error is 419&nbsp;kW.</li>
+                        <li>Measure how far off it is on each reading (the thin lines).</li>
+                        <li>Train the next tree to predict that error.</li>
+                        <li>Add part of its correction to the prediction.</li>
+                        <li>Repeat until there are 50 trees and the error is 52&nbsp;kW.</li>
+                    </ol>
+                    <p>XGBoost came close but didn’t win. Its best version was off by 48.8&nbsp;kW, against 46.4 for the tuned Random Forest, so I kept the Random Forest.</p>
                 </div>
             </div>
         </section>

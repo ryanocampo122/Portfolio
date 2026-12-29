@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Urban Informatics: sentiment analysis of 8,900+ Reddit posts, joined with climate and crime data for four Prairie cities.">
+    <meta name="description" content="Urban Informatics: sentiment analysis of 8,927 Reddit posts, joined with climate and crime data for four Prairie cities.">
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
@@ -22,7 +22,7 @@
     <main id="main">
         <section class="page-title">
             <h1><span class="line"><span>Urban Informatics</span></span></h1>
-            <p class="lead">Crime statistics count what gets reported. They don’t show how people talk about their city, or whether something as ordinary as the weather plays a part. I built an open-source pipeline that brings weather, crime and 8,900+ Reddit posts together for Edmonton, Saskatoon, Regina and Winnipeg, so these ideas can be tested instead of assumed.</p>
+            <p class="lead">Crime statistics count what gets reported. They don’t show how people talk about their city, or whether something as ordinary as the weather plays a part. I built an open-source pipeline that brings weather, crime and 8,927 Reddit posts together for Edmonton, Saskatoon, Regina and Winnipeg, so these ideas can be tested instead of assumed.</p>
             <dl class="facts">
                 <div><dt>Role</dt><dd>Research Assistant, University of Saskatchewan</dd></div>
                 <div><dt>Tools</dt><dd>Python, pandas, SciPy, VADER sentiment analysis</dd></div>
@@ -39,29 +39,42 @@
             <ol class="steps">
                 <li><img src="img/urban-1.webp" width="600" height="600" alt="Grid of monthly Saskatoon temperatures, dark in winter and pale in summer" loading="lazy"><h3>Collect climate records</h3><p>I collected daily weather from 2010 to 2025. The picture shows Saskatoon temperatures, with one row per year.</p></li>
                 <li><img src="img/urban-2.webp" width="600" height="600" alt="Line chart of violent crime in four cities since 2010" loading="lazy"><h3>Add police-reported crime</h3><p>I added the number of violent crimes in each city from 2010 to 2024.</p></li>
-                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Scrape Reddit posts</h3><p>I scraped 8,900+ posts from 2009 to 2025. The 7,521 that mention crime or weather go into the analysis.</p></li>
-                <li><img src="img/urban-4.webp" width="600" height="600" alt="Grid of 100 dots shaded by negative, neutral and positive tone" loading="lazy"><h3>Score the tone</h3><p>VADER rates the wording of each post. 43% read as positive and 38% as negative.</p></li>
+                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Scrape Reddit posts</h3><p>I collected 8,927 posts. The 7,521 that mention crime or weather are analysed. The other 1,406 are only about COVID&#8209;19.</p></li>
+                <li><img src="img/urban-4.webp" width="600" height="600" alt="Grid of 100 dots shaded by negative, neutral and positive tone" loading="lazy"><h3>Score the tone</h3><p>VADER rates the wording of each post. Of all 8,927, 43% read as positive and 38% as negative.</p></li>
                 <li><img src="img/urban-5.webp" width="600" height="600" alt="Two scatter plots, one with a clear slope and one without" loading="lazy"><h3>Test for false links</h3><p>A strong pattern in Edmonton (left) fell apart once time trends were removed (right).</p></li>
             </ol>
         </section>
         <section>
             <h2>Collecting and cleaning the data</h2>
-            <p>The records came from three public sources, and each one needed its own cleaning. Statistics Canada lists 314 types of crime for each city, which I grouped into violent, property and total crime. The other two are shown here.</p>
+            <p>Testing how weather, crime and public conversation relate takes three datasets that cover the same cities and years. The crime data came from Statistics Canada, which lists 314 types of crime for each city. I grouped them into violent, property and total crime. The Reddit and weather data needed more work, shown here.</p>
             <div class="algorithm violet">
-                <div class="viz" data-viz="posts" data-label="Animation of the Reddit cleaning. 10,388 posts are scraped. Removing off-topic posts leaves 8,927, and removing posts only about COVID-19 leaves 7,521."></div>
+                <div class="viz" data-viz="posts" data-label="Animation of the Reddit data. 8,927 posts are collected and scored. Setting aside 1,406 posts that are only about COVID-19 leaves 7,521 for the analysis."></div>
                 <div>
                     <h3>Reddit posts</h3>
-                    <p>I scraped the posts with Python, saving each one’s title, text, date and score. From 2014 on, I also saved how many comments it got. This study scores posts only. My <a href="street-design.html">street design study</a> adds the comments too.</p>
-                    <p>The oldest posts came from a search of all of Reddit. Most were off topic, partly because “Regina” is also a person’s name. I kept only the seven city and provincial forums in the study.</p>
-                    <p>I also removed duplicates and deleted posts, scrambled usernames and hid phone numbers and emails.</p>
+                    <p>Reddit posts are the study’s record of how residents talk about crime and weather. They date from May 2010 to October 2025.</p>
+                    <ol>
+                        <li>Search seven city and provincial forums for words about crime and weather, and for COVID&#8209;19 in 2020 and 2021.</li>
+                        <li>Remove duplicates and deleted posts.</li>
+                        <li>Replace usernames with codes and hide phone numbers and emails.</li>
+                        <li>Score the tone of all 8,927 posts.</li>
+                        <li>Set aside the 1,406 that are only about COVID&#8209;19, so every period follows the same rule. That leaves 7,521 to analyse.</li>
+                    </ol>
+                    <p>Reddit users don’t represent a whole city, and early posts are scarce. That’s why the paper describes the 244 posts from before 2014 but doesn’t test them. My <a href="street-design.html">street design study</a> adds comments as well as posts.</p>
                 </div>
             </div>
             <div class="algorithm green">
                 <div class="viz" data-viz="gaps" data-label="Animation of filling weather gaps. A grid shows humidity in Winnipeg by month and year, with 2010 to 2013 almost empty. Each empty month is filled with the average for that month from the other years."></div>
                 <div>
                     <h3>Weather records</h3>
-                    <p>About one in five daily readings was missing. Winnipeg had almost no humidity data before 2014.</p>
-                    <p>I filled gaps with that city’s average for the same month, and dropped one measure that was 83% empty. Filled values are estimates, and the paper says where they matter most.</p>
+                    <p>The study tests whether climate helps explain violent crime, so each city needs a complete daily record. About one in five readings was missing. The example is Winnipeg’s humidity, which has almost no data before 2014.</p>
+                    <ol>
+                        <li>Collect daily records from Environment and Climate Change Canada.</li>
+                        <li>Drop any measure with more than 70% missing. Only humidex was, at 83%.</li>
+                        <li>Average each month over the years on record, city by city.</li>
+                        <li>Fill each gap with that month’s average.</li>
+                        <li>Combine the days into monthly and yearly values.</li>
+                    </ol>
+                    <p>Filled values are estimates, so they can’t show an unusual year. That’s why the paper repeats Winnipeg’s humidity test using only the years with real readings. It still found no link to violent crime.</p>
                 </div>
             </div>
         </section>
@@ -71,7 +84,7 @@
                 <div class="viz" data-viz="vader" data-label="Animation of VADER scoring a real post, a news headline: Edmonton’s Chinatown community fed up with crime, vandalism: Nobody feels safe. Crime scores minus 2.5, safe plus 1.9, and nobody has no score. The total becomes minus 0.15, which is negative. Across all posts, 57 percent of crime posts and 26 percent of weather posts are negative."></div>
                 <div>
                     <h3>VADER</h3>
-                    <p>VADER is a dictionary of words with scores, plus a few grammar rules. The example is a real post from the data, a <a href="https://www.reddit.com/r/Edmonton/comments/sai7rx/">Global News headline</a> shared in r/Edmonton in January 2022.</p>
+                    <p>VADER is a dictionary of words with scores, plus a few grammar rules. The study uses it to test whether posts about crime read differently from posts about weather. The example is a real post from the data, a <a href="https://www.reddit.com/r/Edmonton/comments/sai7rx/">Global News headline</a> shared in r/Edmonton in January 2022.</p>
                     <ol>
                         <li>Clean the text and remove links.</li>
                         <li>Look up each word’s score.</li>
@@ -151,7 +164,7 @@
             <div class="skills">
                 <div class="skill violet">
                     <h3>Joining messy data</h3>
-                    <p>I built one pipeline that collects and lines up 15 years of weather, police&#8209;reported crime and 8,900+ Reddit posts for four cities. The code and data are public.</p>
+                    <p>I built one pipeline that collects and lines up 15 years of weather, police&#8209;reported crime and 8,927 Reddit posts for four cities. The code and data are public.</p>
                     <p class="use"><b>Useful for</b> reports and dashboards that pull from several systems.</p>
                 </div>
                 <div class="skill green">
@@ -173,7 +186,7 @@
         <p class="links"><a class="button" href="mailto:ocamporyan137@gmail.com">ocamporyan137@gmail.com</a> <a href="https://www.linkedin.com/in/ryan-ocampo-54783a340">LinkedIn</a> <a href="https://github.com/ryanocampo122">GitHub</a> <a href="tel:+16395364012">(639)&nbsp;536-4012</a></p>
     </footer>
     <script src="animation.js?v=2" defer></script>
-    <script src="urban-animations.js?v=2" defer></script>
+    <script src="urban-animations.js?v=3" defer></script>
     <script src="reader.js?v=1" defer></script>
 </body>
 </html>

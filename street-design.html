@@ -95,30 +95,50 @@
         </section>
         <section>
             <h2>Collecting and cleaning the data</h2>
-            <p>The study uses three sources: street photos, police records, and Reddit posts with their comments. The photos and police records cover downtown, and Reddit covers the whole city.</p>
+            <p>The study asks how street design relates to recorded crime and to how safe people feel. Each part of that question has its own source: street photos for design, police records for crime, and Reddit posts and comments for feelings of safety. The photos and police records cover downtown, and Reddit covers the whole city.</p>
             <div class="algorithm violet">
                 <div class="viz" data-viz="photos" data-label="Animation of choosing street photos. Of 423 points on downtown streets, 11 are on bridges or freeways, 100 have no recent photo and 66 only have photos facing sideways. That leaves 246 points and 492 views."></div>
                 <div>
                     <h3>Street photos</h3>
-                    <p>I checked for a Mapillary photo from 2020 or later within 30&nbsp;metres of each point.</p>
-                    <p>A photo only counts if the camera faced along the street, so the side views show buildings and not the road.</p>
+                    <p>Photos are the study’s measure of street design. They need to show building fronts, lights and trees, which are features that CPTED links to crime.</p>
+                    <ol>
+                        <li>Place 423 points along 218 downtown street segments.</li>
+                        <li>Leave out 11 points on bridges and freeways.</li>
+                        <li>Look for a Mapillary photo from 2020 or later within 30&nbsp;metres. 100 points had none.</li>
+                        <li>Drop 66 points where the camera faced across the street instead of along it.</li>
+                        <li>Cut each remaining photo into two side views, 492 in total.</li>
+                    </ol>
+                    <p>The photos cover 121 of the 218 segments, mostly the avenues. They date from 2020 and 2023, so the study assumes a street’s main features have stayed the same since. Older photos from 2014 will be used to test that.</p>
                 </div>
             </div>
             <div class="algorithm green">
                 <div class="viz" data-viz="records" data-label="Animation of filtering police records. 9,650 reported offences become 2,982 in the study’s crime types, then 257 downtown: 163 property crimes and 94 assaults and robberies."></div>
                 <div>
                     <h3>Police records</h3>
-                    <p>These are Saskatoon Police Service records from June to August 2026. I kept six crime types that street design might affect, such as theft from vehicles and vandalism.</p>
-                    <p>255 of the 257 downtown records could be matched to a street segment.</p>
+                    <p>Police records are the study’s measure of crime. They come from the Saskatoon Police Service and cover June to August 2026, the same months as the Reddit data.</p>
+                    <ol>
+                        <li>Start with all 9,650 reported offences.</li>
+                        <li>Keep six types that street design might affect, such as theft from vehicles and vandalism. That leaves 2,982.</li>
+                        <li>Keep the 257 that were downtown.</li>
+                        <li>Group them into 163 property crimes and 94 assaults and robberies.</li>
+                        <li>Match each one to a street segment. 255 could be placed.</li>
+                    </ol>
+                    <p>These records count what was reported, not everything that happened. They also don’t say whether an assault was indoors, where street design has little effect, so assaults need extra care in the comparison.</p>
                 </div>
             </div>
             <div class="algorithm orange">
                 <div class="viz" data-viz="comments" data-label="Animation of one real Reddit thread, reworded. First a post is scraped, asking how safe it is to walk on campus after dark. Then its 27 comments are added underneath. Four are shown, tagged with time of day, lighting, lighting and downtown. In total there are 195 posts and 6,403 comments."></div>
                 <div>
-                    <h3>Reddit posts, then their comments</h3>
-                    <p>I scraped the posts first. Searches for 31 safety and crime terms in r/saskatoon found 195 posts from June to August 2026. Then I collected the comments under each one, which added 6,403 comments on top.</p>
-                    <p>The thread shown is a real one from the data, reworded so nobody can be traced. Usernames are scrambled, and each post and comment is tagged with the places and street features it mentions.</p>
-                    <p>An early version matched parts of words, so “little” counted as “lit”. In a set of 14,889 comments, switching to whole words cut the lighting tags from 1,457 to 201.</p>
+                    <h3>Reddit posts and comments</h3>
+                    <p>Reddit is the study’s measure of how safe people feel, in place of a survey. The thread shown is a real one, reworded so nobody can be traced.</p>
+                    <ol>
+                        <li>Search r/saskatoon for 31 safety and crime terms, which found 195 posts.</li>
+                        <li>Collect the comments under each post. 6,403 were written during the study period.</li>
+                        <li>Replace usernames with codes and hide contact details.</li>
+                        <li>Tag the places and street features each one mentions.</li>
+                        <li>Score the tone with an adjusted version of VADER.</li>
+                    </ol>
+                    <p>Tags match whole words only. An early version read “little” as “lit”, and fixing it cut the lighting tags in a larger test set from 1,457 to 201. Most people name an area rather than a street, so the results describe areas.</p>
                 </div>
             </div>
         </section>
@@ -128,10 +148,15 @@
                 <div class="viz" data-viz="adjusted" data-label="Animation comparing standard and adjusted VADER on a reworded comment: big cities feel safe at night, ours feels unsafe, with no one downtown. Standard VADER scores it plus 0.18, positive. The adjusted version scores it minus 0.30, negative. The change moved 46 of 6,403 comments."></div>
                 <div>
                     <h3>Adjusting VADER</h3>
-                    <p>VADER scores tone from a dictionary of words, but it has no score for “unsafe”, “sketchy” or “afraid”. It also counts “safety” as a positive word.</p>
-                    <p>I added scores for the three missing words and made “safety” neutral, since it’s the topic of the search.</p>
-                    <p>The example is a real comment from a thread about a downtown attack. I reworded it, but the scored words and both scores match the original.</p>
-                    <p>The effect was small overall, with 32% of comments negative, but the scores now fit the subject.</p>
+                    <p>VADER is a general dictionary of word scores, and it misreads some of the words people use about safety. The example is a real comment about a downtown attack, reworded with the same scores.</p>
+                    <ol>
+                        <li>Score every comment with standard VADER.</li>
+                        <li>Find the safety words it gets wrong. “Unsafe”, “sketchy” and “afraid” have no score, and “safety” counts as positive.</li>
+                        <li>Give the three missing words negative scores.</li>
+                        <li>Make “safety” neutral, since it’s the topic of the search.</li>
+                        <li>Score every comment again and compare.</li>
+                    </ol>
+                    <p>Only 46 of 6,403 comments changed label, and 32% are negative overall. That small change matters, because it shows the overall result barely depends on the words I adjusted.</p>
                 </div>
             </div>
         </section>

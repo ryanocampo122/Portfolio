@@ -5,10 +5,10 @@
     var add = P.add, set = P.set, say = P.say, part = P.part, mix = P.mix, pale = P.pale, thousands = P.thousands;
     var DATA = {"hum":[[null,null,null,null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,null],[null,null,null,null,null,null,null,null,null,null,null,74.8],[76.7,75.2,75.3,70.4,63.7,69.1,70.1,74.9,74.7,71.2,75.6,86.0],[78.3,73.3,73.8,56.1,61.6,67.5,76.2,73.1,69.6,76.3,88.6,88.3],[84.1,82.9,78.7,66.9,57.2,71.0,75.9,72.5,73.1,82.0,84.4,83.5],[84.3,81.1,76.4,66.2,56.2,67.3,72.5,66.3,69.1,67.9,82.0,80.3],[77.7,73.8,76.9,56.9,52.2,63.8,66.6,63.1,73.7,78.0,82.7,84.3],[78.0,77.6,76.9,66.9,54.1,54.0,63.3,62.6,76.9,81.7,81.8,81.7],[82.2,77.6,76.2,65.8,56.5,62.0,68.3,65.7,64.5,69.1,77.8,83.3],[83.8,73.6,66.0,59.6,52.2,53.7,56.1,67.6,64.2,74.5,78.5,78.4],[76.5,74.9,77.3,77.7,70.0,62.5,72.1,73.7,69.1,72.8,80.1,82.2],[84.4,75.8,73.9,71.9,52.5,64.0,67.8,72.0,68.5,80.9,79.5,86.5],[84.2,81.3,73.1,62.8,67.1,66.5,73.0,70.4,67.1,63.1,86.5,86.8],[77.5,73.5,71.2,65.8,44.6,60.2,64.1,72.4,74.4,73.5,null,null]],"mean":[80.6,76.7,74.6,65.6,57.3,63.5,68.8,69.5,70.4,74.3,81.6,83.2]};
 
-    // Reddit posts: found, cleaned, analysed. One dot = 25 posts -------------------------
+    // Reddit posts: collected and scored, then analysed. One dot = 25 posts -------------------------
 
     function posts(svg) {
-        var eras = [["2009–13", 1705, 244, 244], ["2014–19", 1222, 1222, 1222], ["2020–21", 2453, 2453, 1047], ["2022–23", 3032, 3032, 3032], ["2024–25", 1976, 1976, 1976]];
+        var eras = [["2009–13", 244, 244], ["2014–19", 1222, 1222], ["2020–21", 2453, 1047], ["2022–23", 3032, 3032], ["2024–25", 1976, 1976]];
         var base = 384, dots = [];
         var total = add(svg, "text", { x: 24, y: 50, "font-size": 44, "font-weight": 700 });
         var note = add(svg, "text", { x: 24, y: 84, "font-size": 21, "class": "soft" });
@@ -20,19 +20,19 @@
                     node: add(svg, "circle", { r: 5 }), column: column,
                     x: left + 6 + i % 8 * 12.4, y: base - 10 - Math.floor(i / 8) * 12.4,
                     start: 0.2 + column * 0.25 + i * 0.011,
-                    // Dots above the kept share leave at step 1 (off-topic) or step 2 (COVID only)
-                    leaves: i >= Math.round(era[2] / 25) ? 3.4 : i >= Math.round(era[3] / 25) ? 6.2 : 0,
+                    // Dots above the analysed share leave (posts only about COVID-19)
+                    leaves: i >= Math.round(era[2] / 25) ? 4 : 0,
                     late: (i % 13) * 0.05
                 });
             }
             add(svg, "text", { x: left + 49, y: 418, "text-anchor": "middle", "font-size": 20 }, era[0]);
         });
         return {
-            length: 9.5,
+            length: 7.4,
             draw: function (time) {
-                var first = part(time, 3.4, 4.8), second = part(time, 6.2, 7.6);
-                say(total, thousands(10388 * part(time, 0.2, 2.6) - 1461 * first - 1406 * second) + " posts");
-                say(note, time < 3.2 ? "Scraped from Reddit. Each dot is 25 posts." : time < 6 ? "Remove posts that are off topic" : time < 8 ? "Remove posts only about COVID-19" : "Ready to analyse");
+                var aside = part(time, 4, 5.4);
+                say(total, thousands(8927 * part(time, 0.2, 2.6) - 1406 * aside) + " posts");
+                say(note, time < 3.4 ? "Collected and scored. Each dot is 25 posts." : time < 5.8 ? "Set aside 1,406 posts only about COVID-19" : "Used in the analysis, out of 8,927 collected");
                 dots.forEach(function (dot) {
                     var shown = part(time, dot.start, dot.start + 0.4);
                     var marked = dot.leaves ? part(time, dot.leaves - 0.7, dot.leaves - 0.2) : 0;
