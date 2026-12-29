@@ -24,7 +24,9 @@
     --radius: 1.5rem;
     --radius-small: 0.75rem;
     --gap: 2.5rem;
-    --section: 7rem;
+    --section: 4rem;     /* between sections */
+    --block: 1.5rem;     /* between a heading, a picture and a paragraph */
+    --close: 0.75rem;    /* between things that belong together */
     --shade: 0 1px 2px rgb(20 33 61 / 0.08), 0 18px 36px -18px rgb(20 33 61 / 0.28);
     --shade-lifted: 0 2px 4px rgb(20 33 61 / 0.08), 0 32px 56px -20px rgb(20 33 61 / 0.38);
     --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
@@ -81,7 +83,7 @@ h1 {
 }
 
 h2 {
-    margin-bottom: 2rem;
+    margin-bottom: var(--block);
     font-size: 2rem;
     letter-spacing: -0.02em;
 }
@@ -114,7 +116,7 @@ img {
 }
 
 .lead {
-    margin-top: 1.75rem;
+    margin-top: var(--block);
     font-size: 1.25rem;
 }
 
@@ -124,7 +126,7 @@ img {
 
 .credit {
     max-width: none;
-    margin-top: 1.75rem;
+    margin-top: var(--block);
     font-size: 1rem;
 }
 
@@ -151,7 +153,7 @@ img {
     flex-wrap: wrap;
     align-items: center;
     gap: 1rem 1.75rem;
-    margin-top: 2rem;
+    margin-top: var(--block);
 }
 
 .links a:not(.button) {
@@ -237,8 +239,8 @@ main > section + section {
 }
 
 .site-footer {
-    margin-block: var(--section) 3rem;
-    padding: 4rem;
+    margin-block: var(--section) 2rem;
+    padding: 2.5rem;
     border-radius: var(--radius);
     background: linear-gradient(160deg, var(--sky), var(--tint));
 }
@@ -254,7 +256,7 @@ main > section + section {
     grid-template-columns: 1fr 19rem;
     gap: 4rem;
     align-items: center;
-    padding-top: 5rem;
+    padding-top: 3rem;
 }
 
 .portrait {
@@ -270,7 +272,11 @@ main > section + section {
 }
 
 .page-title {
-    padding: 5rem 0 4rem;
+    padding-top: 3.5rem;
+}
+
+.page-title .lead {
+    max-width: 46rem;
 }
 
 /* Headline lines slide up into place, one after another */
@@ -299,7 +305,7 @@ main > section + section {
 .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4.5rem var(--gap);
+    gap: 3rem var(--gap);
 }
 
 /* The three research projects sit side by side */
@@ -312,8 +318,8 @@ main > section + section {
 }
 
 .frame {
-    margin-bottom: 1.5rem;
-    padding: 9%;
+    margin-bottom: 1rem;
+    padding: 6%;
     border-radius: var(--radius);
     background: linear-gradient(160deg, var(--tint), var(--sky));
 }
@@ -403,7 +409,6 @@ main > section + section {
 .experience {
     display: grid;
     gap: 1rem;
-    margin-top: 1.75rem;
 }
 
 .job {
@@ -578,8 +583,8 @@ dt {
 .facts {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem var(--gap);
-    margin-top: 3rem;
+    gap: var(--block) var(--gap);
+    margin-top: var(--block);
 }
 
 .steps {
@@ -595,7 +600,7 @@ dt {
 }
 
 .steps img {
-    margin-bottom: 1.25rem;
+    margin-bottom: 1rem;
     border-radius: 1rem;
     box-shadow: var(--shade);
 }
@@ -615,16 +620,13 @@ dt {
     color: var(--muted);
 }
 
-.results p + p {
-    margin-top: 1rem;
+/* Text in a case study: paragraphs sit close, then a clear step to the next picture */
+section > p + p:not(.links, .credit) {
+    margin-top: var(--close);
 }
 
-.results .links {
-    margin-top: 2rem;
-}
-
-.intro-text {
-    margin-top: -1rem;
+section > p + .steps {
+    margin-top: var(--block);
 }
 
 /* Four street views, shown three ways, all one size */
@@ -632,11 +634,11 @@ dt {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1.25rem;
-    margin: 1rem 0 2.5rem;
+    margin: var(--close) 0 var(--block);
 }
 
 .intro-text + h3 {
-    margin-top: 2rem;
+    margin-top: var(--block);
 }
 
 .views img {
@@ -655,8 +657,8 @@ dt {
     grid-template-columns: 1.5fr 1fr;
     gap: var(--gap);
     align-items: center;
-    margin-top: 2.5rem;
-    padding: 2rem;
+    margin-top: var(--block);
+    padding: 1.5rem;
     border-radius: var(--radius);
     background: var(--wash);
 }
@@ -741,7 +743,7 @@ dt {
 .skill {
     display: flex;
     flex-direction: column;
-    padding: 2rem;
+    padding: 1.5rem;
     border-top: 6px solid var(--mark);
     border-radius: var(--radius);
     background: var(--wash);
@@ -759,7 +761,7 @@ dt {
 }
 
 .skill p {
-    margin: 0.75rem 0 1.5rem;
+    margin: var(--close) 0 1.25rem;
 }
 
 .skill .use {
@@ -773,15 +775,11 @@ dt {
     color: var(--mark);
 }
 
-.skills + .links {
-    margin-top: 2rem;
-}
-
 /* Model scores */
 .scores {
     width: 100%;
     max-width: 44rem;
-    margin-top: 1.5rem;
+    margin-top: var(--block);
     border-collapse: collapse;
 }
 
@@ -810,15 +808,15 @@ dt {
     display: block;
     width: 100%;
     height: auto;
-    margin-top: 1.5rem;
+    margin-top: var(--block);
     border-radius: var(--radius-small);
     box-shadow: var(--shade);
 }
 
 .diagram {
     display: block;
-    margin-bottom: 3rem;
-    padding: 2.5rem;
+    margin-bottom: var(--block);
+    padding: 1.75rem;
     border-radius: var(--radius);
     background: #fff;
     box-shadow: var(--shade);
@@ -938,7 +936,7 @@ dt {
     }
 
     :root {
-        --section: 5rem;
+        --section: 3rem;
     }
 
     .hero, .grid, .notes, .facts, .algorithm, .skills {
@@ -985,8 +983,8 @@ dt {
     }
 
     .hero {
-        gap: 3rem;
-        padding-top: 3rem;
+        gap: 2rem;
+        padding-top: 2rem;
     }
 
     .portrait {
@@ -994,11 +992,11 @@ dt {
     }
 
     .page-title {
-        padding: 3rem 0;
+        padding-top: 2rem;
     }
 
     .grid {
-        gap: 3.5rem;
+        gap: 2.25rem;
     }
 
     .views {
@@ -1006,6 +1004,6 @@ dt {
     }
 
     .site-footer {
-        padding: 2.5rem 1.5rem;
+        padding: 1.75rem 1.5rem;
     }
 }
