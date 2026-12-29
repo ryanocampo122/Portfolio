@@ -334,6 +334,14 @@ main > section + section {
     transform: translateY(-6px) scale(1.02);
 }
 
+/* A project with a section to itself: picture beside the text */
+.tile.solo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem var(--gap);
+    align-items: center;
+}
+
 .tile .tools {
     margin: 0.25rem 0 0.75rem;
     font-size: 1rem;
@@ -1309,7 +1317,7 @@ section[id] {
         --section: 3rem;
     }
 
-    .hero, .grid, .notes, .facts, .algorithm, .paper, .skills, .shots {
+    .hero, .grid, .notes, .facts, .algorithm, .paper, .skills, .shots, .tile.solo {
         grid-template-columns: 1fr;
     }
 
