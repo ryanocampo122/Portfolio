@@ -306,6 +306,10 @@ main > section + section {
     gap: 3rem var(--gap);
 }
 
+p + .grid {
+    margin-top: var(--block);
+}
+
 /* The three research projects sit side by side */
 .grid.three {
     grid-template-columns: repeat(3, 1fr);

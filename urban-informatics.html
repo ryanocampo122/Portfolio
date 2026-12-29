@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=31">
+    <link rel="stylesheet" href="style.css?v=32">
     <title>Urban Informatics | Ryan Ocampo</title>
 </head>
 <body>
@@ -37,9 +37,9 @@
                 <img src="img/urban-wide.webp" width="1600" height="640" alt="Pipeline: climate and crime records are matched by city, Reddit posts are scored for tone, then both are tested and mapped">
             </picture>
             <ol class="steps">
-                <li><img src="img/urban-1.webp" width="600" height="600" alt="Grid of monthly Saskatoon temperatures, dark in winter and pale in summer" loading="lazy"><h3>Collect climate records</h3><p>Weather from 2010 to 2025. Shown: Saskatoon temperatures, one row per year.</p></li>
-                <li><img src="img/urban-2.webp" width="600" height="600" alt="Line chart of violent crime in four cities since 2010" loading="lazy"><h3>Add police-reported crime</h3><p>Violent crime from 2010 to 2024, for each city.</p></li>
-                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Scrape Reddit posts</h3><p>8,900+ posts from 2009 to 2025. The 7,521 that mention crime or weather go into the analysis.</p></li>
+                <li><img src="img/urban-1.webp" width="600" height="600" alt="Grid of monthly Saskatoon temperatures, dark in winter and pale in summer" loading="lazy"><h3>Collect climate records</h3><p>I collected daily weather from 2010 to 2025. The picture shows Saskatoon temperatures, with one row per year.</p></li>
+                <li><img src="img/urban-2.webp" width="600" height="600" alt="Line chart of violent crime in four cities since 2010" loading="lazy"><h3>Add police-reported crime</h3><p>I added the number of violent crimes in each city from 2010 to 2024.</p></li>
+                <li><img src="img/urban-3.webp" width="600" height="600" alt="Bar chart of posts per year, rising sharply after 2019" loading="lazy"><h3>Scrape Reddit posts</h3><p>I scraped 8,900+ posts from 2009 to 2025. The 7,521 that mention crime or weather go into the analysis.</p></li>
                 <li><img src="img/urban-4.webp" width="600" height="600" alt="Grid of 100 dots shaded by negative, neutral and positive tone" loading="lazy"><h3>Score the tone</h3><p>VADER rates the wording of each post. 43% read as positive and 38% as negative.</p></li>
                 <li><img src="img/urban-5.webp" width="600" height="600" alt="Two scatter plots, one with a clear slope and one without" loading="lazy"><h3>Test for false links</h3><p>A strong pattern in Edmonton (left) fell apart once time trends were removed (right).</p></li>
             </ol>
@@ -85,15 +85,21 @@
         </section>
         <section>
             <h2>What the data shows</h2>
+            <p>The paper compares Reddit posts across five periods from 2009 to 2025, and compares climate with police-reported crime from 2010 to 2024. Tone scores run from −1, the most negative, to +1, the most positive. These are the six main findings.</p>
             <div class="grid">
-                <figure class="tile"><div class="frame"><img src="img/urban-crime-tone.webp" width="1200" height="750" alt="Average tone of crime and weather posts by city, 2022 to 2023. Crime posts are more negative in all four cities." loading="lazy"></div><h3>Crime posts are more negative</h3><figcaption>In every city, posts about crime read as more negative than posts about weather.</figcaption></figure>
-                <figure class="tile"><div class="frame"><img src="img/urban-volatility.webp" width="1200" height="750" alt="Heatmap of sentiment volatility by city and period, falling over time" loading="lazy"></div><h3>Steadier with more posts</h3><figcaption>Tone varied most from 2009 to 2013, when there were 1 to 4 posts a month, and much less by 2022.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/urban-crime-tone.webp" width="1200" height="750" alt="Average tone of crime and weather posts by city, 2022 to 2023. Crime posts are more negative in all four cities." loading="lazy"></div><h3>Crime posts are more negative than weather posts</h3><figcaption>In 2022 and 2023, the average crime post was negative and the average weather post was positive in all four cities. That means crime posts have a tone of their own, and don’t just reflect a city’s general mood.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/urban-gap.webp" width="1200" height="750" alt="Bars showing the gap in tone between crime and weather posts for four cities in four periods. The gap is smallest in 2020 to 2021, and is not clear in Winnipeg or Regina." loading="lazy"></div><h3>The gap narrowed during the pandemic</h3><figcaption>In 2020 and 2021, the gap was smaller than before in every city. In Winnipeg and Regina, it was too small to rule out chance, and Regina had only 58 crime posts. The gap was clear again in all four cities by 2022.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/urban-cities.webp" width="1200" height="750" alt="Line chart of average tone by city from 2014 to 2025. Regina is highest in all four periods, and all cities are most positive in 2024 to 2025." loading="lazy"></div><h3>Regina’s posts are the most positive</h3><figcaption>Regina had the highest average tone in all four periods, even though it ranks among Canada’s higher-crime cities. The difference was statistically clear in 2014–2019 and 2022–2023. The data can’t show why, so online tone shouldn’t be used to rank how safe cities are.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/urban-violent.webp" width="1200" height="750" alt="Bars of violent crime incidents in 2010 and 2024. Edmonton rose 50 percent, Winnipeg 40, Saskatoon 13 and Regina 9." loading="lazy"></div><h3>Violent crime rose in all four cities</h3><figcaption>Edmonton and Winnipeg had the largest increases, and most of Edmonton’s rise came after 2019. These are counts, so population growth may explain part of the rise. Tone didn’t simply follow crime, because the share of negative posts grew noticeably only in Winnipeg.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/urban-humidity.webp" width="1200" height="750" alt="Two scatter plots of humidity and violent crime in Edmonton. The raw numbers slope down, with r of minus 0.74. With long-term trends removed, r is plus 0.27 and not significant." loading="lazy"></div><h3>Climate did not explain violent crime</h3><figcaption>Edmonton’s violent crime looked strongly linked to drier air. However, crime was rising while humidity was falling, and two trends like that can line up by coincidence. Once I removed them, none of the 12 climate and crime pairs was significant. With only 15 years of data, a small effect could still be missed.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/urban-volatility.webp?v=2" width="1200" height="750" alt="Scatter plot of posts per month against how much the monthly average varies. The average varies most when there are only a few posts." loading="lazy"></div><h3>More posts make the averages steadier</h3><figcaption>From 2009 to 2013, a typical month had only one to four posts per city, so the average swung widely. In 2022 and 2023, a typical month had about 15 to 43 posts, and the average settled. That is why the paper describes the early years but doesn’t test them.</figcaption></figure>
             </div>
         </section>
         <section class="results">
             <h2>What I found</h2>
             <p>Crime posts were significantly more negative than weather posts in 14 of 16 comparisons, across four cities and four periods from 2014 to 2025. The exceptions were Regina and Winnipeg in 2020 and 2021, during the pandemic.</p>
             <p>No city showed a link between climate and violent crime once I removed long-term trends.</p>
+            <p>Online tone can add to police data, but it can’t replace it. It shows how one group of people writes about their city, and it needs to be checked for each city and period before anyone relies on it.</p>
         </section>
         <section>
             <h2 id="manuscript">The manuscript</h2>
@@ -102,10 +108,10 @@
                     <h3>Urban Informatics: An Open-Source Computational Pipeline for Longitudinal Urban Safety Monitoring</h3>
                 </div>
                 <ul>
-                    <li>How each data source was collected and cleaned</li>
-                    <li>How Reddit posts changed over five periods</li>
-                    <li>Climate and crime tests for each city</li>
-                    <li>Maps, limitations and conclusions</li>
+                    <li>It explains how each data source was collected and cleaned.</li>
+                    <li>It compares Reddit posts across five periods.</li>
+                    <li>It tests climate against crime in each city.</li>
+                    <li>It ends with maps, limitations and conclusions.</li>
                 </ul>
             </div>
             <dialog class="reader" open role="region" aria-label="The manuscript" data-folder="papers/urban-informatics" data-pages="35" data-size="612x936">
