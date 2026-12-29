@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Case study: machine learning that spots when a wind turbine makes less power than it should.">
+    <meta name="description" content="Case study: a machine learning model that predicts wind turbine power from wind and temperature.">
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=12">
+    <link rel="stylesheet" href="style.css?v=13">
     <title>Renewable energy forecasting | Ryan Ocampo</title>
 </head>
 <body>
@@ -22,32 +22,46 @@
     <main id="main">
         <section class="page-title">
             <h1><span class="line"><span>Renewable energy</span></span> <span class="line"><span>forecasting</span></span></h1>
-            <p class="lead">Wind turbines can lose power without anyone noticing, because low output looks the same as low wind. I built a model that learns what a healthy turbine should make, then spots when it makes less.</p>
+            <p class="lead">I built a machine learning model that predicts how much power a wind turbine makes from three things: wind speed, wind direction and temperature. On data it had never seen, it explained 98% of the changes in power.</p>
             <dl class="facts">
-                <div><dt>Role</dt><dd>Research Assistant, University of Saskatchewan, May to Aug 2025. Monitoring study added Dec 2026</dd></div>
+                <div><dt>Role</dt><dd>Research Assistant, University of Saskatchewan, May to Aug 2025</dd></div>
                 <div><dt>Award</dt><dd>Collaborative Energy, Minerals and Society Research Award (CEMSRA), 2025</dd></div>
                 <div><dt>Tools</dt><dd>Python, scikit-learn, XGBoost, CustomTkinter</dd></div>
             </dl>
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">See the code</a></p>
         </section>
         <section>
-            <h2>What I found</h2>
+            <h2>The model</h2>
             <div class="grid">
-                <figure class="tile"><div class="frame"><img src="img/energy-stop.webp" width="1200" height="750" alt="Bar chart of energy per day from 28 November to 19 December 2019. Actual matches expected on most days, but is zero from 6 to 10 December while thousands of kilowatt-hours were expected."></div><h3>A real shutdown</h3><figcaption>In December 2019 the turbine stood still for at least 65 hours while the wind blew, losing an estimated 17.6&nbsp;MWh. The blade angle sensor, which the model never saw, confirms it. The data doesn’t say why it stopped.</figcaption></figure>
-                <figure class="tile"><div class="frame"><img src="img/energy-detect.webp" width="1200" height="750" alt="Bar chart of simulated power losses caught. At 8 percent loss: standard power curve 0, my model 41 percent. At 10 percent: 0 and 89. At 15 percent: 14 and 100. At 20 percent both catch all. At 5 percent both catch none."></div><h3>Small losses, caught early</h3><figcaption>It caught 89% of simulated 10% losses, typically after 6 windy days, with no false alarms. The industry’s standard power curve caught none.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/power-real.webp" width="1200" height="750" alt="Scatter plot of real turbine power against wind speed. Power stays near zero in light wind, climbs steeply from about 4 metres per second and levels off near 9."></div><h3>What the turbine made</h3><figcaption>6,546 readings from early 2020, which the model never saw while it was learning.</figcaption></figure>
+                <figure class="tile"><div class="frame"><img src="img/power-model.webp" width="1200" height="750" alt="The model’s predictions for the same readings. They follow the same curve closely."></div><h3>What my model predicted</h3><figcaption>For the same moments, it was off by 46&nbsp;kW on average. The turbine’s peak is about 1,780&nbsp;kW.</figcaption></figure>
             </div>
         </section>
         <section>
             <h2>How it works</h2>
             <picture class="diagram">
                 <source media="(max-width: 800px)" srcset="img/energy-tile.webp" width="1200" height="750">
-                <img src="img/energy-wide.webp" width="1600" height="430" alt="Pipeline: weather goes through a genetic search into a model of expected power, which is compared with the turbine’s actual power" loading="lazy">
+                <img src="img/energy-wide.webp" width="1600" height="250" alt="Pipeline: weather goes through a genetic search into a Random Forest, which gives the predicted power" loading="lazy">
             </picture>
             <div class="notes">
-                <div><h3>Learn normal</h3><p>A Random Forest learns normal power from wind and temperature alone. It explains 98% of the variation in months it never saw.</p></div>
-                <div><h3>Compare fairly</h3><p>I tuned five methods the same way on 2019 data, using a genetic algorithm I wrote for two of them, then scored them once on 2020.</p></div>
-                <div><h3>Watch the gap</h3><p>Each day it compares the energy made with the energy expected over the last five windy days, and raises an alarm when the gap is unusual.</p></div>
+                <div><h3>Random Forest</h3><p>50 decision trees each learn simple rules, such as how much power to expect above a certain wind speed. The prediction is their average.</p></div>
+                <div><h3>Genetic algorithm</h3><p>I wrote a search that starts with ten random sets of model settings, keeps the best, mixes them and changes a few, for five rounds.</p></div>
+                <div><h3>Fair testing</h3><p>The model learned from the first 80% of the data in time order and was tested on the last 20%. The search never saw the test data.</p></div>
             </div>
+        </section>
+        <section>
+            <h2>Comparing models</h2>
+            <p>I trained two kinds of model, Random Forest and XGBoost, with and without the genetic search. The tuned Random Forest had the lowest error, so I kept that one.</p>
+            <table class="scores">
+                <thead><tr><th scope="col">Model</th><th scope="col">R²</th><th scope="col">Average error</th></tr></thead>
+                <tbody>
+                    <tr class="best"><th scope="row">Random Forest, genetic search</th><td>0.981</td><td>46.4&nbsp;kW</td></tr>
+                    <tr><th scope="row">Random Forest</th><td>0.979</td><td>48.8&nbsp;kW</td></tr>
+                    <tr><th scope="row">XGBoost</th><td>0.978</td><td>48.8&nbsp;kW</td></tr>
+                    <tr><th scope="row">XGBoost, genetic search</th><td>0.979</td><td>52.5&nbsp;kW</td></tr>
+                </tbody>
+            </table>
+            <p class="links"><a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting/tree/main/model">Get the trained model</a></p>
         </section>
         <section>
             <h2>The desktop app</h2>
@@ -59,10 +73,9 @@
         </section>
         <section class="results">
             <h2>What I learned</h2>
-            <p>Average error doesn’t tell the whole story. All five methods were within 4&nbsp;kW of each other in 2020, and none was clearly better. The Random Forest won on steadiness: its health score barely drifted between the autumn months, so its alarm could be set much tighter.</p>
-            <p>An almost perfect score can be a warning sign. With every turbine sensor as an input, R² passes 0.99, because rotor speed and generator speed nearly give the answer away. The results here leave those sensors out.</p>
-            <p>The losses in the test are simulated, and losses under 8% are mostly missed. The next step is testing on more turbines with known faults.</p>
-            <p>I also tested how well the models forecast up to six hours ahead. Those results are in the <a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">repository</a>.</p>
+            <p>Tuning helps, but only so much. The genetic search lowered the Random Forest’s average error by about 5% and didn’t help XGBoost. With three inputs, the default settings already work well, and wind speed does almost all of the work.</p>
+            <p>An almost perfect score can be a warning sign. With every turbine sensor as an input, R² passes 0.99, because rotor speed and generator speed nearly give the answer away. I left those sensors out.</p>
+            <p>The model estimates power from the wind at the same moment, so predicting tomorrow’s power would also need a weather forecast. In December 2026 I tested two next steps, forecasting ahead and spotting lost power. Those results are in the <a href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">repository</a>.</p>
             <p>The data is a public set of 32,728 ten-minute records from one turbine. Its location isn’t given and its climate is much warmer than Saskatchewan’s, so it would need local data before being used here.</p>
             <p>Supervised by Varuni Jayasooriya (University of Saskatchewan) and Jacob Muthu (University of Regina).</p>
             <p class="links"><a class="button" href="https://github.com/ryanocampo122/Renewable-Energy-Forecasting">See the code</a> <a href="projects.html">All projects</a></p>

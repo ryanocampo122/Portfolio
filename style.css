@@ -649,6 +649,34 @@ dt {
 }
 
 /* Pipeline diagrams: a wide one, and a simpler one on phones */
+/* Model scores */
+.scores {
+    width: 100%;
+    max-width: 44rem;
+    margin-top: 1.5rem;
+    border-collapse: collapse;
+}
+
+.scores th, .scores td {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid var(--line);
+    font-weight: 400;
+    text-align: right;
+}
+
+.scores th:first-child {
+    text-align: left;
+}
+
+.scores thead th {
+    color: var(--muted);
+}
+
+.scores .best > * {
+    background: var(--tint);
+    font-weight: 650;
+}
+
 /* Screen recording of the desktop app */
 .demo {
     display: block;
