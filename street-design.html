@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#dbe8ff">
     <link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="fonts/atkinson.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=33">
+    <link rel="stylesheet" href="style.css?v=34">
     <title>Street design and safety in Saskatoon | Ryan Ocampo</title>
 </head>
 <body>
@@ -31,9 +31,9 @@
         </section>
         <section>
             <h2>What the model sees</h2>
-            <p><b>Classification</b> names objects, such as street lights and benches, so they can be counted.</p>
+            <p><b>Classification</b> names everything the model recognizes in a photo. Boxes mark objects, such as poles and benches. The other names mark areas, such as the road or the sky.</p>
             <p><b>Segmentation</b> labels every pixel, to measure how much of a view is buildings, trees or sidewalk.</p>
-            <p>The model makes some mistakes, which is why I checked it against 150 labelled views.</p>
+            <p>Across all 492 views, the model found 52 of the 63 kinds of things it knows, and usually 13 in one view. It makes some mistakes, such as calling the tree grate on 2nd Avenue a manhole, which is why I checked it against 150 labelled views.</p>
             <div class="looks">
                 <fieldset class="switch">
                     <legend>Show</legend>
@@ -48,34 +48,34 @@
                     <figure>
                         <div class="stack">
                             <img class="photo" src="img/scene-1-photo.webp?v=2" width="1024" height="768" alt="Photo of 2nd Avenue North: shops">
-                            <img class="classification" src="img/scene-1-classification.webp?v=2" width="1024" height="768" alt="2nd Avenue North with named boxes around a sign, a pole, a bike rack and a light">
+                            <img class="classification" src="img/scene-1-classification.webp?v=4" width="1024" height="768" alt="2nd Avenue North with everything the model found in it named: building, road, sky, sidewalk, trees and plants, sign, painted line, curb, manhole, curb ramp, bike rack, pole, street light">
                             <img class="segmentation" src="img/scene-1-segmentation.webp?v=2" width="1024" height="768" alt="2nd Avenue North with every part of the view shaded by type, such as building, trees, sidewalk and pole">
                         </div>
-                        <figcaption>2nd Avenue North</figcaption>
+                        <figcaption>2nd Avenue North<small>Building 37%, road 24%, sky 21%, sidewalk 9%, trees and plants 2%, sign 2%, painted line 2%, curb 1%, and under 1% each of manhole, curb ramp, bike rack, pole and street light.</small></figcaption>
                     </figure>
                     <figure>
                         <div class="stack">
                             <img class="photo" src="img/scene-2-photo.webp?v=2" width="1024" height="768" alt="Photo of 19th Street East: an apartment building with trees">
-                            <img class="classification" src="img/scene-2-classification.webp?v=2" width="1024" height="768" alt="19th Street East with named boxes around poles, a street light, benches and a trash can">
+                            <img class="classification" src="img/scene-2-classification.webp?v=4" width="1024" height="768" alt="19th Street East with everything the model found in it named: building, trees and plants, sidewalk, road, grass and soil, curb, sky, pole, traffic sign, bench, street light, trash can">
                             <img class="segmentation" src="img/scene-2-segmentation.webp?v=2" width="1024" height="768" alt="19th Street East with every part of the view shaded by type, such as building, trees, sidewalk and pole">
                         </div>
-                        <figcaption>19th Street East</figcaption>
+                        <figcaption>19th Street East<small>Building 32%, trees and plants 23%, sidewalk 16%, road 12%, grass and soil 9%, curb 3%, sky 1%, pole 1%, and under 1% each of traffic sign, bench, street light and trash can.</small></figcaption>
                     </figure>
                     <figure>
                         <div class="stack">
                             <img class="photo" src="img/scene-3-photo.webp?v=2" width="1024" height="768" alt="Photo of Idylwyld Drive South: trees and a car carrying a kayak">
-                            <img class="classification" src="img/scene-3-classification.webp?v=2" width="1024" height="768" alt="Idylwyld Drive South with named boxes around cars, poles and a sign">
+                            <img class="classification" src="img/scene-3-classification.webp?v=4" width="1024" height="768" alt="Idylwyld Drive South with everything the model found in it named: sky, trees and plants, building, car, fence, road, pole, grass and soil, banner, sign, wall, curb, sidewalk">
                             <img class="segmentation" src="img/scene-3-segmentation.webp?v=2" width="1024" height="768" alt="Idylwyld Drive South with every part of the view shaded by type, such as building, trees, sidewalk and pole">
                         </div>
-                        <figcaption>Idylwyld Drive South</figcaption>
+                        <figcaption>Idylwyld Drive South<small>Sky 42%, trees and plants 24%, building 9%, car 9%, fence 3%, road 3%, pole 3%, grass and soil 2%, banner 1%, sign 1%, and under 1% each of wall, curb and sidewalk.</small></figcaption>
                     </figure>
                     <figure>
                         <div class="stack">
                             <img class="photo" src="img/scene-4-photo.webp?v=3" width="1024" height="768" alt="Photo of 21st Street East: a corner building, lamp posts and traffic lights">
-                            <img class="classification" src="img/scene-4-classification.webp?v=3" width="1024" height="768" alt="21st Street East with named boxes around poles, street lights, traffic lights, signs and a car">
+                            <img class="classification" src="img/scene-4-classification.webp?v=4" width="1024" height="768" alt="21st Street East with everything the model found in it named: building, sidewalk, sky, road, curb, pole, sign, traffic light, traffic sign, manhole, trees and plants, street light, fence, car">
                             <img class="segmentation" src="img/scene-4-segmentation.webp?v=3" width="1024" height="768" alt="21st Street East with every part of the view shaded by type, such as building, sky, road and sidewalk">
                         </div>
-                        <figcaption>21st Street East</figcaption>
+                        <figcaption>21st Street East<small>Building 39%, sidewalk 23%, sky 16%, road 13%, curb 3%, pole 3%, sign 2%, and under 1% each of traffic light, traffic sign, manhole, trees and plants, street light, fence and car.</small></figcaption>
                     </figure>
                 </div>
             </div>
@@ -87,7 +87,7 @@
             <ol class="steps">
                 <li><img src="img/step-1.webp" width="600" height="600" alt="Map of downtown Saskatoon with sample points along each street" loading="lazy"><h3>Pick locations</h3><p>423 points on 218 downtown street segments.</p></li>
                 <li><img src="img/step-2.webp" width="600" height="600" alt="Street photo of downtown storefronts" loading="lazy"><h3>Collect photos</h3><p>492 street-level views, one for each side of the street.</p></li>
-                <li><img src="img/step-3.webp" width="600" height="600" alt="The storefront photo with building, sky, tree and sidewalk shaded" loading="lazy"><h3>Label each photo</h3><p>An image model names objects and labels every pixel.</p></li>
+                <li><img src="img/step-3.webp" width="600" height="600" alt="The storefront photo with building, sky, tree and sidewalk shaded" loading="lazy"><h3>Label each photo</h3><p>An image model names everything it recognizes and labels every pixel.</p></li>
                 <li><img src="img/step-4.webp" width="600" height="600" alt="Map of downtown streets shaded by number of street lights" loading="lazy"><h3>Score each street</h3><p>Darker streets have more street lights.</p></li>
                 <li><img src="img/step-5.webp" width="600" height="600" alt="Three stacked map layers" loading="lazy"><h3>Compare, up next</h3><p>Street design, recorded crime, and Reddit posts and comments, layered by location.</p></li>
             </ol>

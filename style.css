@@ -718,6 +718,14 @@ section > p + .steps {
     margin-top: 0.5rem;
 }
 
+.places small {
+    display: block;
+    margin-top: 4px;
+    color: var(--muted, inherit);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
 .stack {
     display: grid;
     overflow: hidden;
